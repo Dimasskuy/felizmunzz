@@ -25,17 +25,17 @@
       "label": "Jum"
     },
     {
-      "hits": 170,
+      "hits": 176,
       "label": "Sab"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 170,
+  "hits_today": 176,
   "success_pct": 96.9,
   "top_features": [
     {
-      "hits": 2661,
+      "hits": 2664,
       "label": "Unduh TikTok",
       "name": "tiktok"
     },
@@ -65,7 +65,7 @@
       "name": "igdl"
     }
   ],
-  "total_hits": 17390,
-  "updated_at": "2026-12-05T23:10:50+07:00",
+  "total_hits": 17396,
+  "updated_at": "2026-12-05T23:40:46+07:00",
   "users": 844
 }
