@@ -1,0 +1,71 @@
+{
+  "daily": [
+    {
+      "hits": 192,
+      "label": "Min"
+    },
+    {
+      "hits": 260,
+      "label": "Sen"
+    },
+    {
+      "hits": 205,
+      "label": "Sel"
+    },
+    {
+      "hits": 183,
+      "label": "Rab"
+    },
+    {
+      "hits": 144,
+      "label": "Kam"
+    },
+    {
+      "hits": 216,
+      "label": "Jum"
+    },
+    {
+      "hits": 64,
+      "label": "Sab"
+    }
+  ],
+  "features": 140,
+  "groups": 16,
+  "hits_today": 64,
+  "success_pct": 96.9,
+  "top_features": [
+    {
+      "hits": 2646,
+      "label": "Unduh TikTok",
+      "name": "tiktok"
+    },
+    {
+      "hits": 2265,
+      "label": "Pembuat Stiker",
+      "name": "sticker"
+    },
+    {
+      "hits": 1115,
+      "label": "Tebak Bendera",
+      "name": "tebakbendera"
+    },
+    {
+      "hits": 920,
+      "label": "Stiker Brat",
+      "name": "brat"
+    },
+    {
+      "hits": 677,
+      "label": "Putar Lagu",
+      "name": "play"
+    },
+    {
+      "hits": 532,
+      "label": "Unduh Instagram",
+      "name": "igdl"
+    }
+  ],
+  "total_hits": 17284,
+  "updated_at": "2026-12-05T08:59:50+07:00",
+  "users": 841
+}
