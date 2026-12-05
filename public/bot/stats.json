@@ -25,13 +25,13 @@
       "label": "Sab"
     },
     {
-      "hits": 1,
+      "hits": 4,
       "label": "Min"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 1,
+  "hits_today": 4,
   "success_pct": 96.9,
   "top_features": [
     {
@@ -40,7 +40,7 @@
       "name": "tiktok"
     },
     {
-      "hits": 2258,
+      "hits": 2259,
       "label": "Pembuat Stiker",
       "name": "sticker"
     },
@@ -65,7 +65,7 @@
       "name": "igdl"
     }
   ],
-  "total_hits": 17195,
-  "updated_at": "2026-12-06T00:10:46+07:00",
-  "users": 844
+  "total_hits": 17198,
+  "updated_at": "2026-12-06T00:41:14+07:00",
+  "users": 845
 }
