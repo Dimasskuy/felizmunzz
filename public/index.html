@@ -334,8 +334,15 @@
             }
         });
 
-        /* ===== Ripple: real diameter from click position ===== */
+        /* ===== Ripple + pointer spotlight on link cards ===== */
         document.querySelectorAll('.link-card').forEach(function (card) {
+            if (FINE_POINTER && !REDUCED_MOTION) {
+                card.addEventListener('pointermove', function (e) {
+                    var r = card.getBoundingClientRect();
+                    card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+                    card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+                });
+            }
             card.addEventListener('pointerdown', function (e) {
                 var rect = card.getBoundingClientRect();
                 var diameter = Math.max(rect.width, rect.height) * 2;
