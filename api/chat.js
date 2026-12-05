@@ -5,7 +5,7 @@ const MAX_MESSAGE_LENGTH = 2000;
 const MAX_HISTORY_ITEMS = 8;
 const UPSTREAM_TIMEOUT_MS = 55000;
 // Model bisa diganti via env OPENCODE_MODEL tanpa ubah kode
-const MODEL = process.env.OPENCODE_MODEL || 'mimo-v2.6-flash-free';
+const MODEL = process.env.OPENCODE_MODEL || 'big-pickle';
 
 function isRateLimited(senderId) {
     const now = Date.now();
