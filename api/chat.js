@@ -4,8 +4,8 @@ const RATE_LIMIT_MAX = 10;
 const MAX_MESSAGE_LENGTH = 2000;
 const MAX_HISTORY_ITEMS = 8;
 const UPSTREAM_TIMEOUT_MS = 55000;
-// Model bisa diganti via env OPENROUTER_MODEL tanpa ubah kode
-const MODEL = process.env.OPENROUTER_MODEL || 'openrouter/free';
+// Model bisa diganti via env OPENCODE_MODEL tanpa ubah kode
+const MODEL = process.env.OPENCODE_MODEL || 'deepseek-v4.1-flash-free';
 
 function isRateLimited(senderId) {
     const now = Date.now();
@@ -59,7 +59,7 @@ module.exports = async function handler(req, res) {
             return res.status(429).json({ error: 'Terlalu banyak pesan. Tunggu 1 menit lalu coba lagi.' });
         }
 
-        const apiKey = process.env.OPENROUTER_API_KEY;
+        const apiKey = process.env.OPENCODE_API_KEY;
         if (!apiKey) {
             return res.status(500).json({ error: 'Layanan AI belum dikonfigurasi. Coba lagi nanti.' });
         }
@@ -96,7 +96,7 @@ TUGAS KAMU:
 
         let response;
         try {
-            response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+            response = await fetch('https://opencode.ai/inference/openai/v1/chat/completions', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
