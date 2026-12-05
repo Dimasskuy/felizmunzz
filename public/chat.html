@@ -3,14 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DimasAjaa | Chat AI</title>
+    <title>Rimuruassistant — Chat AI | DimasAjaa</title>
 
-    <meta name="description" content="Chat dengan Rimuruassistant - AI chatbot by DimasAjaa.">
-    <meta name="theme-color" content="#050510" id="meta-theme-color">
-    <meta property="og:title" content="DimasAjaa | Rimuruassistant">
-    <meta property="og:description" content="Chat dengan Rimuruassistant, asisten AI dari DimasAjaa.">
+    <meta name="description" content="Chat dengan Rimuruassistant — asisten AI dari DimasAjaa. Tanya seputar bot WhatsApp Rimuru, koding, atau obrolan harian.">
+    <meta name="theme-color" content="#080b10" id="meta-theme-color">
+    <meta property="og:title" content="Rimuruassistant — Chat AI">
+    <meta property="og:description" content="Asisten AI dari DimasAjaa yang siap membantu dalam Bahasa Indonesia.">
+    <meta property="og:type" content="website">
 
-    <!-- Theme init before paint (no FOUC), prefers-color-scheme default -->
+    <!-- Theme init before paint -->
     <script>
         (function () {
             try {
@@ -18,7 +19,7 @@
                 var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
                 document.documentElement.setAttribute('data-theme', theme);
                 var meta = document.getElementById('meta-theme-color');
-                if (meta) meta.setAttribute('content', theme === 'dark' ? '#050510' : '#eef2fd');
+                if (meta) meta.setAttribute('content', theme === 'dark' ? '#080b10' : '#eef2f9');
             } catch (e) {
                 document.documentElement.setAttribute('data-theme', 'dark');
             }
@@ -27,27 +28,49 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="/chat.css">
 </head>
 <body class="chat-page">
-    <!-- Inline SVG sprite (no CDN needed) -->
+    <!-- Inline SVG sprite -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <defs>
             <symbol id="i-arrow-left" viewBox="0 0 24 24">
                 <line x1="19" y1="12" x2="5" y2="12"></line>
                 <polyline points="12 19 5 12 12 5"></polyline>
             </symbol>
+            <symbol id="i-arrow-down" viewBox="0 0 24 24">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <polyline points="19 12 12 19 5 12"></polyline>
+            </symbol>
             <symbol id="i-send" viewBox="0 0 24 24">
                 <line x1="22" y1="2" x2="11" y2="13"></line>
                 <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
             </symbol>
+            <symbol id="i-stop" viewBox="0 0 24 24">
+                <rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"></rect>
+            </symbol>
             <symbol id="i-trash" viewBox="0 0 24 24">
                 <polyline points="3 6 5 6 21 6"></polyline>
                 <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-                <line x1="10" y1="11" x2="10" y2="17"></line>
-                <line x1="14" y1="11" x2="14" y2="17"></line>
+            </symbol>
+            <symbol id="i-sun" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </symbol>
+            <symbol id="i-moon" viewBox="0 0 24 24">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </symbol>
+            <symbol id="i-copy" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
             </symbol>
             <symbol id="i-alert" viewBox="0 0 24 24">
                 <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
@@ -61,85 +84,82 @@
         </defs>
     </svg>
 
-    <!-- Aurora background -->
-    <div class="aurora" aria-hidden="true">
-        <span class="orb orb-a"></span>
-        <span class="orb orb-b"></span>
-        <span class="orb orb-c"></span>
-    </div>
-
-    <!-- Floating particles -->
-    <div id="particles" aria-hidden="true"></div>
-
-    <!-- Toast -->
     <div id="toast" role="status" aria-live="polite"></div>
 
-    <!-- Chat Container -->
     <div id="chat-wrapper">
-        <!-- Chat Header -->
-        <div id="chat-header">
-            <a href="/" id="back-button" class="header-btn" aria-label="Kembali ke beranda">
+        <header id="chat-header">
+            <a href="/" id="back-button" class="header-btn" aria-label="Kembali ke beranda" title="Beranda">
                 <svg class="icon"><use href="#i-arrow-left"></use></svg>
             </a>
             <div id="chat-avatar-wrap">
-                <img src="rimuru-avatar.jpg" alt="Rimuruassistant" id="chat-avatar" data-fb="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='96' height='96' rx='48' fill='url(%23g)'/%3E%3Ctext x='48' y='63' font-family='Arial,sans-serif' font-size='44' font-weight='700' text-anchor='middle' fill='%23ffffff'%3ER%3C/text%3E%3C/svg%3E" onerror="this.onerror=null;this.src=this.dataset.fb">
+                <img src="/bot/mascot.webp" alt="Rimuruassistant" id="chat-avatar" data-fb="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Crect width='96' height='96' rx='48' fill='%231e293b'/%3E%3Ctext x='48' y='62' font-family='Inter,Arial,sans-serif' font-size='42' font-weight='600' text-anchor='middle' fill='%23ffffff'%3ER%3C/text%3E%3C/svg%3E" onerror="this.onerror=null;this.src=this.dataset.fb">
+                <span class="avatar-status" aria-hidden="true"></span>
             </div>
             <div id="chat-header-info">
                 <h1>Rimuruassistant</h1>
-                <p>AI Assistant <span class="header-separator">·</span> by DimasAjaa</p>
+                <p id="chat-status-line">
+                    <span id="chat-status-text">Online · Siap membantu</span>
+                </p>
             </div>
-            <button id="clear-button" class="header-btn" aria-label="Hapus riwayat chat" title="Hapus riwayat chat">
-                <svg class="icon"><use href="#i-trash"></use></svg>
+            <div class="header-actions">
+                <a href="/bot/" class="bot-pill">Web Bot ↗</a>
+                <button id="theme-toggle" type="button" class="header-btn" aria-label="Ganti tema" title="Ganti tema">
+                    <svg class="icon icon-sun"><use href="#i-sun"></use></svg>
+                    <svg class="icon icon-moon"><use href="#i-moon"></use></svg>
+                </button>
+                <button id="clear-button" type="button" class="header-btn" aria-label="Hapus riwayat chat" title="Chat baru">
+                    <svg class="icon"><use href="#i-trash"></use></svg>
+                </button>
+            </div>
+        </header>
+
+        <div id="chat-stage">
+            <div id="chat-messages"></div>
+            <div id="chat-live" class="sr-only" aria-live="polite"></div>
+            <button id="scroll-bottom" type="button" aria-label="Gulir ke pesan terbaru" title="Ke bawah">
+                <svg class="icon"><use href="#i-arrow-down"></use></svg>
             </button>
         </div>
 
-        <!-- Chat Messages Area -->
-        <div id="chat-messages"></div>
-        <div id="chat-live" class="sr-only" aria-live="polite"></div>
-
-        <!-- Chat Input Area -->
         <div id="chat-input-area">
-            <div id="chips" role="group" aria-label="Saran pertanyaan">
-                <button type="button" class="chip" data-text="Ceritakan tentang Dimas">Tentang Dimas</button>
-                <button type="button" class="chip" data-text="Bagaimana cara gabung grup WhatsApp?">Grup WhatsApp</button>
-                <button type="button" class="chip" data-text="Apa saja sosial media Dimas?">Sosial media</button>
-            </div>
             <form id="chat-form">
-                <input type="text" id="chat-input" placeholder="Ketik pesan..." autocomplete="off" aria-label="Ketik pesan">
-                <button type="submit" id="send-button" aria-label="Kirim pesan">
-                    <svg class="icon"><use href="#i-send"></use></svg>
-                </button>
+                <textarea id="chat-input" rows="1" placeholder="Tanya apa saja ke Rimuruassistant..." autocomplete="off" aria-label="Ketik pesan"></textarea>
+                <div class="composer-actions">
+                    <span id="char-count" aria-live="polite">0/2000</span>
+                    <button type="submit" id="send-button" aria-label="Kirim pesan" title="Kirim">
+                        <svg class="icon" id="send-icon"><use href="#i-send"></use></svg>
+                    </button>
+                </div>
             </form>
+            <div class="composer-hint">
+                <span>Riwayat tersimpan lokal di browser</span>
+                <span class="desktop-only">Enter kirim · Shift+Enter baris baru</span>
+            </div>
         </div>
     </div>
 
     <script>
         'use strict';
 
-        var REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var FINE_POINTER = window.matchMedia('(pointer: fine)').matches;
+        var chatMessages = document.getElementById('chat-messages');
+        var chatLive = document.getElementById('chat-live');
+        var chatForm = document.getElementById('chat-form');
+        var chatInput = document.getElementById('chat-input');
+        var sendButton = document.getElementById('send-button');
+        var sendIcon = document.getElementById('send-icon');
+        var clearButton = document.getElementById('clear-button');
+        var themeToggle = document.getElementById('theme-toggle');
+        var scrollBtn = document.getElementById('scroll-bottom');
+        var charCount = document.getElementById('char-count');
+        var statusText = document.getElementById('chat-status-text');
 
-        /* ===== Floating particles ===== */
-        (function initParticles() {
-            if (REDUCED_MOTION) return;
-            var isMobile = window.matchMedia('(max-width: 480px)').matches;
-            var count = isMobile ? 6 : 12;
-            var container = document.getElementById('particles');
-            var frag = document.createDocumentFragment();
-            for (var i = 0; i < count; i++) {
-                var p = document.createElement('span');
-                p.className = 'particle';
-                var size = (Math.random() * 3 + 2).toFixed(1);
-                p.style.width = size + 'px';
-                p.style.height = size + 'px';
-                p.style.left = (Math.random() * 100) + '%';
-                p.style.top = (20 + Math.random() * 80) + '%';
-                p.style.animationDuration = (Math.random() * 6 + 7).toFixed(1) + 's';
-                p.style.animationDelay = (-Math.random() * 8).toFixed(1) + 's';
-                frag.appendChild(p);
-            }
-            container.appendChild(frag);
-        })();
+        var CHAT_HISTORY_KEY = 'chat-history';
+        var MAX_HISTORY = 50;
+        var MAX_LEN = 2000;
+        var lastUserText = '';
+        var currentRequest = null;
+        var requestEpoch = 0;
 
         /* ===== Toast ===== */
         var toastTimer = null;
@@ -148,22 +168,22 @@
             t.textContent = msg;
             t.classList.add('show');
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+            toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
         }
 
-        /* ===== Chat logic ===== */
-        var chatMessages = document.getElementById('chat-messages');
-        var chatLive = document.getElementById('chat-live');
-        var chatForm = document.getElementById('chat-form');
-        var chatInput = document.getElementById('chat-input');
-        var sendButton = document.getElementById('send-button');
-        var clearButton = document.getElementById('clear-button');
-        var CHAT_HISTORY_KEY = 'chat-history';
-        var MAX_HISTORY = 50;
-        var WELCOME_TEXT = 'Halo! Saya Rimuruassistant, asisten AI dari Dimas. Ada yang bisa saya bantu?';
-        var lastUserText = '';
+        /* ===== Theme toggle ===== */
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            try { localStorage.setItem('theme', theme); } catch (e) {}
+            var meta = document.getElementById('meta-theme-color');
+            if (meta) meta.setAttribute('content', theme === 'dark' ? '#080b10' : '#eef2f9');
+        }
+        themeToggle.addEventListener('click', function () {
+            var cur = document.documentElement.getAttribute('data-theme');
+            setTheme(cur === 'dark' ? 'light' : 'dark');
+        });
 
-        // Persistent sender ID
+        /* ===== Sender ID ===== */
         var senderId = null;
         try {
             senderId = localStorage.getItem('chat-sender-id');
@@ -175,7 +195,7 @@
             senderId = 'user-' + Date.now();
         }
 
-        /* ----- Safe markdown-lite: escape HTML, then bold/code/breaks ----- */
+        /* ===== Safe Markdown renderer (code blocks, inline code, bold, italic, lists, links) ===== */
         function escapeHTML(s) {
             return s.replace(/&/g, '&amp;')
                     .replace(/</g, '&lt;')
@@ -197,16 +217,65 @@
             });
         }
 
-        function renderMarkdown(src) {
-            var esc = escapeHTML(src);
+        function formatInline(raw) {
+            var esc = escapeHTML(raw);
             var parts = esc.split(/(`[^`]+`)/g);
             return parts.map(function (part, i) {
-                if (i % 2 === 1) {
-                    return '<code>' + part.slice(1, -1) + '</code>';
+                if (i % 2 === 1) return '<code>' + part.slice(1, -1) + '</code>';
+                return linkify(
+                    part.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+                        .replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, '$1<em>$2</em>')
+                );
+            }).join('');
+        }
+
+        function renderTextBlock(text) {
+            var lines = text.split('\n');
+            var html = '';
+            var inUl = false;
+            var inOl = false;
+
+            function closeLists() {
+                if (inUl) { html += '</ul>'; inUl = false; }
+                if (inOl) { html += '</ol>'; inOl = false; }
+            }
+
+            lines.forEach(function (line) {
+                var ul = line.match(/^\s*[-*]\s+(.+)$/);
+                var ol = line.match(/^\s*\d+\.\s+(.+)$/);
+                if (ul) {
+                    if (inOl) { html += '</ol>'; inOl = false; }
+                    if (!inUl) { html += '<ul>'; inUl = true; }
+                    html += '<li>' + formatInline(ul[1]) + '</li>';
+                } else if (ol) {
+                    if (inUl) { html += '</ul>'; inUl = false; }
+                    if (!inOl) { html += '<ol>'; inOl = true; }
+                    html += '<li>' + formatInline(ol[1]) + '</li>';
+                } else if (line.trim() === '') {
+                    closeLists();
+                } else {
+                    closeLists();
+                    html += '<p>' + formatInline(line) + '</p>';
                 }
-                return linkify(part
-                    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-                    .replace(/\n/g, '<br>'));
+            });
+            closeLists();
+            return html;
+        }
+
+        function renderMarkdown(src) {
+            var segments = src.split(/(```[\s\S]*?```)/g);
+            return segments.map(function (seg) {
+                if (seg.indexOf('```') === 0 && seg.slice(-3) === '```') {
+                    var inner = seg.slice(3, -3);
+                    var nl = inner.indexOf('\n');
+                    var lang = nl > -1 ? inner.slice(0, nl).trim() : '';
+                    var code = nl > -1 ? inner.slice(nl + 1) : inner;
+                    return '<div class="code-block"><div class="code-head"><span>' +
+                        escapeHTML(lang || 'kode') +
+                        '</span><button type="button" class="code-copy">Salin</button></div><pre><code>' +
+                        escapeHTML(code.replace(/\n$/, '')) + '</code></pre></div>';
+                }
+                return renderTextBlock(seg);
             }).join('');
         }
 
@@ -215,13 +284,55 @@
             return String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
         }
 
-        function scrollToBottom() {
-            chatMessages.scrollTop = chatMessages.scrollHeight;
+        function scrollToBottom(instant) {
+            if (instant) {
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            } else {
+                chatMessages.scrollTo({ top: chatMessages.scrollHeight, behavior: 'smooth' });
+            }
         }
 
-        // Add a message. opts: { persist: true, isError: false, showRetry: false }
+        function removeWelcome() {
+            var w = chatMessages.querySelector('.welcome-card');
+            if (w) w.remove();
+        }
+
+        function showWelcome() {
+            chatMessages.innerHTML = '';
+            var card = document.createElement('div');
+            card.className = 'welcome-card';
+            card.innerHTML =
+                '<img class="welcome-avatar" src="/bot/mascot.webp" alt="Rimuruassistant" onerror="this.style.display=\'none\'">' +
+                '<h2>Halo, ada yang bisa dibantu?</h2>' +
+                '<p>Tanya seputar Rimuru Bot WhatsApp, sosial media DimasAjaa, koding, atau obrolan harian.</p>' +
+                '<div class="starter-grid">' +
+                    '<button type="button" class="starter-card" data-text="Ceritakan tentang DimasAjaa dan bot WhatsApp Rimuru"><span class="starter-title">Tentang Dimas &amp; Bot Rimuru</span><span class="starter-sub">Info pembuat &amp; 141 fitur bot</span></button>' +
+                    '<button type="button" class="starter-card" data-text="Bagaimana cara gabung grup WhatsApp dan sewa bot Rimuru?"><span class="starter-title">Cara gabung grup &amp; sewa</span><span class="starter-sub">Link komunitas &amp; panduan sewa</span></button>' +
+                    '<button type="button" class="starter-card" data-text="Apa saja sosial media resmi DimasAjaa?"><span class="starter-title">Sosial media resmi</span><span class="starter-sub">Channel WA, GitHub, YouTube</span></button>' +
+                    '<button type="button" class="starter-card" data-text="Buatkan contoh kode JavaScript sederhana untuk fetch API"><span class="starter-title">Bantu bikin kode</span><span class="starter-sub">Tanya programming atau debugging</span></button>' +
+                '</div>';
+            card.querySelectorAll('.starter-card').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    if (currentRequest) return;
+                    sendChat(btn.dataset.text);
+                });
+            });
+            chatMessages.appendChild(card);
+        }
+
+        function copyText(text, successMsg) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(function () { toast(successMsg || 'Teks disalin'); })
+                    .catch(function () { toast('Gagal menyalin'); });
+            } else {
+                toast('Clipboard tidak tersedia');
+            }
+        }
+
         function addMessage(role, rawText, time, opts) {
             opts = opts || {};
+            removeWelcome();
             var persist = opts.persist !== false;
 
             var messageDiv = document.createElement('div');
@@ -251,21 +362,60 @@
                 }
             } else if (role === 'bot') {
                 bubble.innerHTML = renderMarkdown(rawText);
+                bubble.querySelectorAll('.code-copy').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        var pre = btn.closest('.code-block').querySelector('pre');
+                        if (pre) copyText(pre.textContent, 'Kode disalin');
+                    });
+                });
             } else {
                 bubble.textContent = rawText;
             }
             bubble.dataset.raw = rawText;
 
+            var meta = document.createElement('div');
+            meta.className = 'message-meta';
             var timeSpan = document.createElement('span');
             timeSpan.className = 'message-time';
             timeSpan.textContent = time || currentTime();
+            meta.appendChild(timeSpan);
+
+            if (role === 'bot' && !opts.isError) {
+                var copyBtn = document.createElement('button');
+                copyBtn.type = 'button';
+                copyBtn.className = 'msg-copy-btn';
+                copyBtn.innerHTML = '<svg class="icon"><use href="#i-copy"></use></svg><span>Salin</span>';
+                copyBtn.addEventListener('click', function () { copyText(rawText, 'Jawaban disalin'); });
+                meta.appendChild(copyBtn);
+            }
 
             messageDiv.appendChild(bubble);
-            messageDiv.appendChild(timeSpan);
+            messageDiv.appendChild(meta);
             chatMessages.appendChild(messageDiv);
-            scrollToBottom();
+            scrollToBottom(opts.silent);
+
             if (role === 'bot' && !opts.isError && !opts.silent && chatLive) {
                 chatLive.textContent = 'Rimuruassistant: ' + rawText;
+            }
+        }
+
+        function setBusy(busy) {
+            if (busy) {
+                sendButton.classList.add('is-stop');
+                sendButton.disabled = false;
+                sendButton.setAttribute('aria-label', 'Hentikan balasan');
+                sendButton.title = 'Hentikan';
+                sendIcon.innerHTML = '<use href="#i-stop"></use>';
+                statusText.textContent = 'Sedang mengetik…';
+                statusText.classList.add('typing');
+            } else {
+                sendButton.classList.remove('is-stop');
+                sendButton.disabled = !chatInput.value.trim();
+                sendButton.setAttribute('aria-label', 'Kirim pesan');
+                sendButton.title = 'Kirim';
+                sendIcon.innerHTML = '<use href="#i-send"></use>';
+                statusText.textContent = 'Online · Siap membantu';
+                statusText.classList.remove('typing');
             }
         }
 
@@ -273,56 +423,42 @@
             var messageDiv = document.createElement('div');
             messageDiv.className = 'message message--bot message--typing';
             messageDiv.dataset.persist = 'false';
-            messageDiv.id = 'typing-indicator';
             var bubble = document.createElement('div');
             bubble.className = 'message-bubble';
-            var sr = document.createElement('span');
-            sr.className = 'sr-only';
-            sr.textContent = 'Rimuruassistant sedang mengetik…';
-            bubble.appendChild(sr);
-            for (var i = 0; i < 3; i++) {
-                var dot = document.createElement('span');
-                dot.className = 'typing-dot';
-                dot.setAttribute('aria-hidden', 'true');
-                bubble.appendChild(dot);
-            }
+            bubble.innerHTML = '<span class="sr-only">Rimuruassistant sedang mengetik</span><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>';
             messageDiv.appendChild(bubble);
             chatMessages.appendChild(messageDiv);
             scrollToBottom();
             return messageDiv;
         }
 
-        function removeLoadingIndicator(el) {
-            if (el && el.parentNode) el.parentNode.removeChild(el);
+        function getPersistedMessages() {
+            var list = [];
+            chatMessages.querySelectorAll('.message').forEach(function (el) {
+                if (el.dataset.persist === 'false') return;
+                var role = el.classList.contains('message--user') ? 'user' : 'bot';
+                var bubble = el.querySelector('.message-bubble');
+                var time = el.querySelector('.message-time');
+                list.push({
+                    role: role,
+                    text: bubble ? (bubble.dataset.raw || '') : '',
+                    time: time ? time.textContent : ''
+                });
+            });
+            return list;
         }
 
-        /* ----- History (error messages are never persisted) ----- */
+        function saveHistory() {
+            try {
+                localStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify(getPersistedMessages().slice(-MAX_HISTORY)));
+            } catch (e) {}
+        }
+
         function loadHistory() {
             try {
                 return JSON.parse(localStorage.getItem(CHAT_HISTORY_KEY)) || [];
             } catch (e) { return []; }
         }
-
-        function saveHistory() {
-            try {
-                var messages = [];
-                chatMessages.querySelectorAll('.message').forEach(function (el) {
-                    if (el.dataset.persist === 'false') return;
-                    var role = el.classList.contains('message--user') ? 'user' : 'bot';
-                    var bubble = el.querySelector('.message-bubble');
-                    var time = el.querySelector('.message-time');
-                    messages.push({
-                        role: role,
-                        text: bubble ? (bubble.dataset.raw || '') : '',
-                        time: time ? time.textContent : ''
-                    });
-                });
-                localStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify(messages.slice(-MAX_HISTORY)));
-            } catch (e) { /* storage full/blocked: ignore */ }
-        }
-
-        var currentRequest = null;
-        var requestEpoch = 0;
 
         function clearChat() {
             requestEpoch++;
@@ -330,27 +466,30 @@
                 try { currentRequest.abort(); } catch (e) {}
                 currentRequest = null;
             }
-            chatMessages.innerHTML = '';
             try { localStorage.removeItem(CHAT_HISTORY_KEY); } catch (e) {}
             lastUserText = '';
-            addMessage('bot', WELCOME_TEXT);
-            saveHistory();
-            toast('Riwayat chat dihapus.');
+            setBusy(false);
+            showWelcome();
+            toast('Riwayat chat dihapus');
         }
 
         clearButton.addEventListener('click', clearChat);
 
-        /* ----- Send flow ----- */
         function sendChat(text, opts) {
             opts = opts || {};
             var epoch = ++requestEpoch;
             lastUserText = text;
+
+            var priorHistory = getPersistedMessages().slice(-8).map(function (m) {
+                return { role: m.role === 'user' ? 'user' : 'assistant', content: m.text };
+            });
+
             if (opts.echoUser !== false) {
                 addMessage('user', text);
                 saveHistory();
             }
 
-            sendButton.disabled = true;
+            setBusy(true);
             var loadingEl = addLoadingIndicator();
 
             var controller = new AbortController();
@@ -360,7 +499,7 @@
             fetch('/api/chat', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ message: text, senderId: senderId }),
+                body: JSON.stringify({ message: text, senderId: senderId, history: priorHistory }),
                 signal: controller.signal
             })
                 .then(function (response) {
@@ -372,8 +511,8 @@
                     });
                 })
                 .then(function (result) {
-                    if (epoch !== requestEpoch) return; // cleared or superseded
-                    removeLoadingIndicator(loadingEl);
+                    if (epoch !== requestEpoch) return;
+                    if (loadingEl && loadingEl.parentNode) loadingEl.remove();
                     if (result.status === 429) {
                         addMessage('bot', result.data.error || 'Terlalu banyak pesan. Tunggu sekitar 1 menit lalu coba lagi ya.', null, { isError: true, persist: false, showRetry: true });
                     } else if (result.data && result.data.reply) {
@@ -385,50 +524,74 @@
                 })
                 .catch(function (err) {
                     clearTimeout(timeoutId);
-                    if (epoch !== requestEpoch) return; // cleared or superseded
-                    removeLoadingIndicator(loadingEl);
+                    if (epoch !== requestEpoch) return;
+                    if (loadingEl && loadingEl.parentNode) loadingEl.remove();
                     var msg = (err && err.name === 'AbortError')
-                        ? 'Permintaan kehabisan waktu. Coba lagi ya.'
+                        ? 'Permintaan dihentikan atau kehabisan waktu.'
                         : 'Koneksi gagal. Periksa internet kamu lalu coba lagi.';
                     addMessage('bot', msg, null, { isError: true, persist: false, showRetry: true });
                 })
                 .finally(function () {
                     if (currentRequest === controller) currentRequest = null;
-                    sendButton.disabled = false;
+                    setBusy(false);
                     if (FINE_POINTER) chatInput.focus();
                 });
         }
 
-        // Suggestion chips: tap to send
-        document.querySelectorAll('#chips .chip').forEach(function (chip) {
-            chip.addEventListener('click', function () {
-                if (sendButton.disabled) return;
-                sendChat(chip.dataset.text || chip.textContent);
-            });
+        /* ===== Auto-growing textarea + Enter submit ===== */
+        function syncInputUI() {
+            chatInput.style.height = 'auto';
+            chatInput.style.height = Math.min(chatInput.scrollHeight, 140) + 'px';
+            var len = chatInput.value.length;
+            charCount.textContent = len + '/' + MAX_LEN;
+            charCount.classList.toggle('show', len > 1200);
+            charCount.classList.toggle('warn', len > MAX_LEN);
+            if (!currentRequest) {
+                sendButton.disabled = !chatInput.value.trim() || len > MAX_LEN;
+            }
+        }
+
+        chatInput.addEventListener('input', syncInputUI);
+        chatInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                chatForm.requestSubmit ? chatForm.requestSubmit() : chatForm.dispatchEvent(new Event('submit', { cancelable: true }));
+            }
         });
 
         chatForm.addEventListener('submit', function (e) {
             e.preventDefault();
+            if (currentRequest) {
+                try { currentRequest.abort(); } catch (err) {}
+                return;
+            }
             var text = chatInput.value.trim();
-            if (!text || sendButton.disabled) return;
-            if (text.length > 2000) {
-                addMessage('bot', 'Pesan terlalu panjang. Maksimal 2000 karakter ya.', null, { isError: true, persist: false });
+            if (!text) return;
+            if (text.length > MAX_LEN) {
+                toast('Maksimal ' + MAX_LEN + ' karakter');
                 return;
             }
             chatInput.value = '';
+            syncInputUI();
             sendChat(text);
         });
 
-        /* ----- Init: restore history or welcome ----- */
-        var savedHistory = loadHistory();
-        if (savedHistory.length > 0) {
-            savedHistory.forEach(function (msg) { addMessage(msg.role, msg.text, msg.time, { silent: true }); });
-        } else {
-            addMessage('bot', WELCOME_TEXT);
-            saveHistory();
-        }
+        /* ===== Scroll-to-bottom visibility ===== */
+        chatMessages.addEventListener('scroll', function () {
+            var gap = chatMessages.scrollHeight - chatMessages.scrollTop - chatMessages.clientHeight;
+            scrollBtn.classList.toggle('show', gap > 120);
+        }, { passive: true });
+        scrollBtn.addEventListener('click', function () { scrollToBottom(false); });
 
-        // Don't auto-open the keyboard on touch devices
+        /* ===== Init ===== */
+        var saved = loadHistory();
+        if (saved.length > 0) {
+            saved.forEach(function (msg) { addMessage(msg.role, msg.text, msg.time, { silent: true }); });
+            scrollToBottom(true);
+        } else {
+            showWelcome();
+        }
+        syncInputUI();
         if (FINE_POINTER) chatInput.focus();
     </script>
 </body>

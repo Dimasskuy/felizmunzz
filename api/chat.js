@@ -2,6 +2,7 @@ const rateLimitMap = new Map();
 const RATE_LIMIT_WINDOW = 60 * 1000;
 const RATE_LIMIT_MAX = 10;
 const MAX_MESSAGE_LENGTH = 2000;
+const MAX_HISTORY_ITEMS = 8;
 const UPSTREAM_TIMEOUT_MS = 55000;
 // Model bisa diganti via env OPENROUTER_MODEL tanpa ubah kode
 const MODEL = process.env.OPENROUTER_MODEL || 'openrouter/free';
@@ -17,6 +18,19 @@ function isRateLimited(senderId) {
     return entry.count > RATE_LIMIT_MAX;
 }
 
+function sanitizeHistory(history) {
+    if (!Array.isArray(history)) return [];
+    const clean = [];
+    for (const item of history.slice(-MAX_HISTORY_ITEMS)) {
+        if (!item || typeof item !== 'object') continue;
+        const role = item.role === 'assistant' || item.role === 'bot' ? 'assistant' : item.role === 'user' ? 'user' : null;
+        const content = typeof item.content === 'string' ? item.content.trim() : '';
+        if (!role || !content) continue;
+        clean.push({ role, content: content.slice(0, MAX_MESSAGE_LENGTH) });
+    }
+    return clean;
+}
+
 module.exports = async function handler(req, res) {
     res.setHeader('Content-Type', 'application/json');
 
@@ -25,7 +39,8 @@ module.exports = async function handler(req, res) {
     }
 
     try {
-        const { message, senderId } = req.body;
+        const body = req.body && typeof req.body === 'object' ? req.body : {};
+        const { message, senderId, history } = body;
 
         if (!message || typeof message !== 'string' || !senderId || typeof senderId !== 'string') {
             return res.status(400).json({ error: 'Pesan tidak valid. Tulis pesan dulu ya.' });
@@ -49,6 +64,33 @@ module.exports = async function handler(req, res) {
             return res.status(500).json({ error: 'Layanan AI belum dikonfigurasi. Coba lagi nanti.' });
         }
 
+        const systemMessage = {
+            role: 'system',
+            content: `Kamu adalah asisten AI bernama Rimuruassistant yang dibuat oleh Dimas (DimasAjaa), seorang pengembang bot WhatsApp dan Content Creator. Kamu ramah, sopan, dan menjawab dalam Bahasa Indonesia. Jawab singkat, rapi, dan jelas.
+
+INFORMASI TENTANG PEMBUAT DAN WEBSITE:
+- Nama: DimasAjaa
+- Nomor WhatsApp Owner: +6282257529886 (https://wa.me/6282257529886)
+- Nomor Bot WhatsApp Rimuru: +6288212798840 (https://wa.me/6288212798840?text=.menu)
+- Halaman Web Bot Rimuru (141 fitur, statistik & harga sewa): https://felizmunzz.vercel.app/bot/
+- WhatsApp Channel: https://whatsapp.com/channel/0029VaCvaNgBPzjcfrTixA1U
+- Grup Bot WhatsApp: https://chat.whatsapp.com/DXPU5F2cePXEaysvcImdUy
+- GitHub: https://github.com/dimasskuy
+- YouTube: https://youtube.com/@felizmunzz
+- Replit: https://replit.com/@dimaszkuy
+- Website Utama: https://felizmunzz.vercel.app
+
+TUGAS KAMU:
+- Jika ditanya siapa pembuatmu, jawab bahwa kamu dibuat oleh Dimas (DimasAjaa), pengembang bot WhatsApp.
+- Jika ada yang ingin menghubungi owner, berikan nomor WhatsApp: +6282257529886.
+- Jika ada yang ingin bergabung dengan grup atau channel, berikan link yang sesuai.
+- Jika ada yang bertanya tentang bot WhatsApp Rimuru (fitur, sewa, premium), arahkan ke https://felizmunzz.vercel.app/bot/ atau langsung chat bot dengan .menu.
+- Jika ada yang bertanya tentang sosial media, berikan link yang sesuai dari informasi di atas.`
+        };
+
+        const priorTurns = sanitizeHistory(history);
+        const messages = [systemMessage, ...priorTurns, { role: 'user', content: trimmed }];
+
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
 
@@ -59,38 +101,12 @@ module.exports = async function handler(req, res) {
                 headers: {
                     'Content-Type': 'application/json',
                     'Authorization': `Bearer ${apiKey}`,
-                    'HTTP-Referer': 'https://versite-vercel.vercel.app/',
+                    'HTTP-Referer': 'https://felizmunzz.vercel.app/',
                     'X-Title': 'DimasAjaa Chat'
                 },
                 body: JSON.stringify({
                     model: MODEL,
-                    messages: [
-                        {
-                            role: 'system',
-                            content: `Kamu adalah asisten AI bernama Rimuruassistant yang dibuat oleh Dimas (DimasAjaa), seorang pengembang bot WhatsApp dan Content Creator. Kamu ramah, sopan, dan menjawab dalam Bahasa Indonesia. Jawab singkat dan jelas, maksimal 2 paragraf.
-
-INFORMASI TENTANG PEMBUAT DAN WEBSITE:
-- Nama: DimasAjaa
-- Nomor WhatsApp: +6282257529886 (wa.me/6282257529886)
-- WhatsApp Channel: https://whatsapp.com/channel/0029VaCvaNgBPzjcfrTixA1U
-- Grup Bot WhatsApp: https://chat.whatsapp.com/DXPU5F2cePXEaysvcImdUy
-- GitHub: https://github.com/dimasskuy
-- YouTube: https://youtube.com/@felizmunzz
-- Replit: https://replit.com/@dimaszkuy
-- Website: https://felizmunzz.vercel.app
-
-TUGAS KAMU:
-- Jika ditanya siapa pembuatmu, jawab bahwa kamu dibuat oleh Dimas, pengembang bot WhatsApp.
-- Jika ada yang ingin menghubungi owner, berikan nomor WhatsApp: +6282257529886.
-- Jika ada yang ingin bergabung dengan grup atau channel, berikan link yang sesuai.
-- Jika ada yang bertanya tentang bot WhatsApp, arahkan ke grup WhatsApp atau hubungi owner langsung.
-- Jika ada yang bertanya tentang sosial media, berikan link yang sesuai dari informasi di atas.`
-                        },
-                        {
-                            role: 'user',
-                            content: trimmed
-                        }
-                    ],
+                    messages,
                     max_tokens: 2000
                 }),
                 signal: controller.signal
