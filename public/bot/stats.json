@@ -25,13 +25,13 @@
       "label": "Sab"
     },
     {
-      "hits": 105,
+      "hits": 107,
       "label": "Min"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 105,
+  "hits_today": 107,
   "success_pct": 96.9,
   "top_features": [
     {
@@ -65,7 +65,7 @@
       "name": "igdl"
     }
   ],
-  "total_hits": 17299,
-  "updated_at": "2026-12-06T18:40:59+07:00",
+  "total_hits": 17301,
+  "updated_at": "2026-12-06T19:10:44+07:00",
   "users": 847
 }
