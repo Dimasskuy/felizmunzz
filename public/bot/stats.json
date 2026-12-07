@@ -25,17 +25,17 @@
       "label": "Min"
     },
     {
-      "hits": 279,
+      "hits": 302,
       "label": "Sen"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 279,
+  "hits_today": 302,
   "success_pct": 96.9,
   "top_features": [
     {
-      "hits": 2678,
+      "hits": 2680,
       "label": "Unduh TikTok",
       "name": "tiktok"
     },
@@ -55,7 +55,7 @@
       "name": "brat"
     },
     {
-      "hits": 678,
+      "hits": 680,
       "label": "Putar Lagu",
       "name": "play"
     },
@@ -65,7 +65,7 @@
       "name": "igdl"
     }
   ],
-  "total_hits": 17439,
-  "updated_at": "2026-12-07T22:40:58+07:00",
+  "total_hits": 17462,
+  "updated_at": "2026-12-07T23:10:42+07:00",
   "users": 853
 }
