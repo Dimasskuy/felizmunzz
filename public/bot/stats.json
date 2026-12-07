@@ -25,13 +25,13 @@
       "label": "Min"
     },
     {
-      "hits": 104,
+      "hits": 107,
       "label": "Sen"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 104,
+  "hits_today": 107,
   "success_pct": 96.9,
   "top_features": [
     {
@@ -65,7 +65,7 @@
       "name": "igdl"
     }
   ],
-  "total_hits": 17264,
-  "updated_at": "2026-12-07T09:40:42+07:00",
+  "total_hits": 17267,
+  "updated_at": "2026-12-07T10:10:42+07:00",
   "users": 851
 }
