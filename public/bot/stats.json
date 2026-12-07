@@ -25,13 +25,13 @@
       "label": "Min"
     },
     {
-      "hits": 251,
+      "hits": 254,
       "label": "Sen"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 251,
+  "hits_today": 254,
   "success_pct": 96.9,
   "top_features": [
     {
@@ -45,7 +45,7 @@
       "name": "sticker"
     },
     {
-      "hits": 1216,
+      "hits": 1217,
       "label": "Tebak Bendera",
       "name": "tebakbendera"
     },
@@ -65,7 +65,7 @@
       "name": "igdl"
     }
   ],
-  "total_hits": 17411,
-  "updated_at": "2026-12-07T18:40:55+07:00",
+  "total_hits": 17414,
+  "updated_at": "2026-12-07T19:10:42+07:00",
   "users": 853
 }
