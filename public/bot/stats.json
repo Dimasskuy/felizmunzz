@@ -25,17 +25,17 @@
       "label": "Min"
     },
     {
-      "hits": 276,
+      "hits": 277,
       "label": "Sen"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 276,
+  "hits_today": 277,
   "success_pct": 96.9,
   "top_features": [
     {
-      "hits": 2676,
+      "hits": 2677,
       "label": "Unduh TikTok",
       "name": "tiktok"
     },
@@ -65,7 +65,7 @@
       "name": "igdl"
     }
   ],
-  "total_hits": 17436,
-  "updated_at": "2026-12-07T21:40:42+07:00",
+  "total_hits": 17437,
+  "updated_at": "2026-12-07T22:10:44+07:00",
   "users": 853
 }
