@@ -25,13 +25,13 @@
       "label": "Min"
     },
     {
-      "hits": 126,
+      "hits": 131,
       "label": "Sen"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 126,
+  "hits_today": 131,
   "success_pct": 96.9,
   "top_features": [
     {
@@ -55,7 +55,7 @@
       "name": "brat"
     },
     {
-      "hits": 677,
+      "hits": 678,
       "label": "Putar Lagu",
       "name": "play"
     },
@@ -65,7 +65,7 @@
       "name": "igdl"
     }
   ],
-  "total_hits": 17286,
-  "updated_at": "2026-12-07T11:10:42+07:00",
+  "total_hits": 17291,
+  "updated_at": "2026-12-07T11:40:42+07:00",
   "users": 851
 }
