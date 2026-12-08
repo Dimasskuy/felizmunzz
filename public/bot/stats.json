@@ -25,37 +25,37 @@
       "label": "Sel"
     },
     {
-      "hits": 0,
+      "hits": 1,
       "label": "Rab"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 0,
-  "success_pct": 96.9,
+  "hits_today": 1,
+  "success_pct": 97.0,
   "top_features": [
     {
-      "hits": 2675,
+      "hits": 2629,
       "label": "Unduh TikTok",
       "name": "tiktok"
     },
     {
-      "hits": 2197,
+      "hits": 2160,
       "label": "Pembuat Stiker",
       "name": "sticker"
     },
     {
-      "hits": 1230,
+      "hits": 1219,
       "label": "Tebak Bendera",
       "name": "tebakbendera"
     },
     {
-      "hits": 883,
+      "hits": 867,
       "label": "Stiker Brat",
       "name": "brat"
     },
     {
-      "hits": 669,
+      "hits": 662,
       "label": "Putar Lagu",
       "name": "play"
     },
@@ -65,7 +65,7 @@
       "name": "siapakahaku"
     }
   ],
-  "total_hits": 17378,
-  "updated_at": "2026-12-09T00:11:01+07:00",
+  "total_hits": 17090,
+  "updated_at": "2026-12-09T00:41:18+07:00",
   "users": 855
 }
