@@ -25,13 +25,13 @@
       "label": "Sen"
     },
     {
-      "hits": 72,
+      "hits": 85,
       "label": "Sel"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 72,
+  "hits_today": 85,
   "success_pct": 96.9,
   "top_features": [
     {
@@ -45,7 +45,7 @@
       "name": "sticker"
     },
     {
-      "hits": 1206,
+      "hits": 1207,
       "label": "Tebak Bendera",
       "name": "tebakbendera"
     },
@@ -65,7 +65,7 @@
       "name": "siapakahaku"
     }
   ],
-  "total_hits": 17295,
-  "updated_at": "2026-12-08T14:41:04+07:00",
+  "total_hits": 17308,
+  "updated_at": "2026-12-08T15:10:57+07:00",
   "users": 854
 }
