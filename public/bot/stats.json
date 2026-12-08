@@ -25,13 +25,13 @@
       "label": "Sen"
     },
     {
-      "hits": 32,
+      "hits": 42,
       "label": "Sel"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 32,
+  "hits_today": 42,
   "success_pct": 96.9,
   "top_features": [
     {
@@ -60,12 +60,12 @@
       "name": "play"
     },
     {
-      "hits": 550,
+      "hits": 551,
       "label": "Siapakahaku",
       "name": "siapakahaku"
     }
   ],
-  "total_hits": 17255,
-  "updated_at": "2026-12-08T07:11:10+07:00",
+  "total_hits": 17265,
+  "updated_at": "2026-12-08T07:41:03+07:00",
   "users": 853
 }
