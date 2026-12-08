@@ -25,17 +25,17 @@
       "label": "Sel"
     },
     {
-      "hits": 15,
+      "hits": 16,
       "label": "Rab"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 15,
+  "hits_today": 16,
   "success_pct": 97.0,
   "top_features": [
     {
-      "hits": 2629,
+      "hits": 2630,
       "label": "Unduh TikTok",
       "name": "tiktok"
     },
@@ -65,7 +65,7 @@
       "name": "siapakahaku"
     }
   ],
-  "total_hits": 17104,
-  "updated_at": "2026-12-09T05:41:01+07:00",
+  "total_hits": 17105,
+  "updated_at": "2026-12-09T06:10:58+07:00",
   "users": 855
 }
