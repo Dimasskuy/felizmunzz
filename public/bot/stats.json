@@ -25,17 +25,17 @@
       "label": "Sen"
     },
     {
-      "hits": 104,
+      "hits": 129,
       "label": "Sel"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 104,
+  "hits_today": 129,
   "success_pct": 96.9,
   "top_features": [
     {
-      "hits": 2663,
+      "hits": 2664,
       "label": "Unduh TikTok",
       "name": "tiktok"
     },
@@ -45,7 +45,7 @@
       "name": "sticker"
     },
     {
-      "hits": 1207,
+      "hits": 1229,
       "label": "Tebak Bendera",
       "name": "tebakbendera"
     },
@@ -65,7 +65,7 @@
       "name": "siapakahaku"
     }
   ],
-  "total_hits": 17327,
-  "updated_at": "2026-12-08T17:41:26+07:00",
+  "total_hits": 17352,
+  "updated_at": "2026-12-08T18:10:56+07:00",
   "users": 854
 }
