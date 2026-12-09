@@ -1,10 +1,6 @@
 {
   "daily": [
     {
-      "hits": 144,
-      "label": "Kam"
-    },
-    {
       "hits": 216,
       "label": "Jum"
     },
@@ -27,11 +23,15 @@
     {
       "hits": 89,
       "label": "Rab"
+    },
+    {
+      "hits": 0,
+      "label": "Kam"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 89,
+  "hits_today": 0,
   "success_pct": 97.0,
   "top_features": [
     {
@@ -66,6 +66,6 @@
     }
   ],
   "total_hits": 17178,
-  "updated_at": "2026-12-09T23:41:04+07:00",
+  "updated_at": "2026-12-10T00:12:11+07:00",
   "users": 857
 }
