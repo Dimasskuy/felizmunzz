@@ -25,17 +25,17 @@
       "label": "Sel"
     },
     {
-      "hits": 77,
+      "hits": 85,
       "label": "Rab"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 77,
+  "hits_today": 85,
   "success_pct": 97.0,
   "top_features": [
     {
-      "hits": 2638,
+      "hits": 2640,
       "label": "Unduh TikTok",
       "name": "tiktok"
     },
@@ -55,7 +55,7 @@
       "name": "brat"
     },
     {
-      "hits": 669,
+      "hits": 670,
       "label": "Putar Lagu",
       "name": "play"
     },
@@ -65,7 +65,7 @@
       "name": "siapakahaku"
     }
   ],
-  "total_hits": 17166,
-  "updated_at": "2026-12-09T21:11:11+07:00",
-  "users": 856
+  "total_hits": 17174,
+  "updated_at": "2026-12-09T21:40:59+07:00",
+  "users": 857
 }
