@@ -25,13 +25,13 @@
       "label": "Sel"
     },
     {
-      "hits": 87,
+      "hits": 88,
       "label": "Rab"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 87,
+  "hits_today": 88,
   "success_pct": 97.0,
   "top_features": [
     {
@@ -40,7 +40,7 @@
       "name": "tiktok"
     },
     {
-      "hits": 2166,
+      "hits": 2167,
       "label": "Pembuat Stiker",
       "name": "sticker"
     },
@@ -65,7 +65,7 @@
       "name": "siapakahaku"
     }
   ],
-  "total_hits": 17176,
-  "updated_at": "2026-12-09T22:11:16+07:00",
+  "total_hits": 17177,
+  "updated_at": "2026-12-09T22:41:18+07:00",
   "users": 857
 }
