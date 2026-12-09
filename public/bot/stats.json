@@ -25,13 +25,13 @@
       "label": "Sel"
     },
     {
-      "hits": 60,
+      "hits": 74,
       "label": "Rab"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 60,
+  "hits_today": 74,
   "success_pct": 97.0,
   "top_features": [
     {
@@ -40,7 +40,7 @@
       "name": "tiktok"
     },
     {
-      "hits": 2161,
+      "hits": 2164,
       "label": "Pembuat Stiker",
       "name": "sticker"
     },
@@ -55,7 +55,7 @@
       "name": "brat"
     },
     {
-      "hits": 667,
+      "hits": 669,
       "label": "Putar Lagu",
       "name": "play"
     },
@@ -65,7 +65,7 @@
       "name": "siapakahaku"
     }
   ],
-  "total_hits": 17149,
-  "updated_at": "2026-12-09T19:11:05+07:00",
+  "total_hits": 17163,
+  "updated_at": "2026-12-09T19:40:58+07:00",
   "users": 856
 }
