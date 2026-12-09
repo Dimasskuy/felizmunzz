@@ -25,17 +25,17 @@
       "label": "Rab"
     },
     {
-      "hits": 3,
+      "hits": 16,
       "label": "Kam"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 3,
+  "hits_today": 16,
   "success_pct": 97.0,
   "top_features": [
     {
-      "hits": 2597,
+      "hits": 2598,
       "label": "Unduh TikTok",
       "name": "tiktok"
     },
@@ -60,12 +60,12 @@
       "name": "play"
     },
     {
-      "hits": 554,
+      "hits": 565,
       "label": "Siapakahaku",
       "name": "siapakahaku"
     }
   ],
-  "total_hits": 16866,
-  "updated_at": "2026-12-10T06:11:08+07:00",
+  "total_hits": 16879,
+  "updated_at": "2026-12-10T06:41:15+07:00",
   "users": 857
 }
