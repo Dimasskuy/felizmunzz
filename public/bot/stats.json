@@ -25,13 +25,13 @@
       "label": "Sel"
     },
     {
-      "hits": 34,
+      "hits": 38,
       "label": "Rab"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 34,
+  "hits_today": 38,
   "success_pct": 97.0,
   "top_features": [
     {
@@ -65,7 +65,7 @@
       "name": "siapakahaku"
     }
   ],
-  "total_hits": 17123,
-  "updated_at": "2026-12-09T12:41:13+07:00",
+  "total_hits": 17127,
+  "updated_at": "2026-12-09T13:10:54+07:00",
   "users": 855
 }
