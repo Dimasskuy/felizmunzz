@@ -25,13 +25,13 @@
       "label": "Sel"
     },
     {
-      "hits": 75,
+      "hits": 76,
       "label": "Rab"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 75,
+  "hits_today": 76,
   "success_pct": 97.0,
   "top_features": [
     {
@@ -50,7 +50,7 @@
       "name": "tebakbendera"
     },
     {
-      "hits": 867,
+      "hits": 868,
       "label": "Stiker Brat",
       "name": "brat"
     },
@@ -65,7 +65,7 @@
       "name": "siapakahaku"
     }
   ],
-  "total_hits": 17164,
-  "updated_at": "2026-12-09T20:11:11+07:00",
+  "total_hits": 17165,
+  "updated_at": "2026-12-09T20:41:03+07:00",
   "users": 856
 }
