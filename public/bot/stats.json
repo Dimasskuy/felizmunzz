@@ -25,37 +25,37 @@
       "label": "Kam"
     },
     {
-      "hits": 0,
+      "hits": 1,
       "label": "Jum"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 0,
+  "hits_today": 1,
   "success_pct": 97.0,
   "top_features": [
     {
-      "hits": 2619,
+      "hits": 2589,
       "label": "Unduh TikTok",
       "name": "tiktok"
     },
     {
-      "hits": 2165,
+      "hits": 2153,
       "label": "Pembuat Stiker",
       "name": "sticker"
     },
     {
-      "hits": 1223,
+      "hits": 1204,
       "label": "Tebak Bendera",
       "name": "tebakbendera"
     },
     {
-      "hits": 852,
+      "hits": 829,
       "label": "Stiker Brat",
       "name": "brat"
     },
     {
-      "hits": 644,
+      "hits": 618,
       "label": "Putar Lagu",
       "name": "play"
     },
@@ -65,7 +65,7 @@
       "name": "siapakahaku"
     }
   ],
-  "total_hits": 17047,
-  "updated_at": "2026-12-11T01:41:11+07:00",
+  "total_hits": 16834,
+  "updated_at": "2026-12-11T02:11:03+07:00",
   "users": 860
 }
