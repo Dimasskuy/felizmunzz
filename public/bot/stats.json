@@ -25,13 +25,13 @@
       "label": "Rab"
     },
     {
-      "hits": 97,
+      "hits": 135,
       "label": "Kam"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 97,
+  "hits_today": 135,
   "success_pct": 97.0,
   "top_features": [
     {
@@ -40,7 +40,7 @@
       "name": "tiktok"
     },
     {
-      "hits": 2131,
+      "hits": 2164,
       "label": "Pembuat Stiker",
       "name": "sticker"
     },
@@ -50,7 +50,7 @@
       "name": "tebakbendera"
     },
     {
-      "hits": 848,
+      "hits": 849,
       "label": "Stiker Brat",
       "name": "brat"
     },
@@ -60,12 +60,12 @@
       "name": "play"
     },
     {
-      "hits": 565,
+      "hits": 566,
       "label": "Siapakahaku",
       "name": "siapakahaku"
     }
   ],
-  "total_hits": 16960,
-  "updated_at": "2026-12-10T17:41:04+07:00",
+  "total_hits": 16998,
+  "updated_at": "2026-12-10T18:11:02+07:00",
   "users": 858
 }
