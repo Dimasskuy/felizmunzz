@@ -25,13 +25,13 @@
       "label": "Rab"
     },
     {
-      "hits": 16,
+      "hits": 18,
       "label": "Kam"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 16,
+  "hits_today": 18,
   "success_pct": 97.0,
   "top_features": [
     {
@@ -65,7 +65,7 @@
       "name": "siapakahaku"
     }
   ],
-  "total_hits": 16879,
-  "updated_at": "2026-12-10T06:41:15+07:00",
+  "total_hits": 16881,
+  "updated_at": "2026-12-10T07:11:09+07:00",
   "users": 857
 }
