@@ -25,13 +25,13 @@
       "label": "Kam"
     },
     {
-      "hits": 43,
+      "hits": 58,
       "label": "Jum"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 43,
+  "hits_today": 58,
   "success_pct": 97.0,
   "top_features": [
     {
@@ -65,7 +65,7 @@
       "name": "siapakahaku"
     }
   ],
-  "total_hits": 16876,
-  "updated_at": "2026-12-11T12:41:02+07:00",
-  "users": 860
+  "total_hits": 16891,
+  "updated_at": "2026-12-11T13:11:00+07:00",
+  "users": 861
 }
