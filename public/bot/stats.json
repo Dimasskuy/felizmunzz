@@ -25,22 +25,22 @@
       "label": "Kam"
     },
     {
-      "hits": 60,
+      "hits": 63,
       "label": "Jum"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 60,
+  "hits_today": 63,
   "success_pct": 97.0,
   "top_features": [
     {
-      "hits": 2593,
+      "hits": 2594,
       "label": "Unduh TikTok",
       "name": "tiktok"
     },
     {
-      "hits": 2155,
+      "hits": 2156,
       "label": "Pembuat Stiker",
       "name": "sticker"
     },
@@ -65,7 +65,7 @@
       "name": "siapakahaku"
     }
   ],
-  "total_hits": 16893,
-  "updated_at": "2026-12-11T13:41:05+07:00",
+  "total_hits": 16896,
+  "updated_at": "2026-12-11T14:11:01+07:00",
   "users": 861
 }
