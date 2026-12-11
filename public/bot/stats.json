@@ -25,17 +25,17 @@
       "label": "Kam"
     },
     {
-      "hits": 123,
+      "hits": 152,
       "label": "Jum"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 123,
+  "hits_today": 152,
   "success_pct": 97.0,
   "top_features": [
     {
-      "hits": 2606,
+      "hits": 2609,
       "label": "Unduh TikTok",
       "name": "tiktok"
     },
@@ -45,7 +45,7 @@
       "name": "sticker"
     },
     {
-      "hits": 1210,
+      "hits": 1221,
       "label": "Tebak Bendera",
       "name": "tebakbendera"
     },
@@ -55,7 +55,7 @@
       "name": "brat"
     },
     {
-      "hits": 618,
+      "hits": 620,
       "label": "Putar Lagu",
       "name": "play"
     },
@@ -65,7 +65,7 @@
       "name": "siapakahaku"
     }
   ],
-  "total_hits": 16956,
-  "updated_at": "2026-12-11T19:11:13+07:00",
-  "users": 861
+  "total_hits": 16985,
+  "updated_at": "2026-12-11T20:11:33+07:00",
+  "users": 862
 }
