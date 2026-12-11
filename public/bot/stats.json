@@ -25,17 +25,17 @@
       "label": "Kam"
     },
     {
-      "hits": 162,
+      "hits": 173,
       "label": "Jum"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 162,
+  "hits_today": 173,
   "success_pct": 97.0,
   "top_features": [
     {
-      "hits": 2610,
+      "hits": 2611,
       "label": "Unduh TikTok",
       "name": "tiktok"
     },
@@ -50,7 +50,7 @@
       "name": "tebakbendera"
     },
     {
-      "hits": 831,
+      "hits": 832,
       "label": "Stiker Brat",
       "name": "brat"
     },
@@ -65,7 +65,7 @@
       "name": "siapakahaku"
     }
   ],
-  "total_hits": 16995,
-  "updated_at": "2026-12-11T20:41:10+07:00",
-  "users": 862
+  "total_hits": 17006,
+  "updated_at": "2026-12-11T21:10:52+07:00",
+  "users": 863
 }
