@@ -25,17 +25,17 @@
       "label": "Kam"
     },
     {
-      "hits": 21,
+      "hits": 22,
       "label": "Jum"
     }
   ],
   "features": 141,
   "groups": 17,
-  "hits_today": 21,
+  "hits_today": 22,
   "success_pct": 97.0,
   "top_features": [
     {
-      "hits": 2592,
+      "hits": 2593,
       "label": "Unduh TikTok",
       "name": "tiktok"
     },
@@ -65,7 +65,7 @@
       "name": "siapakahaku"
     }
   ],
-  "total_hits": 16854,
-  "updated_at": "2026-12-11T09:10:42+07:00",
+  "total_hits": 16855,
+  "updated_at": "2026-12-11T09:41:07+07:00",
   "users": 860
 }
