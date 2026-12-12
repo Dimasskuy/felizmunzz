@@ -25,17 +25,17 @@
       "label": "Sab"
     },
     {
-      "hits": 1,
+      "hits": 20,
       "label": "Min"
     }
   ],
   "features": 287,
   "groups": 17,
-  "hits_today": 1,
+  "hits_today": 20,
   "success_pct": 97.1,
   "top_features": [
     {
-      "hits": 2581,
+      "hits": 2582,
       "label": "Unduh TikTok",
       "name": "tiktok"
     },
@@ -45,7 +45,7 @@
       "name": "sticker"
     },
     {
-      "hits": 1210,
+      "hits": 1226,
       "label": "Tebak Bendera",
       "name": "tebakbendera"
     },
@@ -65,7 +65,7 @@
       "name": "siapakahaku"
     }
   ],
-  "total_hits": 16513,
-  "updated_at": "2026-12-13T01:41:32+07:00",
+  "total_hits": 16532,
+  "updated_at": "2026-12-13T02:41:21+07:00",
   "users": 869
 }
