@@ -6,7 +6,7 @@
 <title>Rimuru Assistant v1.2.5 — Bot WhatsApp 287 Fitur</title>
 <link rel="icon" type="image/webp" href="mascot.webp">
 <meta name="description" content="Rimuru Assistant v1.2.5, bot WhatsApp dengan 287 fitur. Ada RPG Tempest 150 fitur (kerja, Labirin Tempest, guild, pet), downloader, stiker, game grup, admin grup, dan tools. Gratis dipakai, sewa dan premium tersedia.">
-<meta name="theme-color" content="#080D10">
+<meta name="theme-color" content="#101418">
 <meta property="og:title" content="Rimuru Assistant v1.2.5 — Bot WhatsApp 287 Fitur">
 <meta property="og:description" content="Bot WhatsApp aktif 24 jam, sekarang v1.2.5 dengan 287 fitur: RPG Tempest 150 fitur, unduh TikTok/IG tanpa watermark, stiker 60fps, game grup, dan admin otomatis.">
 <meta property="og:image" content="https://felizmunzz.vercel.app/bot/og.jpg">
@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://felizmunzz.vercel.app/bot/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://felizmunzz.vercel.app/bot/og.jpg">
-<script>(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(!t){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.dataset.theme=t;if(t==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content","#F4F8FA");}}}catch(e){document.documentElement.dataset.theme="dark";}})();</script>
+<script>(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(!t){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.dataset.theme=t;if(t==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content","#F3F6F9");}}}catch(e){document.documentElement.dataset.theme="dark";}})();</script>
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="bot.css">
 </head>
@@ -65,39 +65,38 @@
           <span class="eyebrow-sep" aria-hidden="true">·</span>
           <span class="mono">v1.2.5 · statistik langsung dari database bot</span>
         </p>
-        <h1>Asisten WhatsApp dengan <span id="heroFeatCount" class="num">287</span> fitur untuk grupmu</h1>
-        <p class="lede">Satu bot buat grup WhatsApp kamu: RPG Tempest 150 fitur, downloader TikTok tanpa watermark, stiker, game grup, dan saringan spam. Gratis dipakai, jalan 24 jam.</p>
+        <h1>Slime biru, <span id="heroFeatCount" class="num">287</span> fitur, angka yang jujur</h1>
+        <p class="lede">Rimuru Assistant buat grup WhatsApp kamu: RPG Tempest 150 fitur, downloader TikTok tanpa watermark, stiker, game grup, dan saringan spam. Gratis dipakai, jalan 24 jam. Statistik di halaman ini bukan karangan, semuanya diambil dari database bot.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://wa.me/6288212798840?text=.menu" target="_blank" rel="noopener">Mulai chat bot</a>
-          <a class="btn btn-ghost" href="#fitur">Jelajahi fitur</a>
+          <a class="btn btn-primary" href="https://wa.me/6288212798840?text=.menu" target="_blank" rel="noopener">Chat bot sekarang</a>
+          <a class="btn btn-ghost" href="#fitur">Lihat semua fitur</a>
         </div>
         <p class="hero-note">Ketik <span class="inline-code mono">.menu</span> buat lihat semuanya. Baru main RPG? Mulai dari <span class="inline-code mono">.tutorial</span>, atau coba simulasinya di layar chat.</p>
       </div>
 
-      <div class="phone-wrap">
-        <div class="phone" id="heroPhone" role="group" aria-label="Simulasi percakapan dengan Rimuru Assistant">
-          <div class="phone-head">
-            <div class="avatar"><img src="mascot.webp" alt="Maskot slime Rimuru Assistant" width="36" height="36" loading="eager" decoding="async"></div>
-            <div class="phone-meta">
-              <p class="phone-name">Rimuru Assistant</p>
+      <div class="hero-visual">
+        <img class="slime-hero" src="mascot-slime.png" alt="" width="760" height="689" decoding="async">
+        <div class="phone-wrap">
+          <div class="phone" id="heroPhone" role="group" aria-label="Simulasi percakapan dengan Rimuru Assistant">
+            <div class="phone-head">
+              <div class="avatar"><img src="mascot-slime.png" alt="Maskot slime Rimuru Assistant" width="36" height="36" loading="eager" decoding="async"></div>
+              <div class="phone-meta">
+                <p class="phone-name">Rimuru Assistant</p>
+              </div>
               <p class="phone-status" id="phoneState">online</p>
             </div>
-            <button class="phone-replay" id="replayChat" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg>
-              <span>Ulang</span>
-            </button>
-          </div>
-          <div class="chat" id="chatBox" role="log" aria-live="off" aria-label="Contoh percakapan"></div>
-          <div class="sim-bar">
-            <p class="sim-label">Coba simulasi</p>
-            <div class="sim-track" role="group" aria-label="Pilih contoh percakapan">
-              <button type="button" class="sim-btn" data-sim="default" aria-pressed="true">Menu</button>
-              <button type="button" class="sim-btn" data-sim="rpg" aria-pressed="false">RPG</button>
-              <button type="button" class="sim-btn" data-sim="tiktok" aria-pressed="false">TikTok</button>
-              <button type="button" class="sim-btn" data-sim="sticker" aria-pressed="false">Stiker</button>
-              <button type="button" class="sim-btn" data-sim="game" aria-pressed="false">Game</button>
-              <button type="button" class="sim-btn" data-sim="sholat" aria-pressed="false">Sholat</button>
-              <button type="button" class="sim-btn" data-sim="playcall" aria-pressed="false">Playcall</button>
+            <div class="chat" id="chatBox" role="log" aria-live="off" aria-label="Contoh percakapan"></div>
+            <div class="sim-bar">
+              <p class="sim-label">Coba simulasi</p>
+              <div class="sim-track" role="group" aria-label="Pilih contoh percakapan">
+                <button type="button" class="sim-btn" data-sim="default" aria-pressed="true">Menu</button>
+                <button type="button" class="sim-btn" data-sim="rpg" aria-pressed="false">RPG</button>
+                <button type="button" class="sim-btn" data-sim="tiktok" aria-pressed="false">TikTok</button>
+                <button type="button" class="sim-btn" data-sim="sticker" aria-pressed="false">Stiker</button>
+                <button type="button" class="sim-btn" data-sim="game" aria-pressed="false">Game</button>
+                <button type="button" class="sim-btn" data-sim="sholat" aria-pressed="false">Sholat</button>
+                <button type="button" class="sim-btn" data-sim="playcall" aria-pressed="false">Playcall</button>
+              </div>
             </div>
           </div>
         </div>
@@ -504,7 +503,9 @@
   <section class="block" aria-labelledby="ctaTitle">
     <div class="wrap">
       <div class="cta-band reveal" id="ctaBand">
-        <img class="float" src="mascot.webp" alt="Maskot slime Rimuru Assistant" width="96" height="96" loading="lazy" decoding="async">
+        <div class="float-tile">
+          <img class="float" src="mascot-slime.png" alt="Maskot slime Rimuru Assistant" width="760" height="689" loading="lazy" decoding="async">
+        </div>
         <div>
           <h2 id="ctaTitle">Grup kamu sepi? Bawa Rimuru masuk</h2>
           <p>Ada RPG buat dimainkan bareng, game buat ramein grup, downloader buat konten, dan penjaga grup yang jalan terus. Coba gratis dulu, sewa belakangan kalau cocok.</p>

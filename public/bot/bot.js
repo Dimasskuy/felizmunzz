@@ -26,7 +26,7 @@
 
   function paintTheme(theme) {
     root.dataset.theme = theme;
-    if (themeMeta) themeMeta.setAttribute("content", theme === "light" ? "#F4F8FA" : "#080D10");
+    if (themeMeta) themeMeta.setAttribute("content", theme === "light" ? "#F3F6F9" : "#101418");
     if (themeBtn) {
       const next = theme === "light" ? "gelap" : "terang";
       themeBtn.setAttribute("aria-label", "Aktifkan tema " + next);
@@ -168,7 +168,7 @@
     if (m.sticker) {
       node.classList.add("sticker");
       const img = document.createElement("img");
-      img.src = "mascot.webp";
+      img.src = "mascot-slime.png";
       img.alt = "Stiker slime Rimuru";
       img.width = 104;
       img.height = 104;
@@ -237,6 +237,29 @@
     return clampMs(SIM_COMPOSE_BASE + len * SIM_COMPOSE_PER_CHAR, SIM_COMPOSE_MIN, SIM_COMPOSE_MAX);
   }
 
+  function scrollChat() {
+    if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  /* Keep only the messages that fit the phone: the top ones are already
+     scrolled out of view, so dropping them changes nothing on screen.
+     A little headroom is kept so a typing bubble never touches the header. */
+  function trimChat() {
+    if (!chatBox) return;
+    let list = chatBox.querySelectorAll(".msg.on:not(.typing)");
+    while (list.length > 1 && chatBox.scrollHeight > chatBox.clientHeight - 28) {
+      list[0].remove();
+      list = chatBox.querySelectorAll(".msg.on:not(.typing)");
+    }
+    scrollChat();
+  }
+
+  function revealMessage(node, typing, isLast) {
+    node.classList.add("on");
+    if (isLast && typing) typing.remove();
+    trimChat();
+  }
+
   function playSim(key) {
     if (!chatBox) return;
     currentSim = key || currentSim;
@@ -259,9 +282,12 @@
     typing.setAttribute("aria-hidden", "true");
     typing.innerHTML = '<div class="bubble"><span></span><span></span><span></span></div>';
     chatBox.appendChild(typing);
+    scrollChat();
 
     if (reduceMotion.matches) {
       nodes.forEach((n) => n.classList.add("on"));
+      typing.remove();
+      trimChat();
       return;
     }
 
@@ -270,6 +296,7 @@
 
     nodes.forEach((node, i) => {
       const dir = msgs[i].dir;
+      const isLast = i === msgs.length - 1;
 
       if (dir === "in") {
         const followUp = prevDir === "in";
@@ -278,12 +305,13 @@
 
         chatLater(() => {
           typing.classList.add("on");
+          trimChat();
           if (phoneState) phoneState.textContent = "mengetik…";
         }, typingStarts);
 
         chatLater(() => {
           typing.classList.remove("on");
-          node.classList.add("on");
+          revealMessage(node, typing, isLast);
           if (phoneState) phoneState.textContent = "online";
         }, messageAt);
 
@@ -291,7 +319,7 @@
       } else {
         if (prevDir === "in") t += composeTime(msgs, i);
         else if (prevDir === "out") t += SIM_DOUBLE_TAP;
-        chatLater(() => node.classList.add("on"), t);
+        chatLater(() => revealMessage(node, typing, isLast), t);
       }
 
       prevDir = dir;
@@ -305,9 +333,6 @@
       playSim(btn.dataset.sim);
     });
   });
-
-  const replayBtn = $("replayChat");
-  if (replayBtn) replayBtn.addEventListener("click", () => playSim(currentSim));
 
   /* ---------- stats: fetch only ---------- */
 
