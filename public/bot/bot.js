@@ -190,6 +190,48 @@
     });
   }
 
+  /* Ritme simulasi dibuat seperti orang chat sungguhan: bot baru "mengetik"
+     setelah jeda reaksi, lama mengetik mengikuti panjang balasan, dan pesan
+     berikutnya menunggu lawan bicara membaca dulu. Semua dalam milidetik. */
+  const SIM_START = 300;
+  const SIM_REACTION = 520;
+  const SIM_FOLLOW_UP = 280;
+  const SIM_TYPING_BASE = 750;
+  const SIM_TYPING_PER_CHAR = 12;
+  const SIM_TYPING_MIN = 1100;
+  const SIM_TYPING_MAX = 2200;
+  const SIM_STICKER_TYPING = 1100;
+  const SIM_FOLLOW_UP_TYPING_MAX = 1300;
+  const SIM_COMPOSE_BASE = 850;
+  const SIM_COMPOSE_PER_CHAR = 32;
+  const SIM_COMPOSE_MIN = 1000;
+  const SIM_COMPOSE_MAX = 1800;
+  const SIM_DOUBLE_TAP = 450;
+
+  const clampMs = (value, min, max) => Math.min(max, Math.max(min, value));
+
+  function plainText(m) {
+    if (m.sticker) return "";
+    return (m.html || "")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&nbsp;/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function typingTime(msgs, i) {
+    const followUp = i > 0 && msgs[i - 1].dir === "in";
+    if (msgs[i].sticker) return followUp ? 800 : SIM_STICKER_TYPING;
+    const len = plainText(msgs[i]).length;
+    if (followUp) return clampMs(600 + len * 7, 800, SIM_FOLLOW_UP_TYPING_MAX);
+    return clampMs(SIM_TYPING_BASE + len * SIM_TYPING_PER_CHAR, SIM_TYPING_MIN, SIM_TYPING_MAX);
+  }
+
+  function composeTime(msgs, i) {
+    const len = plainText(msgs[i]).length;
+    return clampMs(SIM_COMPOSE_BASE + len * SIM_COMPOSE_PER_CHAR, SIM_COMPOSE_MIN, SIM_COMPOSE_MAX);
+  }
+
   function playSim(key) {
     if (!chatBox) return;
     currentSim = key || currentSim;
@@ -198,6 +240,7 @@
 
     const msgs = getSimMessages(currentSim);
     chatBox.innerHTML = "";
+    if (phoneState) phoneState.textContent = "online";
 
     const nodes = msgs.map((m) => {
       const node = buildMessage(m);
@@ -214,30 +257,39 @@
 
     if (reduceMotion.matches) {
       nodes.forEach((n) => n.classList.add("on"));
-      if (phoneState) phoneState.textContent = "online";
       return;
     }
 
-    let t = 160;
+    let t = SIM_START;
+    let prevDir = "";
+
     nodes.forEach((node, i) => {
-      const isIn = msgs[i].dir === "in";
-      if (isIn) {
-        const startsAt = t;
+      const dir = msgs[i].dir;
+
+      if (dir === "in") {
+        const followUp = prevDir === "in";
+        const typingStarts = t + (followUp ? SIM_FOLLOW_UP : SIM_REACTION);
+        const messageAt = typingStarts + typingTime(msgs, i);
+
         chatLater(() => {
           typing.classList.add("on");
           if (phoneState) phoneState.textContent = "mengetik…";
-        }, startsAt);
-        t += 460;
+        }, typingStarts);
+
         chatLater(() => {
           typing.classList.remove("on");
           node.classList.add("on");
           if (phoneState) phoneState.textContent = "online";
-        }, t);
-        t += 360;
+        }, messageAt);
+
+        t = messageAt;
       } else {
+        if (prevDir === "in") t += composeTime(msgs, i);
+        else if (prevDir === "out") t += SIM_DOUBLE_TAP;
         chatLater(() => node.classList.add("on"), t);
-        t += 320;
       }
+
+      prevDir = dir;
     });
   }
 
