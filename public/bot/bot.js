@@ -1,0 +1,677 @@
+/* Rimuru Assistant — bot page behaviour
+   Stats come from ./stats.json only. No duplicated fallback numbers. */
+
+(() => {
+  "use strict";
+
+  const GROUP_LINK = "https://chat.whatsapp.com/DXPU5F2cePXEaysvcImdUy";
+  const FEATURES = 287;
+  const RPG_FEATURES = 150;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => Math.round(n).toLocaleString("id-ID");
+  const fmtPct = (n) => (Math.round(n * 10) / 10).toLocaleString("id-ID") + "%";
+
+  /* ---------- theme ---------- */
+
+  const root = document.documentElement;
+  const themeBtn = $("themeToggle");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function paintTheme(theme) {
+    root.dataset.theme = theme;
+    if (themeMeta) themeMeta.setAttribute("content", theme === "light" ? "#F3F7F1" : "#0B0F0C");
+    if (themeBtn) {
+      const next = theme === "light" ? "gelap" : "terang";
+      themeBtn.setAttribute("aria-label", "Aktifkan tema " + next);
+      themeBtn.setAttribute("aria-pressed", String(theme === "light"));
+    }
+    try { localStorage.setItem("theme", theme); } catch (e) { /* private mode */ }
+  }
+
+  if (themeBtn) {
+    paintTheme(root.dataset.theme === "light" ? "light" : "dark");
+    themeBtn.addEventListener("click", () => {
+      const next = root.dataset.theme === "light" ? "dark" : "light";
+      if (document.startViewTransition && !reduceMotion.matches) {
+        document.startViewTransition(() => paintTheme(next));
+      } else {
+        paintTheme(next);
+      }
+    });
+  }
+
+  /* ---------- toast ---------- */
+
+  const toastEl = $("toast");
+  let toastTimer = 0;
+
+  function showToast(text) {
+    if (!toastEl) return;
+    toastEl.textContent = text;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+  }
+
+  /* ---------- chat simulator ---------- */
+
+  const chatBox = $("chatBox");
+  const phoneState = $("phoneState");
+  let statsData = null;
+  let chatTimers = [];
+  let currentSim = "default";
+
+  function chatLater(fn, ms) {
+    chatTimers.push(setTimeout(fn, ms));
+  }
+
+  const TICKS =
+    '<span class="ticks" aria-hidden="true"><svg viewBox="0 0 18 12" width="15" height="11">' +
+    '<path d="M1 6.5 4.2 9.7 11 3"></path><path d="M6.5 6.5 9.7 9.7 16.5 3"></path></svg></span>';
+
+  function listRows(items) {
+    return items
+      .map((f) => '<span class="row"><span>' + f.label + "</span><span class=\"num\">" + fmt(f.hits) + "x</span></span>")
+      .join("");
+  }
+
+  function defaultMenuMessage() {
+    const top = statsData && Array.isArray(statsData.top_features) ? statsData.top_features.slice(0, 3) : [];
+    const head =
+      "<b>Rimuru Assistant v1.2.5</b><br>" +
+      FEATURES +
+      " fitur siap dipakai, " +
+      RPG_FEATURES +
+      " di antaranya RPG Tempest.";
+    const tail = top.length ? " Paling sering dipakai:" + listRows(top) : " Ketik .menu untuk lihat semuanya.";
+    return head + tail;
+  }
+
+  function getSimMessages(key) {
+    if (key === "rpg") {
+      return [
+        { dir: "out", html: '<span class="cmd">.tutorial</span>', time: "09.40" },
+        { dir: "in", html: "<b>Tutorial RPG Tempest</b><br>Mulai dari kerja dulu, kumpulin uang, baru masuk Labirin Tempest. Guild dan pet nyusul.", time: "09.40" },
+        { dir: "out", html: '<span class="cmd">.kerja</span>', time: "09.41" },
+        { dir: "in", html: '<b>Kerja selesai</b><br>Upah masuk ke dompet RPG-mu. Cek profil dengan <span class="cmd">.profilerpg</span>.', time: "09.41" }
+      ];
+    }
+    if (key === "tiktok") {
+      return [
+        { dir: "out", html: '<span class="cmd">.tt</span> https://vt.tiktok.com/ZSYx9…', time: "09.42" },
+        { dir: "in", html: "<b>TikTok Downloader</b><br>Video HD tanpa watermark, nih. Ukuran 4,2 MB.", time: "09.42" },
+        { dir: "out", html: '<span class="cmd">.play</span> Lantas - Juicy Luicy', time: "09.43" },
+        { dir: "in", html: "<b>Audio MP3 Terkirim</b><br>Juicy Luicy — Lantas (3:54 · 128kbps).", time: "09.43" }
+      ];
+    }
+    if (key === "sticker") {
+      return [
+        { dir: "out", html: '<span class="cmd">.sticker</span> (balas foto/video)', time: "09.43" },
+        { dir: "in", sticker: true, time: "09.43" },
+        { dir: "out", html: '<span class="cmd">.brat</span> gass mabar malem ini', time: "09.44" },
+        { dir: "in", html: "Stiker brat selesai dibuat dan langsung dikirim ke chat.", time: "09.44" }
+      ];
+    }
+    if (key === "game") {
+      return [
+        { dir: "out", html: '<span class="cmd">.tebakbendera</span>', time: "09.45" },
+        { dir: "in", html: "<b>Tebak Bendera #42</b><br>Negara manakah ini? Waktu 30 detik.<br><span>Petunjuk: J _ P _ N G</span>", time: "09.45" },
+        { dir: "out", html: "Jepang", time: "09.45" },
+        { dir: "in", html: '<b>Benar!</b> +25 poin untuk kamu. Cek papan skor dengan <span class="cmd">.topskor</span>.', time: "09.45" }
+      ];
+    }
+    if (key === "playcall") {
+      return [
+        { dir: "out", html: '<span class="cmd">.playcall</span> audio Dewa 19 - Kangen', time: "09.47" },
+        { dir: "in", html: "<b>Playcall</b><br>Menyiapkan lagu dan memulai panggilan ke nomormu. Angkat ya.", time: "09.47" },
+        { dir: "in", html: 'Panggilan tersambung, lagu sedang diputar. Ketik <span class="cmd">.playcall</span> lagi untuk ganti lagu tanpa memutus panggilan.', time: "09.47" }
+      ];
+    }
+    if (key === "sholat") {
+      return [
+        { dir: "out", html: '<span class="cmd">.sholat</span> Surabaya', time: "09.46" },
+        {
+          dir: "in",
+          html:
+            '<b>Jadwal Sholat — Surabaya</b><span class="row"><span>Subuh</span><span class="num">03.52</span></span>' +
+            '<span class="row"><span>Dzuhur</span><span class="num">11.24</span></span>' +
+            '<span class="row"><span>Ashar</span><span class="num">14.48</span></span>' +
+            '<span class="row"><span>Maghrib</span><span class="num">17.36</span></span>' +
+            '<span class="row"><span>Isya</span><span class="num">18.49</span></span>',
+          time: "09.46"
+        }
+      ];
+    }
+    return [
+      { dir: "out", html: '<span class="cmd">.menu</span>', time: "09.41" },
+      { dir: "in", html: defaultMenuMessage(), time: "09.41" },
+      { dir: "out", html: '<span class="cmd">.tt</span> https://vt.tiktok.com/…', time: "09.42" },
+      { dir: "in", html: "Video terkirim tanpa watermark. Ada lagi yang mau diunduh?", time: "09.42" },
+      { dir: "out", html: '<span class="cmd">.sticker</span>', time: "09.43" },
+      { dir: "in", sticker: true, time: "09.43" }
+    ];
+  }
+
+  function buildMessage(m) {
+    const node = document.createElement("div");
+    node.className = "msg " + (m.dir === "out" ? "msg-out" : "msg-in");
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+
+    if (m.sticker) {
+      node.classList.add("sticker");
+      const img = document.createElement("img");
+      img.src = "mascot.webp";
+      img.alt = "Stiker slime Rimuru";
+      img.width = 104;
+      img.height = 104;
+      img.loading = "lazy";
+      bubble.appendChild(img);
+    } else {
+      bubble.innerHTML = m.html;
+    }
+
+    const meta = document.createElement("span");
+    meta.className = "msg-time";
+    meta.textContent = m.time;
+    if (m.dir === "out") meta.insertAdjacentHTML("beforeend", TICKS);
+    bubble.appendChild(meta);
+    node.appendChild(bubble);
+    return node;
+  }
+
+  function markTails(nodes) {
+    nodes.forEach((node, i) => {
+      const next = nodes[i + 1];
+      const sameNext = next && next.classList[1] === node.classList[1];
+      if (!sameNext) node.classList.add("tail");
+    });
+  }
+
+  function playSim(key) {
+    if (!chatBox) return;
+    currentSim = key || currentSim;
+    chatTimers.forEach(clearTimeout);
+    chatTimers = [];
+
+    const msgs = getSimMessages(currentSim);
+    chatBox.innerHTML = "";
+
+    const nodes = msgs.map((m) => {
+      const node = buildMessage(m);
+      chatBox.appendChild(node);
+      return node;
+    });
+    markTails(nodes);
+
+    const typing = document.createElement("div");
+    typing.className = "msg msg-in typing";
+    typing.setAttribute("aria-hidden", "true");
+    typing.innerHTML = '<div class="bubble"><span></span><span></span><span></span></div>';
+    chatBox.appendChild(typing);
+
+    if (reduceMotion.matches) {
+      nodes.forEach((n) => n.classList.add("on"));
+      if (phoneState) phoneState.textContent = "online";
+      return;
+    }
+
+    let t = 160;
+    nodes.forEach((node, i) => {
+      const isIn = msgs[i].dir === "in";
+      if (isIn) {
+        const startsAt = t;
+        chatLater(() => {
+          typing.classList.add("on");
+          if (phoneState) phoneState.textContent = "mengetik…";
+        }, startsAt);
+        t += 460;
+        chatLater(() => {
+          typing.classList.remove("on");
+          node.classList.add("on");
+          if (phoneState) phoneState.textContent = "online";
+        }, t);
+        t += 360;
+      } else {
+        chatLater(() => node.classList.add("on"), t);
+        t += 320;
+      }
+    });
+  }
+
+  document.querySelectorAll(".sim-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".sim-btn").forEach((b) => b.setAttribute("aria-pressed", "false"));
+      btn.setAttribute("aria-pressed", "true");
+      playSim(btn.dataset.sim);
+    });
+  });
+
+  const replayBtn = $("replayChat");
+  if (replayBtn) replayBtn.addEventListener("click", () => playSim(currentSim));
+
+  /* ---------- stats: fetch only ---------- */
+
+  let counted = false;
+  let tweens = [];
+  const valueEls = () => [$("stTotal"), $("stUsers"), $("stToday"), $("stSuccess")].filter(Boolean);
+
+  function stopTweens() {
+    tweens.forEach(cancelAnimationFrame);
+    tweens = [];
+  }
+
+  function setStat(el, text) {
+    if (!el) return;
+    el.textContent = text;
+    el.dataset.value = text;
+  }
+
+  function tween(el, target, format, dur) {
+    if (!el) return;
+    if (reduceMotion.matches) {
+      el.textContent = format(target);
+      return;
+    }
+    const t0 = performance.now();
+    function frame(t) {
+      const p = Math.min(1, (t - t0) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = format(target * eased);
+      if (p < 1) tweens.push(requestAnimationFrame(frame));
+    }
+    tweens.push(requestAnimationFrame(frame));
+  }
+
+  function runCountUp() {
+    if (counted || !statsData) return;
+    counted = true;
+    stopTweens();
+    tween($("stTotal"), statsData.total_hits, fmt, 900);
+    tween($("stUsers"), statsData.users, fmt, 900);
+    tween($("stToday"), statsData.hits_today, fmt, 700);
+    tween($("stSuccess"), statsData.success_pct, fmtPct, 900);
+  }
+
+  function renderChart(daily) {
+    const chart = $("chart");
+    const labels = $("chartLabels");
+    const hoverInfo = $("chartHoverInfo");
+    if (!chart || !labels || !Array.isArray(daily) || !daily.length) return;
+
+    const block = $("chartBlock");
+    if (block) block.hidden = false;
+
+    const max = Math.max.apply(null, daily.map((d) => d.hits).concat(1));
+    const total = daily.reduce((sum, d) => sum + d.hits, 0);
+    const avg = total / daily.length;
+    const quiet = reduceMotion.matches;
+
+    chart.innerHTML = "";
+    labels.innerHTML = "";
+
+    daily.forEach((day, i) => {
+      const isToday = i === daily.length - 1;
+      const pct = Math.max(3, Math.round((day.hits / max) * 100));
+
+      const col = document.createElement("button");
+      col.type = "button";
+      col.className = "bar-col";
+      col.style.setProperty("--h", pct + "%");
+      col.style.setProperty("--i", String(i));
+      col.setAttribute(
+        "aria-label",
+        day.label + ": " + fmt(day.hits) + " perintah" + (isToday ? " (hari ini)" : "")
+      );
+      col.innerHTML =
+        '<span class="bar-val" aria-hidden="true">' + fmt(day.hits) + "</span>" +
+        '<span class="bar' + (isToday ? " today" : "") + '" aria-hidden="true"></span>';
+
+      const describe = () => {
+        if (!hoverInfo) return;
+        const diff = Math.round(((day.hits - avg) / avg) * 100);
+        const sign = diff >= 0 ? "+" : "";
+        hoverInfo.textContent = day.label + ": " + fmt(day.hits) + " (" + sign + diff + "% vs rata-rata)";
+      };
+      col.addEventListener("pointerenter", describe);
+      col.addEventListener("focus", describe);
+      col.addEventListener("blur", () => { if (hoverInfo) hoverInfo.textContent = ""; });
+      chart.appendChild(col);
+
+      const lab = document.createElement("span");
+      if (isToday) lab.className = "today";
+      lab.textContent = day.label;
+      labels.appendChild(lab);
+    });
+
+    const chartTotal = $("chartTotal");
+    if (chartTotal) chartTotal.textContent = fmt(total) + " perintah";
+
+    chart.querySelectorAll(".bar-col").forEach((col, i, all) => {
+      col.addEventListener("keydown", (e) => {
+        let next = null;
+        if (e.key === "ArrowRight") next = all[(i + 1) % all.length];
+        if (e.key === "ArrowLeft") next = all[(i - 1 + all.length) % all.length];
+        if (e.key === "Home") next = all[0];
+        if (e.key === "End") next = all[all.length - 1];
+        if (!next) return;
+        e.preventDefault();
+        next.focus();
+      });
+    });
+
+    if (quiet) chart.classList.add("in");
+  }
+
+  function renderRanks(top) {
+    const rank = $("rankList");
+    if (!rank || !Array.isArray(top) || !top.length) return;
+    const max = Math.max.apply(null, top.map((f) => f.hits).concat(1));
+    const animate = !reduceMotion.matches;
+    rank.innerHTML = "";
+    top.forEach((f) => {
+      const pct = Math.round((f.hits / max) * 100);
+      const row = document.createElement("div");
+      row.className = "rank-row";
+      row.innerHTML =
+        '<span class="rank-name"></span>' +
+        '<span class="rank-hits num">' + fmt(f.hits) + "x</span>" +
+        '<span class="rank-track"><span class="rank-fill" style="width:' + (animate ? 0 : pct) + '%" data-w="' + pct + '"></span></span>';
+      row.querySelector(".rank-name").textContent = f.label;
+      rank.appendChild(row);
+    });
+  }
+
+  function animateRanks() {
+    document.querySelectorAll(".rank-fill").forEach((fill, i) => {
+      fill.style.transitionDelay = reduceMotion.matches ? "0ms" : i * 70 + "ms";
+      fill.style.width = fill.dataset.w + "%";
+    });
+  }
+
+  function renderStats(d) {
+    if (!d) return;
+    statsData = d;
+    stopTweens();
+
+    setStat($("stTotal"), fmt(d.total_hits));
+    setStat($("stUsers"), fmt(d.users));
+    setStat($("stToday"), fmt(d.hits_today));
+    setStat($("stSuccess"), fmtPct(d.success_pct));
+
+    const groupsSub = $("stGroupsSub");
+    if (groupsSub && typeof d.groups === "number") {
+      groupsSub.textContent = "di " + fmt(d.groups) + " grup aktif & chat pribadi";
+    }
+
+    if (typeof d.features === "number") {
+      const feat = $("heroFeatCount");
+      if (feat) feat.textContent = fmt(d.features);
+    }
+
+    if (d.updated_at) {
+      const t = new Date(d.updated_at);
+      const label =
+        t.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) +
+        ", " +
+        t.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }).replace(":", ".") +
+        " WIB";
+      const updated = $("updatedLabel");
+      if (updated) updated.textContent = "Data per " + label;
+    }
+
+    renderChart(d.daily);
+    renderRanks(d.top_features);
+    requestAnimationFrame(animateRanks);
+
+    const region = $("statsRegion");
+    if (region) region.setAttribute("aria-busy", "false");
+
+    const err = $("statsError");
+    if (err) err.classList.remove("show");
+
+    if (currentSim === "default") playSim("default");
+
+    if (isInView($("statistik"))) {
+      runCountUp();
+      animateRanks();
+    }
+  }
+
+  function isInView(el) {
+    if (!el) return false;
+    return el.getBoundingClientRect().top < window.innerHeight * 0.9;
+  }
+
+  function showStatsError() {
+    const region = $("statsRegion");
+    if (region) region.setAttribute("aria-busy", "false");
+    valueEls().forEach((el) => {
+      el.textContent = "—";
+    });
+    const updated = $("updatedLabel");
+    if (updated) updated.textContent = "Data belum tersedia";
+    const block = $("chartBlock");
+    if (block) block.hidden = true;
+    const err = $("statsError");
+    if (err) err.classList.add("show");
+  }
+
+  let statRequest = null;
+
+  function loadStats() {
+    if (statRequest) statRequest.abort();
+    statRequest = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const err = $("statsError");
+    if (err) err.classList.remove("show");
+
+    fetch("./stats.json", { cache: "no-store", signal: statRequest ? statRequest.signal : undefined })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("stats.json " + r.status))))
+      .then((d) => renderStats(d))
+      .catch((e) => {
+        if (e && e.name === "AbortError") return;
+        showStatsError();
+      });
+  }
+
+  const retryBtn = $("statsRetry");
+  if (retryBtn) retryBtn.addEventListener("click", loadStats);
+
+  /* ---------- feature filter & search ---------- */
+
+  const featSearch = $("featSearch");
+  const catCards = Array.from(document.querySelectorAll("#catGrid .cat"));
+  const emptyCat = $("emptyCat");
+  const catCount = $("catCount");
+  const pills = Array.from(document.querySelectorAll("#filterPills .filter-pill"));
+  let activeFilter = "all";
+
+  function applyFilter() {
+    const q = (featSearch ? featSearch.value : "").trim().toLowerCase();
+    let visible = 0;
+    catCards.forEach((card) => {
+      const matchCat = activeFilter === "all" || card.dataset.cat.split(" ").includes(activeFilter);
+      const hay = (card.dataset.tags + " " + card.textContent).toLowerCase();
+      const show = matchCat && (!q || hay.includes(q));
+      card.classList.toggle("hidden", !show);
+      if (show) visible++;
+    });
+    if (emptyCat) emptyCat.classList.toggle("show", visible === 0);
+    if (catCount) {
+      catCount.textContent =
+        visible === catCards.length ? catCards.length + " kategori" : visible + " dari " + catCards.length + " kategori";
+    }
+  }
+
+  pills.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      pills.forEach((b) => b.setAttribute("aria-pressed", "false"));
+      btn.setAttribute("aria-pressed", "true");
+      activeFilter = btn.dataset.filter;
+      applyFilter();
+    });
+  });
+
+  if (featSearch) featSearch.addEventListener("input", applyFilter);
+
+  /* ---------- header, progress, dock, scroll spy ---------- */
+
+  const header = document.querySelector("header");
+  const progressBar = $("scrollProgress");
+  const dock = $("quickDock");
+  const navLinks = Array.from(document.querySelectorAll("header nav a[href^='#']"));
+  const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  let scrollQueued = false;
+
+  function onScroll() {
+    scrollQueued = false;
+    const y = window.scrollY;
+    if (header) header.classList.toggle("scrolled", y > 8);
+    if (dock) dock.classList.toggle("show", y > 420);
+    if (progressBar) {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(1, Math.max(0, y / h)) : 0;
+      progressBar.style.transform = "scaleX(" + pct.toFixed(4) + ")";
+    }
+    let currentId = "";
+    for (let i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= 150) currentId = sections[i].id;
+    }
+    navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + currentId));
+  }
+
+  addEventListener(
+    "scroll",
+    () => {
+      if (scrollQueued) return;
+      scrollQueued = true;
+      requestAnimationFrame(onScroll);
+    },
+    { passive: true }
+  );
+
+  const backTop = $("backTop");
+  if (backTop) {
+    backTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
+    });
+  }
+
+  /* ---------- mobile menu ---------- */
+
+  const menuBtn = $("menuBtn");
+  const mobileNav = $("mobileNav");
+
+  function setMenu(open) {
+    if (!mobileNav || !menuBtn) return;
+    mobileNav.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+  }
+
+  if (menuBtn && mobileNav) {
+    menuBtn.addEventListener("click", () => setMenu(!mobileNav.classList.contains("open")));
+    mobileNav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setMenu(false);
+    });
+  }
+
+  /* ---------- pointer tilt on the hero phone (desktop, motion allowed) ---------- */
+
+  const phone = $("heroPhone");
+  if (phone && window.matchMedia("(pointer: fine)").matches) {
+    let frame = 0;
+    let nextX = "0";
+    let nextY = "0";
+    phone.addEventListener("pointermove", (e) => {
+      if (reduceMotion.matches) return;
+      const r = phone.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      nextX = (-py * 4).toFixed(2);
+      nextY = (px * 4).toFixed(2);
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        phone.style.transform = "perspective(950px) rotateX(" + nextX + "deg) rotateY(" + nextY + "deg)";
+      });
+    });
+    phone.addEventListener("pointerleave", () => {
+      phone.style.transform = "";
+    });
+  }
+
+  /* ---------- copy buttons ---------- */
+
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    let resetTimer = 0;
+    const origText = btn.dataset.label || btn.textContent;
+    btn.addEventListener("click", async () => {
+      const val = btn.dataset.copy;
+      let ok = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(val);
+          ok = true;
+        }
+      } catch (e) { /* fall through to manual */ }
+      if (ok) {
+        showToast("Disalin: " + val);
+        if (btn.dataset.label) {
+          btn.textContent = "Tersalin";
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
+            btn.textContent = origText;
+          }, 1600);
+        }
+      } else {
+        showToast("Salin manual: " + val);
+      }
+    });
+  });
+
+  /* ---------- reveal + observers ---------- */
+
+  const statsSection = $("statistik");
+  const chart = $("chart");
+  const rankList = $("rankList");
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          en.target.classList.add("in");
+          io.unobserve(en.target);
+          if (en.target === statsSection) runCountUp();
+          if (en.target === chart) chart.classList.add("in");
+          if (en.target === rankList) animateRanks();
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px 64px 0px" }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    [statsSection, chart, rankList].forEach((el) => {
+      if (el) io.observe(el);
+    });
+  } else {
+    document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+    if (chart) chart.classList.add("in");
+    animateRanks();
+  }
+
+  /* ---------- boot ---------- */
+
+  if (GROUP_LINK) {
+    const groupLink = $("groupLink");
+    if (groupLink) {
+      groupLink.href = GROUP_LINK;
+      groupLink.textContent = "Gabung grup resmi";
+    }
+  }
+
+  playSim("default");
+  loadStats();
+})();

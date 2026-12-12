@@ -14,509 +14,42 @@
 <meta property="og:url" content="https://felizmunzz.vercel.app/bot/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://felizmunzz.vercel.app/bot/og.jpg">
-<script>(function(){try{var t=localStorage.getItem("theme");if(!t){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.dataset.theme=t;if(t==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content","#F1F5F0");}}}catch(e){document.documentElement.dataset.theme="dark";}})();</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<style>
-:root{
-  --bg:#0C0F0D;
-  --surface:#121613;
-  --surface-2:#171C18;
-  --surface-3:#1D241F;
-  --line:rgba(232,242,235,.08);
-  --line-strong:rgba(232,242,235,.15);
-  --text:#EDF2EE;
-  --text-2:#A9B4AB;
-  --text-3:#7A877D;
-  --accent:#25D366;
-  --accent-soft:rgba(37,211,102,.12);
-  --accent-ink:#04150B;
-  --radius:16px;
-  --ease:cubic-bezier(.22,1,.36,1);
-}
-/* ---------- tema terang ---------- */
-[data-theme="light"]{
-  --bg:#F1F5F0;--surface:#FFFFFF;--surface-2:#E8EEE8;--surface-3:#DCE6DD;
-  --line:rgba(18,26,20,.09);--line-strong:rgba(18,26,20,.17);
-  --text:#141B16;--text-2:#49564B;--text-3:#6E7D70;
-  --accent:#128C4B;--accent-soft:rgba(18,140,75,.10);--accent-ink:#FFFFFF;
-}
-[data-theme="light"] header{background:rgba(241,245,240,.86)}
-[data-theme="light"] .eyebrow{background:rgba(255,255,255,.88)}
-[data-theme="light"] .hero::before{background-image:radial-gradient(rgba(18,26,20,.08) 1px,transparent 1px)}
-[data-theme="light"] .cta-band::before{background:radial-gradient(460px circle at 12% 50%,rgba(18,140,75,.10),transparent 65%)}
-[data-theme="light"] .dock-btn{background:rgba(255,255,255,.94)}
-[data-theme="light"] .btn-primary:hover{background:#0E7040}
-[data-theme="light"] .phone{
-  --surface:#121613;--surface-2:#171C18;--surface-3:#1D241F;
-  --line:rgba(232,242,235,.08);--line-strong:rgba(232,242,235,.15);
-  --text:#EDF2EE;--text-2:#A9B4AB;--text-3:#7A877D;
-  --accent:#25D366;--accent-soft:rgba(37,211,102,.12);--accent-ink:#04150B;
-}
-.theme-btn{
-  width:40px;height:40px;border-radius:10px;margin-left:auto;flex:none;
-  background:var(--surface);border:1px solid var(--line-strong);color:var(--text-2);
-  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
-  transition:color .18s var(--ease),border-color .18s var(--ease);
-}
-.theme-btn:hover{color:var(--text);border-color:var(--text-3)}
-[data-theme="dark"] .ic-moon{display:none}
-[data-theme="light"] .ic-sun{display:none}
-*{margin:0;padding:0;box-sizing:border-box}
-@view-transition{navigation:auto}
-html{scroll-behavior:smooth}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  font-size:16px;line-height:1.55;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
-::selection{background:var(--accent);color:var(--accent-ink)}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-.mono{font-family:"JetBrains Mono",ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
-.num{font-variant-numeric:tabular-nums}
-
-/* ---------- header + scroll progress ---------- */
-header{
-  position:sticky;top:0;z-index:30;
-  background:rgba(12,15,13,.84);backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
-  transition:box-shadow .25s var(--ease);
-}
-header.scrolled{box-shadow:0 12px 36px rgba(0,0,0,.45)}
-.scroll-progress{
-  position:absolute;left:0;right:0;bottom:-1px;height:2px;
-  background:linear-gradient(90deg,var(--accent),#6EE7A0);
-  transform:scaleX(0);transform-origin:left;
-  pointer-events:none;opacity:.9;
-}
-.header-in{display:flex;align-items:center;gap:24px;height:64px}
-.wordmark{font-size:17px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;white-space:nowrap}
-.status-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;animation:pulse-dot 2.2s ease-out infinite}
-@keyframes pulse-dot{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 7px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
-nav{display:flex;gap:24px;margin-left:auto}
-nav a{color:var(--text-2);font-size:14px;font-weight:500;transition:color .18s var(--ease);position:relative;padding:4px 0}
-nav a:hover,nav a.active{color:var(--text)}
-nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:var(--accent)}
-.btn{
-  display:inline-flex;align-items:center;gap:8px;
-  font-size:15px;font-weight:500;line-height:1;
-  padding:12px 20px;border-radius:10px;border:1px solid transparent;
-  transition:background-color .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease),transform .18s var(--ease),box-shadow .18s var(--ease);
-  cursor:pointer;white-space:nowrap;position:relative;overflow:hidden;
-}
-.btn:hover{transform:translateY(-1px)}
-.btn:active{transform:translateY(0) scale(.985)}
-.btn-primary{background:var(--accent);color:var(--accent-ink);font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.28)}
-.btn-primary:hover{background:#3BDE7D;box-shadow:0 8px 26px rgba(0,0,0,.32)}
-.btn-ghost{background:transparent;color:var(--text);border-color:var(--line-strong)}
-.btn-ghost:hover{border-color:var(--text-3);background:var(--surface)}
-.header-cta{margin-left:8px}
-.menu-btn{
-  display:none;margin-left:auto;width:40px;height:40px;border-radius:10px;
-  background:var(--surface);border:1px solid var(--line-strong);color:var(--text);
-  align-items:center;justify-content:center;cursor:pointer;
-  transition:background-color .18s var(--ease),border-color .18s var(--ease);
-}
-.menu-btn:hover{background:var(--surface-2)}
-.mobile-nav{
-  display:none;border-top:1px solid var(--line);background:var(--surface);
-  padding:12px 24px 16px;
-}
-.mobile-nav.open{display:flex;flex-wrap:wrap;gap:8px}
-.mobile-nav a{
-  font-size:13px;font-weight:500;color:var(--text-2);
-  padding:8px 12px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);
-  transition:color .18s var(--ease),border-color .18s var(--ease);
-}
-.mobile-nav a:hover{color:var(--text);border-color:var(--line-strong)}
-@media(max-width:760px){
-  nav{display:none}
-  .menu-btn{display:inline-flex}
-  .header-cta{margin-left:0;padding:10px 14px;font-size:14px}
-}
-
-/* ---------- hero + breathing ambient aura ---------- */
-.hero{padding:80px 0 64px;position:relative;overflow:hidden}
-.hero::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:radial-gradient(rgba(232,242,235,.06) 1px,transparent 1px);
-  background-size:24px 24px;
-  -webkit-mask-image:linear-gradient(to bottom,black 55%,transparent 98%);
-  mask-image:linear-gradient(to bottom,black 55%,transparent 98%);
-}
-.hero .wrap{position:relative;z-index:1}
-.cat,.step,.price-card,.stat-card{transition:background-color .2s var(--ease),transform .2s var(--ease),border-color .2s var(--ease),box-shadow .2s var(--ease)}
-.cat:hover,.step:hover,.price-card:hover,.stat-card:hover{background:var(--surface-2);transform:translateY(-2px);border-color:var(--line-strong)}
-/* pointer spotlight on cards */
-.cat,.step,.price-card,.contact-row,.stat-card{position:relative;overflow:hidden}
-.cat::before,.step::before,.price-card::before,.contact-row::before,.stat-card::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(230px circle at var(--mx,50%) var(--my,50%),rgba(37,211,102,.09),transparent 70%);
-  opacity:0;transition:opacity .28s var(--ease);
-}
-.cat:hover::before,.step:hover::before,.price-card:hover::before,.contact-row:hover::before,.stat-card:hover::before{opacity:1}
-.cat>*,.step>*,.price-card>*,.contact-row>*,.stat-card>*{position:relative;z-index:1}
-
-.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px}.hero{padding:48px 0 44px}}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:8px;color:var(--text-2);
-  font-size:13px;font-weight:500;margin-bottom:20px;padding:6px 12px;
-  border-radius:8px;background:rgba(18,22,19,.85);border:1px solid var(--line-strong);
-}
-.eyebrow-sep{color:var(--text-3)}
-h1{font-size:44px;line-height:1.12;font-weight:600;letter-spacing:-.02em;max-width:13em}
-@media(max-width:560px){h1{font-size:32px}}
-.lede{color:var(--text-2);font-size:17px;line-height:1.6;max-width:32em;margin-top:20px}
-.hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
-.hero-note{color:var(--text-3);font-size:13px;margin-top:16px}
-
-/* interactive live chat simulator */
-.phone-wrap{justify-self:end;width:100%;max-width:436px}
-@media(max-width:900px){.phone-wrap{justify-self:start}}
-.phone{
-  background:rgba(18,22,19,.92);border:1px solid var(--line-strong);border-radius:20px;
-  padding:20px;width:100%;
-  box-shadow:0 28px 64px rgba(0,0,0,.45);
-  will-change:transform;
-  transition:transform .22s var(--ease),border-color .22s var(--ease);
-}
-.phone:hover{border-color:rgba(37,211,102,.28)}
-.phone-head{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.avatar{
-  width:40px;height:40px;border-radius:50%;flex:none;
-  background:var(--surface-2);border:1px solid var(--line-strong);
-  overflow:hidden;
-}
-.avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.phone-name{font-size:15px;font-weight:500;line-height:1.3}
-.phone-status{font-size:12px;color:var(--accent);display:flex;align-items:center;gap:6px}
-.phone-status .status-dot{width:6px;height:6px}
-.phone-replay{
-  margin-left:auto;background:var(--surface-2);border:1px solid var(--line);
-  color:var(--text-2);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:500;
-  cursor:pointer;display:inline-flex;align-items:center;gap:6px;
-  transition:color .18s var(--ease),border-color .18s var(--ease),background-color .18s var(--ease);
-}
-.phone-replay:hover{color:var(--text);border-color:var(--line-strong);background:var(--surface-3)}
-.chat{display:flex;flex-direction:column;gap:8px;padding-top:16px;min-height:336px}
-.msg{max-width:88%;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.5}
-.msg-in{background:var(--surface-2);border:1px solid var(--line);align-self:flex-start;border-top-left-radius:4px}
-.msg-out{background:#0B3D24;color:#D9F5E3;align-self:flex-end;border-top-right-radius:4px}
-.msg .cmd{color:var(--accent);font-weight:500}
-.msg-out .cmd{color:#7DEBA9}
-.msg-time{display:block;text-align:right;font-size:11px;color:var(--text-3);margin-top:4px}
-.msg-out .msg-time{color:#86B898}
-.msg b{font-weight:600}
-.chat .msg{transition:opacity .38s var(--ease),transform .38s var(--ease)}
-.chat.pre .msg{opacity:0;transform:translateY(8px) scale(.98)}
-.chat.pre .msg.on{opacity:1;transform:none}
-.typing{display:flex;gap:5px;align-items:center;height:36px;opacity:0;pointer-events:none;transition:opacity .22s var(--ease)}
-.typing.show{opacity:1}
-.typing span{width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.6;animation:tblink 1.05s infinite}
-.typing span:nth-child(2){animation-delay:.15s}
-.typing span:nth-child(3){animation-delay:.3s}
-@keyframes tblink{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
-.msg .row{display:flex;justify-content:space-between;gap:24px;margin-top:2px}
-.msg .row span:first-child{color:var(--text-2)}
-.phone-sim-bar{margin-top:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.sim-label{font-size:12px;color:var(--text-3);margin-right:4px}
-.sim-btn{
-  font-size:12px;color:var(--text-2);background:var(--surface);border:1px solid var(--line);
-  border-radius:8px;padding:6px 10px;cursor:pointer;
-  transition:color .18s var(--ease),border-color .18s var(--ease),background-color .18s var(--ease);
-}
-.sim-btn:hover,.sim-btn.active{color:var(--accent);border-color:rgba(37,211,102,.4);background:var(--surface-2)}
-
-
-/* ---------- stats ---------- */
-.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
-.stats-in{padding:44px 0 40px}
-.stats-top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:24px}
-.stats-title{font-size:15px;font-weight:500}
-.stats-updated{color:var(--text-3);font-size:13px;margin-left:auto;display:flex;align-items:center;gap:8px}
-.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-@media(max-width:760px){.stat-grid{grid-template-columns:repeat(2,1fr);gap:12px}}
-.stat-card{
-  background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;
-}
-.stat-label{color:var(--text-2);font-size:13px;font-weight:500;margin-bottom:6px}
-.stat-value{font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
-.stat-sub{color:var(--text-3);font-size:12px;margin-top:6px}
-.chart-block{margin-top:32px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}
-.chart-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;gap:12px;flex-wrap:wrap}
-.chart-title{font-size:13px;font-weight:500;color:var(--text-2)}
-.chart-total{font-size:13px;color:var(--text-3)}
-.chart{display:flex;align-items:flex-end;gap:12px;height:108px;border-bottom:1px solid var(--line-strong);padding-top:8px}
-.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;cursor:pointer}
-.bar{width:100%;max-width:48px;background:var(--surface-2);border:1px solid var(--line-strong);border-bottom:none;border-radius:6px 6px 0 0;transition:background-color .18s var(--ease),border-color .18s var(--ease),box-shadow .18s var(--ease)}
-.bar-col:hover .bar:not(.today){background:var(--surface-3);border-color:rgba(37,211,102,.5)}
-.bar-col:hover .bar.today{box-shadow:0 0 18px rgba(37,211,102,.3)}
-.bar-col:hover .bar-val:not(.today){color:var(--text)}
-.bar.today{background:var(--accent);border-color:var(--accent)}
-.bar-val{font-size:12px;color:var(--text-2);transition:color .18s var(--ease)}
-.bar-col .bar-val.today{color:var(--accent);font-weight:500}
-.bar-labels{display:flex;gap:12px;margin-top:8px}
-.bar-labels span{flex:1;text-align:center;font-size:12px;color:var(--text-3)}
-.bar-labels span.today{color:var(--accent);font-weight:500}
-
-/* ---------- sections ---------- */
-section.block{padding:80px 0}
-@media(max-width:760px){section.block{padding:56px 0}}
-.sec-head{max-width:640px;margin-bottom:32px}
-h2{font-size:28px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
-.sec-sub{color:var(--text-2);margin-top:12px;font-size:16px;line-height:1.6}
-
-/* features + live search/filter */
-.feat-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
-.search-box{
-  position:relative;flex:1;min-width:220px;max-width:340px;
-}
-.search-box svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-3);pointer-events:none}
-.search-input{
-  width:100%;padding:10px 12px 10px 36px;border-radius:10px;
-  background:var(--surface);border:1px solid var(--line-strong);color:var(--text);
-  font-family:inherit;font-size:14px;outline:none;
-  transition:border-color .18s var(--ease),background-color .18s var(--ease);
-}
-.search-input::placeholder{color:var(--text-3)}
-.search-input:focus{border-color:var(--accent);background:var(--surface-2)}
-.filter-pills{display:flex;gap:6px;flex-wrap:wrap}
-.filter-pill{
-  font-size:12px;font-weight:500;color:var(--text-2);background:var(--surface);
-  border:1px solid var(--line);border-radius:8px;padding:7px 11px;cursor:pointer;
-  transition:color .18s var(--ease),border-color .18s var(--ease),background-color .18s var(--ease);
-}
-.filter-pill:hover{color:var(--text);border-color:var(--line-strong)}
-.filter-pill.active{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
-
-.feat-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:start}
-@media(max-width:900px){.feat-layout{grid-template-columns:1fr;gap:36px}}
-.rank-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px}
-.rank-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
-.rank-row:last-child{border-bottom:none}
-.rank-name{font-size:14px;font-weight:500;width:144px;flex:none}
-.rank-track{flex:1;height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden}
-.rank-fill{height:100%;background:var(--text-3);border-radius:3px;transition:width .85s var(--ease)}
-.rank-row:first-child .rank-fill{background:var(--accent)}
-.rank-hits{font-size:13px;color:var(--text-2);width:70px;text-align:right;flex:none}
-.cmd-strip{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
-.cmd-strip-title{font-size:12px;color:var(--text-3);margin-bottom:10px}
-.cmd-chips{display:flex;flex-wrap:wrap;gap:8px}
-.cmd-chip{
-  font-size:12px;color:var(--text-2);background:var(--bg);border:1px solid var(--line);
-  border-radius:8px;padding:6px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
-  transition:color .18s var(--ease),border-color .18s var(--ease),background-color .18s var(--ease);
-}
-.cmd-chip:hover{color:var(--accent);border-color:rgba(37,211,102,.4);background:var(--surface-2)}
-
-.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:480px){.cat-grid{grid-template-columns:1fr}}
-.cat{
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-  padding:20px;display:flex;flex-direction:column;gap:8px;
-}
-.cat.hidden{display:none}
-.cat-top{display:flex;align-items:center;gap:10px}
-.cat svg{color:var(--accent);flex:none;opacity:.85}
-.cat-name{font-size:15px;font-weight:500}
-.cat-count{margin-left:auto;font-size:12px;color:var(--text-3);white-space:nowrap}
-.cat-desc{font-size:13px;color:var(--text-2);line-height:1.55}
-.cat-cmds{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.cat-cmd{
-  font-size:11px;color:var(--text-3);background:var(--bg);border:1px solid var(--line);
-  border-radius:6px;padding:2px 7px;cursor:pointer;
-  transition:color .15s var(--ease),border-color .15s var(--ease);
-}
-.cat-cmd:hover{color:var(--accent);border-color:rgba(37,211,102,.35)}
-.empty-state{grid-column:1/-1;text-align:center;padding:32px 16px;color:var(--text-3);font-size:14px;background:var(--surface);border:1px dashed var(--line-strong);border-radius:var(--radius);display:none}
-.empty-state.show{display:block}
-@media(max-width:760px){
-  .stats-updated{margin-left:0}
-  .rank-name{width:118px}
-  .rank-hits{width:auto}
-}
-
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-@media(max-width:760px){.steps{grid-template-columns:1fr}}
-.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-.step-n{font-size:13px;color:var(--accent);font-weight:600;margin-bottom:12px}
-.step h3{font-size:16px;font-weight:500;margin-bottom:8px}
-.step p{font-size:14px;color:var(--text-2);line-height:1.6}
-.step code,.inline-code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
-
-/* pricing */
-.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:760px){.price-grid{grid-template-columns:1fr}}
-.price-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column}
-.price-card.featured{border-color:rgba(37,211,102,.3);box-shadow:0 12px 36px rgba(37,211,102,.06)}
-.price-head{display:flex;align-items:center;gap:10px}
-.price-card h3{font-size:17px;font-weight:600}
-.price-tag{font-size:12px;font-weight:500;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:6px}
-.price-desc{color:var(--text-2);font-size:14px;margin-top:8px;line-height:1.6}
-.tier{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
-.tier:last-of-type{border-bottom:none;margin-bottom:20px}
-.tier-days{font-size:15px;font-weight:500}
-.tier-per{color:var(--text-3);font-size:13px}
-.tier-price{margin-left:auto;font-size:20px;font-weight:600}
-.price-card .btn{margin-top:auto;width:100%;justify-content:center}
-
-/* contact */
-.contact-list{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
-.contact-row{display:flex;align-items:center;gap:16px;padding:20px 24px;border-bottom:1px solid var(--line)}
-.contact-row:last-child{border-bottom:none}
-@media(max-width:640px){.contact-row{flex-wrap:wrap;padding:16px 20px}}
-.contact-ico{width:40px;height:40px;flex:none;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--text-2)}
-.contact-main{flex:1;min-width:180px}
-.contact-label{font-size:13px;color:var(--text-3);font-weight:500}
-.contact-value{font-size:16px;font-weight:500;margin-top:2px}
-.contact-actions{display:flex;gap:8px}
-.btn-small{padding:9px 14px;font-size:13px;border-radius:8px}
-.copy-btn{background:var(--surface-2);color:var(--text);border:1px solid var(--line-strong)}
-.copy-btn:hover{border-color:var(--text-3)}
-
-/* faq accordion */
-.faq{max-width:720px}
-.faq-item{border-bottom:1px solid var(--line)}
-.faq-item summary{
-  list-style:none;cursor:pointer;padding:20px 0;
-  font-size:16px;font-weight:500;display:flex;align-items:center;justify-content:space-between;gap:16px;
-  transition:color .18s var(--ease);
-}
-.faq-item summary::-webkit-details-marker{display:none}
-.faq-item summary:hover{color:var(--accent)}
-.faq-item summary svg{flex:none;color:var(--text-3);transition:transform .22s var(--ease),color .18s var(--ease)}
-.faq-item[open] summary svg{transform:rotate(180deg);color:var(--accent)}
-.faq-a{color:var(--text-2);font-size:15px;line-height:1.65;padding:0 0 20px}
-
-/* cta band */
-.cta-band{
-  background:var(--surface);border:1px solid var(--line-strong);border-radius:20px;
-  padding:36px;display:grid;grid-template-columns:180px 1fr;gap:36px;align-items:center;
-  position:relative;overflow:hidden;
-}
-.cta-band::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(460px circle at 12% 50%,rgba(37,211,102,.12),transparent 65%);
-}
-.cta-band>*{position:relative;z-index:1}
-.cta-band img{width:180px;height:180px;border-radius:16px;display:block;box-shadow:0 18px 44px rgba(0,0,0,.4)}
-.cta-band h2{font-size:24px}
-.cta-band p{color:var(--text-2);margin-top:10px;line-height:1.6;max-width:34em}
-.cta-band .hero-actions{margin-top:24px}
-@media(max-width:640px){
-  .cta-band{grid-template-columns:1fr;padding:24px;gap:24px}
-  .cta-band img{width:128px;height:128px}
-}
-
-/* footer */
-footer{border-top:1px solid var(--line);padding:36px 0 44px}
-.footer-top{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.footer-note{color:var(--text-3);font-size:13px}
-.footer-links{display:flex;gap:20px;flex-wrap:wrap}
-.footer-links a{color:var(--text-2);font-size:13px;transition:color .18s var(--ease)}
-.footer-links a:hover{color:var(--text)}
-
-/* floating quick dock (appears on scroll) */
-.quick-dock{
-  position:fixed;right:20px;bottom:20px;z-index:40;display:flex;gap:8px;
-  opacity:0;transform:translateY(12px);pointer-events:none;
-  transition:opacity .24s var(--ease),transform .24s var(--ease);
-}
-.quick-dock.show{opacity:1;transform:translateY(0);pointer-events:auto}
-.dock-btn{
-  height:42px;border-radius:12px;border:1px solid var(--line-strong);
-  background:rgba(18,22,19,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  color:var(--text);display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  cursor:pointer;font-size:13px;font-weight:500;padding:0 14px;
-  box-shadow:0 10px 28px rgba(0,0,0,.42);
-  transition:border-color .18s var(--ease),transform .18s var(--ease),background-color .18s var(--ease);
-}
-.dock-btn:hover{border-color:rgba(37,211,102,.45);transform:translateY(-2px)}
-.dock-top{width:42px;padding:0}
-.dock-wa{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
-.dock-wa:hover{background:#3BDE7D;border-color:#3BDE7D}
-
-/* toast */
-.toast{
-  position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);opacity:0;pointer-events:none;
-  z-index:50;background:var(--surface-2);color:var(--text);border:1px solid var(--line-strong);
-  border-radius:10px;padding:10px 16px;font-size:13px;font-weight:500;
-  box-shadow:0 12px 32px rgba(0,0,0,.45);
-  transition:opacity .2s var(--ease),transform .2s var(--ease);
-}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-
-/* gentle float for the mascot */
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.float{animation:floaty 5s ease-in-out infinite}
-
-/* entrance */
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.rise>*{animation:rise .55s var(--ease) both}
-.rise>*:nth-child(1){animation-delay:.02s}
-.rise>*:nth-child(2){animation-delay:.09s}
-.rise>*:nth-child(3){animation-delay:.16s}
-.rise>*:nth-child(4){animation-delay:.23s}
-.rise>*:nth-child(5){animation-delay:.30s}
-.rise-2{animation:rise .55s var(--ease) .18s both}
-
-/* scroll reveal */
-html.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--d,0)*60ms)}
-html.js .reveal.in{opacity:1;transform:none}
-html.js .bar{transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease);transition-delay:calc(var(--d,0)*55ms)}
-.chart.in .bar{transform:scaleY(1)}
-
-@media (prefers-reduced-motion: reduce){
-  .rise>*,.rise-2{animation:none}
-  .reveal{opacity:1;transform:none;transition:none}
-  .bar{transform:none;transition:none}
-  html{scroll-behavior:auto}
-  .float,.status-dot,.typing span{animation:none}
-  .chat .msg{transition:none}
-  .btn-primary::after{display:none}
-  .cat::before,.step::before,.price-card::before,.contact-row::before,.stat-card::before{display:none}
-}
-</style>
+<script>(function(){try{var t=localStorage.getItem("theme");if(!t){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.dataset.theme=t;if(t==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content","#F3F7F1");}}}catch(e){document.documentElement.dataset.theme="dark";}})();</script>
+<link rel="stylesheet" href="bot.css">
 </head>
 <body>
-<script>document.documentElement.classList.add("js")</script>
+
+<a class="skip-link" href="#atas">Langsung ke konten</a>
 
 <header>
   <div class="wrap header-in">
     <a class="wordmark" href="#atas"><span class="status-dot" aria-hidden="true"></span>Rimuru Assistant</a>
-    <nav aria-label="Navigasi utama">
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a class="nav-link" href="#statistik">Statistik</a>
+      <a class="nav-link" href="#fitur">Fitur</a>
+      <a class="nav-link" href="#harga">Harga</a>
+      <a class="nav-link" href="#kontak">Kontak</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-primary btn-small header-cta" href="https://wa.me/6288212798840?text=.menu" target="_blank" rel="noopener">Chat bot</a>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Aktifkan tema terang" aria-pressed="false">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+      </button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Buka menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="mobile-nav" id="mobileNav">
+    <div class="wrap">
       <a href="#statistik">Statistik</a>
       <a href="#fitur">Fitur</a>
       <a href="#harga">Harga</a>
-      <a href="#kontak">Kontak resmi</a>
-      <a href="/">Home</a>
-    </nav>
-    <button class="theme-btn" id="themeToggle" type="button" aria-label="Ganti tema terang atau gelap">
-      <svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-      <svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
-    </button>
-    <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-    </button>
-    <a class="btn btn-primary header-cta" href="https://wa.me/6288212798840?text=.menu" target="_blank" rel="noopener">Chat bot</a>
+      <a href="#kontak">Kontak</a>
+    </div>
   </div>
-  <div class="mobile-nav" id="mobileNav">
-    <a href="#statistik">Statistik</a>
-    <a href="#fitur">Fitur</a>
-    <a href="#harga">Harga</a>
-    <a href="#kontak">Kontak resmi</a>
-    <a href="/">← Halaman utama</a>
-  </div>
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 </header>
 
 <main id="atas">
@@ -528,119 +61,114 @@ html.js .bar{transform:scaleY(0);transform-origin:bottom;transition:transform .5
         <p class="eyebrow">
           <span class="status-dot" aria-hidden="true"></span>
           <span>Bot aktif 24 jam</span>
-          <span class="eyebrow-sep">·</span>
+          <span class="eyebrow-sep" aria-hidden="true">·</span>
           <span class="mono">v1.2.5 · statistik langsung dari database bot</span>
         </p>
-        <h1>Asisten WhatsApp dengan <span id="heroFeatCount">287</span> fitur untuk grupmu</h1>
-        <p class="lede">Satu bot buat grup WhatsApp kamu. Yang paling baru: RPG Tempest, 150 fitur buat kerja, masuk Labirin Tempest, bikin guild, dan perang antar-guild. Di luar itu tetap ada downloader TikTok tanpa watermark, stiker, game grup, dan saringan link spam. Gratis dipakai, jalan 24 jam.</p>
+        <h1>Asisten WhatsApp dengan <span id="heroFeatCount" class="num">287</span> fitur untuk grupmu</h1>
+        <p class="lede">Satu bot buat grup WhatsApp kamu: RPG Tempest 150 fitur, downloader TikTok tanpa watermark, stiker, game grup, dan saringan spam. Gratis dipakai, jalan 24 jam.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://wa.me/6288212798840?text=.menu" target="_blank" rel="noopener">Mulai chat bot</a>
           <a class="btn btn-ghost" href="#fitur">Jelajahi fitur</a>
         </div>
-        <p class="hero-note">Ketik <span class="inline-code">.menu</span> buat lihat semuanya. Baru main RPG? Mulai dari <span class="inline-code">.tutorial</span>, atau klik simulasi di samping.</p>
+        <p class="hero-note">Ketik <span class="inline-code mono">.menu</span> buat lihat semuanya. Baru main RPG? Mulai dari <span class="inline-code mono">.tutorial</span>, atau coba simulasinya di layar chat.</p>
       </div>
 
-      <div class="phone-wrap rise-2">
-        <div class="phone" id="heroPhone" aria-label="Simulasi percakapan interaktif dengan Rimuru Assistant di WhatsApp">
+      <div class="phone-wrap">
+        <div class="phone" id="heroPhone" role="group" aria-label="Simulasi percakapan dengan Rimuru Assistant">
           <div class="phone-head">
-            <div class="avatar"><img src="mascot.webp" alt="Avatar Rimuru Assistant"></div>
-            <div>
+            <div class="avatar"><img src="mascot.webp" alt="Maskot slime Rimuru Assistant" width="36" height="36" loading="eager" decoding="async"></div>
+            <div class="phone-meta">
               <p class="phone-name">Rimuru Assistant</p>
-              <p class="phone-status"><span class="status-dot" aria-hidden="true"></span><span id="phoneState">online</span></p>
+              <p class="phone-status" id="phoneState">online</p>
             </div>
-            <button class="phone-replay" id="replayChat" type="button" title="Putar ulang simulasi">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-              Ulang
+            <button class="phone-replay" id="replayChat" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg>
+              <span>Ulang</span>
             </button>
           </div>
-          <div class="chat" id="chatBox"></div>
-        </div>
-        <div class="phone-sim-bar" aria-label="Pilih simulasi perintah bot">
-          <span class="sim-label">Simulasi:</span>
-          <button type="button" class="sim-btn mono active" data-sim="default">.menu</button>
-          <button type="button" class="sim-btn mono" data-sim="rpg">.kerja</button>
-          <button type="button" class="sim-btn mono" data-sim="tiktok">.tt</button>
-          <button type="button" class="sim-btn mono" data-sim="sticker">.sticker</button>
-          <button type="button" class="sim-btn mono" data-sim="game">.tebakbendera</button>
-          <button type="button" class="sim-btn mono" data-sim="sholat">.sholat</button>
-          <button type="button" class="sim-btn mono" data-sim="playcall">.playcall</button>
+          <div class="chat" id="chatBox" role="log" aria-live="off" aria-label="Contoh percakapan"></div>
+          <div class="sim-bar">
+            <p class="sim-label">Coba simulasi</p>
+            <div class="sim-track" role="group" aria-label="Pilih contoh percakapan">
+              <button type="button" class="sim-btn" data-sim="default" aria-pressed="true">Menu</button>
+              <button type="button" class="sim-btn" data-sim="rpg" aria-pressed="false">RPG</button>
+              <button type="button" class="sim-btn" data-sim="tiktok" aria-pressed="false">TikTok</button>
+              <button type="button" class="sim-btn" data-sim="sticker" aria-pressed="false">Stiker</button>
+              <button type="button" class="sim-btn" data-sim="game" aria-pressed="false">Game</button>
+              <button type="button" class="sim-btn" data-sim="sholat" aria-pressed="false">Sholat</button>
+              <button type="button" class="sim-btn" data-sim="playcall" aria-pressed="false">Playcall</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
   <!-- STATS -->
-  <div class="stats" id="statistik">
-    <div class="wrap stats-in">
-      <div class="stats-top">
-        <p class="stats-title">Aktivitas bot sampai hari ini</p>
-        <p class="stats-updated"><span class="status-dot" aria-hidden="true"></span><span id="updatedLabel">Data per 5 Des 2026, 15.10 WIB</span></p>
+  <section class="stats" id="statistik" aria-labelledby="statsTitle">
+    <div class="wrap stats-in" id="statsRegion" aria-busy="true">
+      <div class="stats-head">
+        <h2 class="stats-title" id="statsTitle">Statistik bot</h2>
+        <p class="stats-updated" id="updatedLabel">Memuat data…</p>
       </div>
-      <div class="stat-grid">
-        <div class="stat-card">
+
+      <div class="stats-grid reveal">
+        <div class="stats-hero">
           <p class="stat-label">Perintah diproses</p>
-          <p class="stat-value num" id="stTotal">17.326</p>
-          <p class="stat-sub">total semua perintah yang masuk</p>
+          <p class="stat-hero-value"><span id="stTotal"><span class="skeleton" aria-hidden="true"></span></span></p>
+          <p class="stat-sub">Sejak bot pertama jalan, dihitung dari database bot.</p>
         </div>
-        <div class="stat-card">
-          <p class="stat-label">Pengguna terdaftar</p>
-          <p class="stat-value num" id="stUsers">841</p>
-          <p class="stat-sub" id="stGroupsSub">di 16 grup aktif &amp; chat pribadi</p>
-        </div>
-        <div class="stat-card">
-          <p class="stat-label">Perintah hari ini</p>
-          <p class="stat-value num" id="stToday">106</p>
-          <p class="stat-sub">dihitung sejak tengah malam</p>
-        </div>
-        <div class="stat-card">
-          <p class="stat-label">Tingkat keberhasilan</p>
-          <p class="stat-value num"><span id="stSuccess">96,9</span>%</p>
-          <p class="stat-sub">dari seluruh perintah</p>
+        <div class="stats-mini">
+          <div class="stat-card">
+            <p class="stat-label">Pengguna</p>
+            <p class="stat-value"><span id="stUsers"><span class="skeleton" aria-hidden="true"></span></span></p>
+            <p class="stat-sub" id="stGroupsSub">grup aktif &amp; chat pribadi</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Hari ini</p>
+            <p class="stat-value"><span id="stToday"><span class="skeleton" aria-hidden="true"></span></span></p>
+            <p class="stat-sub">perintah masuk</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Keberhasilan</p>
+            <p class="stat-value"><span id="stSuccess"><span class="skeleton" aria-hidden="true"></span></span></p>
+            <p class="stat-sub">perintah selesai tanpa error</p>
+          </div>
         </div>
       </div>
-      <div class="chart-block">
+
+      <div class="stats-error" id="statsError" role="alert">
+        <span>Statistik belum bisa dimuat.</span>
+        <button class="btn btn-small btn-ghost" id="statsRetry" type="button">Coba lagi</button>
+      </div>
+
+      <div class="chart-block reveal" id="chartBlock">
         <div class="chart-head">
-          <p class="chart-title">Aktivitas 7 hari terakhir <span id="chartHoverInfo" class="mono" style="color:var(--accent);margin-left:8px"></span></p>
-          <p class="chart-total num" id="chartTotal">1.306 perintah</p>
+          <p class="chart-title">Aktivitas 7 hari terakhir <span id="chartHoverInfo" class="mono" aria-live="polite"></span></p>
+          <p class="chart-total num" id="chartTotal"></p>
         </div>
-        <div class="chart" id="chart" role="img" aria-label="Grafik aktivitas perintah 7 hari terakhir"></div>
-        <div class="bar-labels" id="chartLabels"></div>
+        <div class="chart" id="chart" role="group" aria-label="Aktivitas perintah 7 hari terakhir, gunakan Tab lalu panah kiri dan kanan"></div>
+        <div class="bar-labels" id="chartLabels" aria-hidden="true"></div>
+        <p class="chart-hint">Tiap batang bisa difokus dengan Tab. Panah kiri dan kanan memindah antar hari.</p>
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- FEATURES -->
   <section class="block" id="fitur">
     <div class="wrap">
       <div class="sec-head reveal">
         <h2>287 fitur, 150 di antaranya RPG</h2>
-        <p class="sec-sub">Peringkat di kiri dihitung dari pemakaian asli di database bot. Kartu di kanan jumlahnya persis isi menu v1.2.5. Cari lewat kolom di bawah, atau saring per kategori.</p>
-      </div>
-
-      <div class="feat-tools reveal">
-        <div class="search-box">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="search" id="featSearch" class="search-input" placeholder="Cari fitur atau perintah (mis. rpg, guild, tiktok, stiker)..." aria-label="Cari fitur atau perintah">
-        </div>
-        <div class="filter-pills" id="filterPills" role="tablist" aria-label="Filter kategori fitur">
-          <button type="button" class="filter-pill active" data-filter="all">Semua</button>
-          <button type="button" class="filter-pill" data-filter="rpg">RPG</button>
-          <button type="button" class="filter-pill" data-filter="admin">Grup</button>
-          <button type="button" class="filter-pill" data-filter="game">Game</button>
-          <button type="button" class="filter-pill" data-filter="downloader">Downloader</button>
-          <button type="button" class="filter-pill" data-filter="stiker">Maker</button>
-          <button type="button" class="filter-pill" data-filter="dokumen">Convert</button>
-          <button type="button" class="filter-pill" data-filter="islami">Islami</button>
-          <button type="button" class="filter-pill" data-filter="tools">Tools</button>
-          <button type="button" class="filter-pill" data-filter="premium">Premium</button>
-          <button type="button" class="filter-pill" data-filter="lainnya">Lainnya</button>
-        </div>
+        <p class="sec-sub">Peringkat di kiri dihitung dari pemakaian asli di database bot. Kartu di kanan jumlahnya persis isi menu v1.2.5. Cari lewat kolom di samping, atau saring per kategori.</p>
       </div>
 
       <div class="feat-layout">
         <div class="rank-card reveal">
-          <p class="chart-title" style="margin-bottom:8px">Paling sering dipakai</p>
-          <div id="rankList"></div>
+          <div class="rank-head">
+            <h3>Paling sering dipakai</h3>
+            <span class="mono">live</span>
+          </div>
+          <div class="rank-list" id="rankList"></div>
           <div class="cmd-strip">
             <p class="cmd-strip-title">Klik buat menyalin:</p>
             <div class="cmd-chips">
@@ -656,147 +184,171 @@ html.js .bar{transform:scaleY(0);transform-origin:bottom;transition:transform .5
             </div>
           </div>
         </div>
-        <div class="cat-grid reveal" id="catGrid" style="--d:1">
-          <div class="cat" data-cat="rpg" data-tags="rpg tempest tutorial kerja adventure labirin guild perang guild pet profil level quest">
-            <div class="cat-top">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
-              <span class="cat-name">RPG Tempest</span><span class="cat-count num">150 fitur</span>
+
+        <div class="feat-main">
+          <div class="feat-tools reveal">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="featSearch" class="search-input" placeholder="Cari fitur atau perintah (mis. rpg, guild, tiktok, stiker)..." aria-label="Cari fitur atau perintah" autocomplete="off">
             </div>
-            <p class="cat-desc">Baru di v1.2.5. Ada tutorial buat pemula, kerja dan adventure buat cari uang, Labirin Tempest, pet, sampai bikin guild dan perang antar-guild. Prosesnya tampil sebagai animasi edit pesan, jadi kelihatan lagi jalan, bukan diam menunggu.</p>
-            <div class="cat-cmds">
-              <button type="button" class="cat-cmd mono" data-copy=".tutorial">.tutorial</button>
-              <button type="button" class="cat-cmd mono" data-copy=".kerja">.kerja</button>
-              <button type="button" class="cat-cmd mono" data-copy=".profilerpg">.profilerpg</button>
+            <div class="filter-pills" id="filterPills" role="group" aria-label="Filter kategori fitur">
+              <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">Semua</button>
+              <button type="button" class="filter-pill" data-filter="rpg" aria-pressed="false">RPG</button>
+              <button type="button" class="filter-pill" data-filter="admin" aria-pressed="false">Grup</button>
+              <button type="button" class="filter-pill" data-filter="game" aria-pressed="false">Game</button>
+              <button type="button" class="filter-pill" data-filter="downloader" aria-pressed="false">Downloader</button>
+              <button type="button" class="filter-pill" data-filter="stiker" aria-pressed="false">Maker</button>
+              <button type="button" class="filter-pill" data-filter="dokumen" aria-pressed="false">Convert</button>
+              <button type="button" class="filter-pill" data-filter="islami" aria-pressed="false">Islami</button>
+              <button type="button" class="filter-pill" data-filter="tools" aria-pressed="false">Tools</button>
+              <button type="button" class="filter-pill" data-filter="premium" aria-pressed="false">Premium</button>
+              <button type="button" class="filter-pill" data-filter="lainnya" aria-pressed="false">Lainnya</button>
             </div>
+            <p class="visually-hidden-count" id="catCount" aria-live="polite">11 kategori</p>
           </div>
-          <div class="cat" data-cat="admin" data-tags="admin grup welcome antilink antitoxic kick promote tagall polling sholat">
-            <div class="cat-top">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              <span class="cat-name">Grup &amp; admin</span><span class="cat-count num">32 fitur</span>
+
+          <div class="cat-grid reveal" id="catGrid">
+            <div class="cat featured" data-cat="rpg" data-tags="rpg tempest tutorial kerja adventure labirin guild perang guild pet profil level quest">
+              <div class="cat-top">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+                <span class="cat-name">RPG Tempest</span><span class="cat-count num">150 fitur</span>
+              </div>
+              <p class="cat-desc">Baru di v1.2.5. Ada tutorial buat pemula, kerja dan adventure buat cari uang, Labirin Tempest, pet, sampai bikin guild dan perang antar-guild. Prosesnya tampil sebagai animasi edit pesan, jadi kelihatan lagi jalan, bukan diam menunggu.</p>
+              <div class="cat-cmds">
+                <button type="button" class="cat-cmd mono" data-copy=".tutorial">.tutorial</button>
+                <button type="button" class="cat-cmd mono" data-copy=".kerja">.kerja</button>
+                <button type="button" class="cat-cmd mono" data-copy=".profilerpg">.profilerpg</button>
+              </div>
             </div>
-            <p class="cat-desc">Sambut anggota baru, saring link dan kata kasar, kick dan promote, tag semua anggota, polling, plus pengumuman sholat otomatis per grup.</p>
-            <div class="cat-cmds">
-              <button type="button" class="cat-cmd mono" data-copy=".antilink">.antilink</button>
-              <button type="button" class="cat-cmd mono" data-copy=".tagall">.tagall</button>
-              <button type="button" class="cat-cmd mono" data-copy=".welcome">.welcome</button>
+            <div class="cat" data-cat="admin" data-tags="admin grup welcome antilink antitoxic kick promote tagall polling sholat">
+              <div class="cat-top">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span class="cat-name">Grup &amp; admin</span><span class="cat-count num">32 fitur</span>
+              </div>
+              <p class="cat-desc">Sambut anggota baru, saring link dan kata kasar, kick dan promote, tag semua anggota, polling, plus pengumuman sholat otomatis per grup.</p>
+              <div class="cat-cmds">
+                <button type="button" class="cat-cmd mono" data-copy=".antilink">.antilink</button>
+                <button type="button" class="cat-cmd mono" data-copy=".tagall">.tagall</button>
+                <button type="button" class="cat-cmd mono" data-copy=".welcome">.welcome</button>
+              </div>
             </div>
+            <div class="cat" data-cat="game" data-tags="game turnamen tebak gambar bendera family 100 cak lontong werewolf kuis">
+              <div class="cat-top">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/><line x1="15" y1="12" x2="15.01" y2="12"/><line x1="18" y1="10" x2="18.01" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.2.003.403.026.61L4.5 19.5A2 2 0 0 0 6.483 21c.526 0 1.03-.22 1.383-.606L9.5 18h5l1.634 2.394c.353.386.857.606 1.383.606A2 2 0 0 0 19.5 19.5l1.772-10.3c.023-.207.032-.41.026-.61A4 4 0 0 0 17.32 5Z"/></svg>
+                <span class="cat-name">Game &amp; turnamen</span><span class="cat-count num">25 fitur</span>
+              </div>
+              <p class="cat-desc">Tebak gambar, Family 100, Cak Lontong, Werewolf, dan turnamen mingguan berhadiah premium untuk juara grup.</p>
+              <div class="cat-cmds">
+                <button type="button" class="cat-cmd mono" data-copy=".tebakbendera">.tebakbendera</button>
+                <button type="button" class="cat-cmd mono" data-copy=".family100">.family100</button>
+                <button type="button" class="cat-cmd mono" data-copy=".ww">.ww</button>
+              </div>
+            </div>
+            <div class="cat" data-cat="downloader" data-tags="downloader tiktok tt instagram igdl facebook youtube mp3 play lagu pinterest mediafire">
+              <div class="cat-top">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span class="cat-name">Downloader</span><span class="cat-count num">12 fitur</span>
+              </div>
+              <p class="cat-desc">TikTok tanpa watermark, Instagram, Facebook, YouTube (video atau MP3), Pinterest, MediaFire, plus putar lagu langsung di chat.</p>
+              <div class="cat-cmds">
+                <button type="button" class="cat-cmd mono" data-copy=".tt">.tt</button>
+                <button type="button" class="cat-cmd mono" data-copy=".igdl">.igdl</button>
+                <button type="button" class="cat-cmd mono" data-copy=".play">.play</button>
+              </div>
+            </div>
+            <div class="cat" data-cat="stiker" data-tags="stiker sticker maker foto video 60fps brat audio meme">
+              <div class="cat-top">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <span class="cat-name">Maker &amp; stiker</span><span class="cat-count num">9 fitur</span>
+              </div>
+              <p class="cat-desc">Stiker dari foto dan video sampai 60fps, stiker brat, stiker audio, meme, dan tulisan berjalan di stiker.</p>
+              <div class="cat-cmds">
+                <button type="button" class="cat-cmd mono" data-copy=".sticker">.sticker</button>
+                <button type="button" class="cat-cmd mono" data-copy=".brat">.brat</button>
+                <button type="button" class="cat-cmd mono" data-copy=".smeme">.smeme</button>
+              </div>
+            </div>
+            <div class="cat" data-cat="dokumen" data-tags="convert dokumen pdf word docx gabung pisah kompres gambar">
+              <div class="cat-top">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <span class="cat-name">Convert dokumen</span><span class="cat-count num">6 fitur</span>
+              </div>
+              <p class="cat-desc">PDF ke Word, Word ke PDF, gabung dan pisah PDF, kompres PDF, dan ubah dokumen ke gambar.</p>
+              <div class="cat-cmds">
+                <button type="button" class="cat-cmd mono" data-copy=".pdf2word">.pdf2word</button>
+                <button type="button" class="cat-cmd mono" data-copy=".word2pdf">.word2pdf</button>
+                <button type="button" class="cat-cmd mono" data-copy=".mergepdf">.mergepdf</button>
+              </div>
+            </div>
+            <div class="cat" data-cat="islami" data-tags="islami jadwal sholat adzan hadis quran pengingat harian">
+              <div class="cat-top">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+                <span class="cat-name">Islami</span><span class="cat-count num">5 fitur</span>
+              </div>
+              <p class="cat-desc">Jadwal sholat dan pengumuman otomatis, hadis dari 9 perawi, dan konten pengingat harian.</p>
+              <div class="cat-cmds">
+                <button type="button" class="cat-cmd mono" data-copy=".sholat">.sholat</button>
+                <button type="button" class="cat-cmd mono" data-copy=".hadis">.hadis</button>
+              </div>
+            </div>
+            <div class="cat" data-cat="premium" data-tags="premium playcall panggilan telepon lagu video call youtube rpg boost">
+              <div class="cat-top">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span class="cat-name">Premium</span><span class="cat-count num">1 fitur</span>
+              </div>
+              <p class="cat-desc">Khusus user premium: putar lagu dan video YouTube langsung di panggilan WhatsApp pribadi lewat .playcall, plus boost RPG (EXP +50%, uang +25%, cooldown −25%).</p>
+              <div class="cat-cmds">
+                <button type="button" class="cat-cmd mono" data-copy=".playcall">.playcall</button>
+              </div>
+            </div>
+            <div class="cat" data-cat="tools" data-tags="tools postermusic poster musik cuaca lirik lagu qr code kalkulator pengingat removebg">
+              <div class="cat-top">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                <span class="cat-name">Tools</span><span class="cat-count num">17 fitur</span>
+              </div>
+              <p class="cat-desc">Poster musik dari fotomu lewat .postermusic, cuaca, lirik lagu, QR code, kalkulator, pengingat, dan hapus background foto.</p>
+              <div class="cat-cmds">
+                <button type="button" class="cat-cmd mono" data-copy=".postermusic">.postermusic</button>
+                <button type="button" class="cat-cmd mono" data-copy=".cuaca">.cuaca</button>
+                <button type="button" class="cat-cmd mono" data-copy=".lirik">.lirik</button>
+              </div>
+            </div>
+            <div class="cat" data-cat="general lainnya" data-tags="general umum menu info bot bantuan profil dashboard">
+              <div class="cat-top">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                <span class="cat-name">General</span><span class="cat-count num">10 fitur</span>
+              </div>
+              <p class="cat-desc">Perintah dasar buat mulai dan cek info bot. Kalau bingung mau pakai apa, mulai dari .menu.</p>
+              <div class="cat-cmds">
+                <button type="button" class="cat-cmd mono" data-copy=".menu">.menu</button>
+              </div>
+            </div>
+            <div class="cat" data-cat="fun lainnya" data-tags="fun hiburan lucu">
+              <div class="cat-top">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                <span class="cat-name">Fun</span><span class="cat-count num">1 fitur</span>
+              </div>
+              <p class="cat-desc">Satu fitur hiburan ringan buat selingan di grup.</p>
+            </div>
+            <div class="cat" data-cat="owner lainnya" data-tags="owner pengelola bot khusus">
+              <div class="cat-top">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="8" r="5"/><path d="m11 13-8 8"/><path d="m6 18 3-3"/></svg>
+                <span class="cat-name">Owner</span><span class="cat-count num">19 fitur</span>
+              </div>
+              <p class="cat-desc">Perintah khusus owner buat ngelola botnya. Ikut kehitung di total menu, tapi memang bukan buat dipakai umum.</p>
+            </div>
+            <div class="empty-state" id="emptyCat">Tidak ada kategori yang cocok dengan pencarianmu. Coba kata lain, atau tekan Semua.</div>
           </div>
-          <div class="cat" data-cat="game" data-tags="game turnamen tebak gambar bendera family 100 cak lontong werewolf kuis">
-            <div class="cat-top">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/><line x1="15" y1="12" x2="15.01" y2="12"/><line x1="18" y1="10" x2="18.01" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.2.003.403.026.61L4.5 19.5A2 2 0 0 0 6.483 21c.526 0 1.03-.22 1.383-.606L9.5 18h5l1.634 2.394c.353.386.857.606 1.383.606A2 2 0 0 0 19.5 19.5l1.772-10.3c.023-.207.032-.41.026-.61A4 4 0 0 0 17.32 5Z"/></svg>
-              <span class="cat-name">Game &amp; turnamen</span><span class="cat-count num">25 fitur</span>
-            </div>
-            <p class="cat-desc">Tebak gambar, Family 100, Cak Lontong, Werewolf, dan turnamen mingguan berhadiah premium untuk juara grup.</p>
-            <div class="cat-cmds">
-              <button type="button" class="cat-cmd mono" data-copy=".tebakbendera">.tebakbendera</button>
-              <button type="button" class="cat-cmd mono" data-copy=".family100">.family100</button>
-              <button type="button" class="cat-cmd mono" data-copy=".ww">.ww</button>
-            </div>
-          </div>
-          <div class="cat" data-cat="owner lainnya" data-tags="owner pengelola bot khusus">
-            <div class="cat-top">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="8" r="5"/><path d="m11 13-8 8"/><path d="m6 18 3-3"/></svg>
-              <span class="cat-name">Owner</span><span class="cat-count num">19 fitur</span>
-            </div>
-            <p class="cat-desc">Perintah khusus owner buat ngelola botnya. Ikut kehitung di total menu, tapi memang bukan buat dipakai umum.</p>
-          </div>
-          <div class="cat" data-cat="tools" data-tags="tools postermusic poster musik cuaca lirik lagu qr code kalkulator pengingat removebg">
-            <div class="cat-top">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-              <span class="cat-name">Tools</span><span class="cat-count num">17 fitur</span>
-            </div>
-            <p class="cat-desc">Poster musik dari fotomu lewat .postermusic, cuaca, lirik lagu, QR code, kalkulator, pengingat, dan hapus background foto.</p>
-            <div class="cat-cmds">
-              <button type="button" class="cat-cmd mono" data-copy=".postermusic">.postermusic</button>
-              <button type="button" class="cat-cmd mono" data-copy=".cuaca">.cuaca</button>
-              <button type="button" class="cat-cmd mono" data-copy=".lirik">.lirik</button>
-            </div>
-          </div>
-          <div class="cat" data-cat="downloader" data-tags="downloader tiktok tt instagram igdl facebook youtube mp3 play lagu pinterest mediafire">
-            <div class="cat-top">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span class="cat-name">Downloader</span><span class="cat-count num">12 fitur</span>
-            </div>
-            <p class="cat-desc">TikTok tanpa watermark, Instagram, Facebook, YouTube (video atau MP3), Pinterest, MediaFire, plus putar lagu langsung di chat.</p>
-            <div class="cat-cmds">
-              <button type="button" class="cat-cmd mono" data-copy=".tt">.tt</button>
-              <button type="button" class="cat-cmd mono" data-copy=".igdl">.igdl</button>
-              <button type="button" class="cat-cmd mono" data-copy=".play">.play</button>
-            </div>
-          </div>
-          <div class="cat" data-cat="general lainnya" data-tags="general umum menu info bot bantuan profil dashboard">
-            <div class="cat-top">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-              <span class="cat-name">General</span><span class="cat-count num">10 fitur</span>
-            </div>
-            <p class="cat-desc">Perintah dasar buat mulai dan cek info bot. Kalau bingung mau pakai apa, mulai dari .menu.</p>
-            <div class="cat-cmds">
-              <button type="button" class="cat-cmd mono" data-copy=".menu">.menu</button>
-            </div>
-          </div>
-          <div class="cat" data-cat="stiker" data-tags="stiker sticker maker foto video 60fps brat audio meme">
-            <div class="cat-top">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-              <span class="cat-name">Maker &amp; stiker</span><span class="cat-count num">9 fitur</span>
-            </div>
-            <p class="cat-desc">Stiker dari foto dan video sampai 60fps, stiker brat, stiker audio, meme, dan tulisan berjalan di stiker.</p>
-            <div class="cat-cmds">
-              <button type="button" class="cat-cmd mono" data-copy=".sticker">.sticker</button>
-              <button type="button" class="cat-cmd mono" data-copy=".brat">.brat</button>
-              <button type="button" class="cat-cmd mono" data-copy=".smeme">.smeme</button>
-            </div>
-          </div>
-          <div class="cat" data-cat="dokumen" data-tags="convert dokumen pdf word docx gabung pisah kompres gambar">
-            <div class="cat-top">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-              <span class="cat-name">Convert dokumen</span><span class="cat-count num">6 fitur</span>
-            </div>
-            <p class="cat-desc">PDF ke Word, Word ke PDF, gabung dan pisah PDF, kompres PDF, dan ubah dokumen ke gambar.</p>
-            <div class="cat-cmds">
-              <button type="button" class="cat-cmd mono" data-copy=".pdf2word">.pdf2word</button>
-              <button type="button" class="cat-cmd mono" data-copy=".word2pdf">.word2pdf</button>
-              <button type="button" class="cat-cmd mono" data-copy=".mergepdf">.mergepdf</button>
-            </div>
-          </div>
-          <div class="cat" data-cat="islami" data-tags="islami jadwal sholat adzan hadis quran pengingat harian">
-            <div class="cat-top">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
-              <span class="cat-name">Islami</span><span class="cat-count num">5 fitur</span>
-            </div>
-            <p class="cat-desc">Jadwal sholat dan pengumuman otomatis, hadis dari 9 perawi, dan konten pengingat harian.</p>
-            <div class="cat-cmds">
-              <button type="button" class="cat-cmd mono" data-copy=".sholat">.sholat</button>
-              <button type="button" class="cat-cmd mono" data-copy=".hadis">.hadis</button>
-            </div>
-          </div>
-          <div class="cat" data-cat="premium" data-tags="premium playcall panggilan telepon lagu video call youtube rpg boost">
-            <div class="cat-top">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              <span class="cat-name">Premium</span><span class="cat-count num">1 fitur</span>
-            </div>
-            <p class="cat-desc">Khusus user premium: putar lagu dan video YouTube langsung di panggilan WhatsApp pribadi lewat .playcall, plus boost RPG (EXP +50%, uang +25%, cooldown −25%).</p>
-            <div class="cat-cmds">
-              <button type="button" class="cat-cmd mono" data-copy=".playcall">.playcall</button>
-            </div>
-          </div>
-          <div class="cat" data-cat="fun lainnya" data-tags="fun hiburan lucu">
-            <div class="cat-top">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
-              <span class="cat-name">Fun</span><span class="cat-count num">1 fitur</span>
-            </div>
-            <p class="cat-desc">Satu fitur hiburan ringan buat selingan di grup.</p>
-          </div>
-          <div class="empty-state" id="emptyCat">Tidak ada kategori yang cocok dengan pencarianmu.</div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- STEPS -->
-  <section class="block" style="padding-top:0">
+  <section class="block band" aria-labelledby="stepsTitle">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Mulai dalam tiga langkah</h2>
+        <h2 id="stepsTitle">Mulai dalam tiga langkah</h2>
       </div>
       <div class="steps">
         <div class="step reveal">
@@ -804,12 +356,12 @@ html.js .bar{transform:scaleY(0);transform-origin:bottom;transition:transform .5
           <h3>Chat nomor bot</h3>
           <p>Klik tombol chat di halaman ini, atau simpan nomor bot lalu kirim pesan apa saja.</p>
         </div>
-        <div class="step reveal" style="--d:1">
+        <div class="step reveal">
           <p class="step-n mono">02</p>
           <h3>Ketik .menu</h3>
           <p>Semua 287 fitur tampil dalam daftar kategori. Mau main RPG, ketik <code>.tutorial</code> dulu. Mau unduh TikTok, pakai <code>.tt</code>.</p>
         </div>
-        <div class="step reveal" style="--d:2">
+        <div class="step reveal">
           <p class="step-n mono">03</p>
           <h3>Tambahkan ke grup</h3>
           <p>Undang bot ke grup WhatsApp-mu. Fitur grup langsung bisa dipakai, dan admin bisa sewa biar bot menetap.</p>
@@ -819,30 +371,34 @@ html.js .bar{transform:scaleY(0);transform-origin:bottom;transition:transform .5
   </section>
 
   <!-- PRICING -->
-  <section class="block" id="harga" style="padding-top:0">
+  <section class="block" id="harga" aria-labelledby="hargaTitle">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Harga sewa dan premium</h2>
+        <h2 id="hargaTitle">Harga sewa dan premium</h2>
         <p class="sec-sub">Bot gratis dipakai dengan batas harian. Sewa membuat bot menetap di grupmu, premium membuka batas dan fitur khusus untuk akunmu.</p>
       </div>
-      <div class="price-grid">
+      <div class="price-split">
         <div class="price-card featured reveal">
           <div class="price-head">
             <h3>Sewa grup</h3>
             <span class="price-tag">Populer</span>
           </div>
-          <p class="price-desc">Bot menetap di satu grup selama masa sewa. Pesan <span class="inline-code">.sewa</span> di grup untuk mulai, pembayaran lewat QRIS.</p>
-          <div class="tier"><span class="tier-days">7 hari</span><span class="tier-per">coba dulu</span><span class="tier-price num">Rp10.000</span></div>
-          <div class="tier"><span class="tier-days">30 hari</span><span class="tier-per">~Rp667/hari</span><span class="tier-price num">Rp20.000</span></div>
+          <p class="price-desc">Bot menetap di satu grup selama masa sewa. Pesan <span class="inline-code mono">.sewa</span> di grup untuk mulai, pembayaran lewat QRIS.</p>
+          <div class="tiers">
+            <div class="tier"><span class="tier-days">7 hari</span><span class="tier-per">coba dulu</span><span class="tier-price num">Rp10.000</span></div>
+            <div class="tier"><span class="tier-days">30 hari</span><span class="tier-per">~Rp667/hari</span><span class="tier-price num">Rp20.000</span></div>
+          </div>
           <a class="btn btn-primary" href="https://wa.me/6288212798840?text=.sewa" target="_blank" rel="noopener">Sewa lewat bot</a>
         </div>
-        <div class="price-card reveal" style="--d:1">
+        <div class="price-card reveal">
           <div class="price-head">
             <h3>Premium</h3>
           </div>
-          <p class="price-desc">Untuk akun pribadi: batas harian naik, .playcall terbuka, dan RPG dapat boost EXP +50%, uang +25%, cooldown −25%. Pesan <span class="inline-code">.sewa prem</span> di chat bot.</p>
-          <div class="tier"><span class="tier-days">7 hari</span><span class="tier-per">coba dulu</span><span class="tier-price num">Rp5.000</span></div>
-          <div class="tier"><span class="tier-days">30 hari</span><span class="tier-per">~Rp333/hari</span><span class="tier-price num">Rp10.000</span></div>
+          <p class="price-desc">Untuk akun pribadi: batas harian naik, .playcall terbuka, dan RPG dapat boost EXP +50%, uang +25%, cooldown −25%. Pesan <span class="inline-code mono">.sewa prem</span> di chat bot.</p>
+          <div class="tiers">
+            <div class="tier"><span class="tier-days">7 hari</span><span class="tier-per">coba dulu</span><span class="tier-price num">Rp5.000</span></div>
+            <div class="tier"><span class="tier-days">30 hari</span><span class="tier-per">~Rp333/hari</span><span class="tier-price num">Rp10.000</span></div>
+          </div>
           <a class="btn btn-ghost" href="https://wa.me/6288212798840?text=.sewa%20prem" target="_blank" rel="noopener">Aktifkan premium</a>
         </div>
       </div>
@@ -850,16 +406,16 @@ html.js .bar{transform:scaleY(0);transform-origin:bottom;transition:transform .5
   </section>
 
   <!-- CONTACT -->
-  <section class="block" id="kontak" style="padding-top:0">
+  <section class="block" id="kontak" aria-labelledby="kontakTitle">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Kontak resmi</h2>
+        <h2 id="kontakTitle">Kontak resmi</h2>
         <p class="sec-sub">Hanya empat jalur ini yang resmi. Di luar ini, bukan dari kami.</p>
       </div>
       <div class="contact-list reveal">
         <div class="contact-row">
           <div class="contact-ico">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Z"/><path d="M8.5 7.8c.3-.7 1.3-.8 1.7-.1l.5 1c.2.4.1.9-.2 1.2l-.5.5a6.5 6.5 0 0 0 3.5 3.5l.5-.5c.3-.3.8-.4 1.2-.2l1 .5c.7.4.6 1.4-.1 1.7-2.9 1.4-8.9-4.6-7.6-7.6Z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Z"/><path d="M8.5 7.8c.3-.7 1.3-.8 1.7-.1l.5 1c.2.4.1.9-.2 1.2l-.5.5a6.5 6.5 0 0 0 3.5 3.5l.5-.5c.3-.3.8-.4 1.2-.2l1 .5c.7.4.6 1.4-.1 1.7-2.9 1.4-8.9-4.6-7.6-7.6Z"/></svg>
           </div>
           <div class="contact-main">
             <p class="contact-label">Nomor bot</p>
@@ -872,7 +428,7 @@ html.js .bar{transform:scaleY(0);transform-origin:bottom;transition:transform .5
         </div>
         <div class="contact-row">
           <div class="contact-ico">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           </div>
           <div class="contact-main">
             <p class="contact-label">Nomor owner</p>
@@ -885,7 +441,7 @@ html.js .bar{transform:scaleY(0);transform-origin:bottom;transition:transform .5
         </div>
         <div class="contact-row">
           <div class="contact-ico">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
           <div class="contact-main">
             <p class="contact-label">Grup resmi</p>
@@ -897,7 +453,7 @@ html.js .bar{transform:scaleY(0);transform-origin:bottom;transition:transform .5
         </div>
         <div class="contact-row">
           <div class="contact-ico">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
           </div>
           <div class="contact-main">
             <p class="contact-label">Saluran WhatsApp</p>
@@ -912,30 +468,31 @@ html.js .bar{transform:scaleY(0);transform-origin:bottom;transition:transform .5
   </section>
 
   <!-- FAQ -->
-  <section class="block" style="padding-top:0">
-    <div class="wrap">
+  <section class="block" aria-labelledby="faqTitle">
+    <div class="wrap faq-layout">
       <div class="sec-head reveal">
-        <h2>Sering ditanyakan</h2>
+        <h2 id="faqTitle">Sering ditanyakan</h2>
+        <p class="sec-sub">Jawaban singkat soal gratis, RPG, sewa, data, dan kalau bot diam.</p>
       </div>
       <div class="faq">
         <details class="faq-item reveal" open>
-          <summary>Apakah bot ini gratis?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
+          <summary>Apakah bot ini gratis?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
           <p class="faq-a">Gratis, dengan batas harian yang wajar. Premium menaikkan batas itu dan membuka fitur khusus; sewa membuat bot menetap di grupmu. Rinciannya ada di bagian Harga sewa dan premium.</p>
         </details>
         <details class="faq-item reveal">
-          <summary>RPG Tempest mulai dari mana?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
-          <p class="faq-a">Ketik <span class="inline-code">.tutorial</span> di chat bot, ikuti langkah pemulanya, lalu mulai dari <span class="inline-code">.kerja</span>. Dari situ lanjut ke adventure, Labirin Tempest, pet, dan guild. Profil RPG-mu dicek lewat <span class="inline-code">.profilerpg</span>.</p>
+          <summary>RPG Tempest mulai dari mana?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+          <p class="faq-a">Ketik <span class="inline-code mono">.tutorial</span> di chat bot, ikuti langkah pemulanya, lalu mulai dari <span class="inline-code mono">.kerja</span>. Dari situ lanjut ke adventure, Labirin Tempest, pet, dan guild. Profil RPG-mu dicek lewat <span class="inline-code mono">.profilerpg</span>.</p>
         </details>
         <details class="faq-item reveal">
-          <summary>Bagaimana cara sewa untuk grup?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
-          <p class="faq-a">Tambahkan bot ke grup, lalu admin grup ketik <span class="inline-code">.sewa</span> dan pilih paket 7 atau 30 hari. Instruksi bayar QRIS dikirim bot ke chat pribadi admin. Begitu pembayaran dikonfirmasi owner, sewa langsung aktif.</p>
+          <summary>Bagaimana cara sewa untuk grup?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+          <p class="faq-a">Tambahkan bot ke grup, lalu admin grup ketik <span class="inline-code mono">.sewa</span> dan pilih paket 7 atau 30 hari. Instruksi bayar QRIS dikirim bot ke chat pribadi admin. Begitu pembayaran dikonfirmasi owner, sewa langsung aktif.</p>
         </details>
         <details class="faq-item reveal">
-          <summary>Apakah data grup saya aman?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
+          <summary>Apakah data grup saya aman?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
           <p class="faq-a">Bot hanya memproses perintah yang diketik anggota. Statistik di halaman ini adalah angka total dari seluruh pengguna, tanpa nama, nomor, atau isi chat siapa pun.</p>
         </details>
         <details class="faq-item reveal">
-          <summary>Bot tidak menjawab, harus bagaimana?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
+          <summary>Bot tidak menjawab, harus bagaimana?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
           <p class="faq-a">Tunggu beberapa menit, biasanya antrean sedang padat. Kalau berlanjut, hubungi nomor owner di bagian kontak resmi dengan menyertakan tangkapan layar perintah yang gagal.</p>
         </details>
       </div>
@@ -943,12 +500,12 @@ html.js .bar{transform:scaleY(0);transform-origin:bottom;transition:transform .5
   </section>
 
   <!-- CTA -->
-  <section class="block" style="padding-top:0">
+  <section class="block" aria-labelledby="ctaTitle">
     <div class="wrap">
       <div class="cta-band reveal" id="ctaBand">
-        <img class="float" src="mascot.webp" alt="Maskot slime Rimuru Assistant">
+        <img class="float" src="mascot.webp" alt="Maskot slime Rimuru Assistant" width="96" height="96" loading="lazy" decoding="async">
         <div>
-          <h2>Grup kamu sepi? Bawa Rimuru masuk</h2>
+          <h2 id="ctaTitle">Grup kamu sepi? Bawa Rimuru masuk</h2>
           <p>Ada RPG buat dimainkan bareng, game buat ramein grup, downloader buat konten, dan penjaga grup yang jalan terus. Coba gratis dulu, sewa belakangan kalau cocok.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://wa.me/6288212798840?text=.menu" target="_blank" rel="noopener">Chat bot sekarang</a>
@@ -980,568 +537,12 @@ html.js .bar{transform:scaleY(0);transform-origin:bottom;transition:transform .5
 <div class="quick-dock" id="quickDock">
   <a class="dock-btn dock-wa" href="https://wa.me/6288212798840?text=.menu" target="_blank" rel="noopener">Chat bot</a>
   <button type="button" class="dock-btn dock-top" id="backTop" aria-label="Kembali ke atas" title="Kembali ke atas">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>
-'use strict';
-
-const GROUP_LINK = "https://chat.whatsapp.com/DXPU5F2cePXEaysvcImdUy";
-
-const FALLBACK = {
-    "updated_at": "2026-12-12T15:10:43+07:00",
-    "total_hits": 16693,
-    "users": 867,
-    "groups": 17,
-    "hits_today": 45,
-    "success_pct": 97.0,
-    "features": 287,
-    "top_features": [
-      {
-        "label": "Unduh TikTok",
-        "hits": 2595
-      },
-      {
-        "label": "Pembuat Stiker",
-        "hits": 2103
-      },
-      {
-        "label": "Tebak Bendera",
-        "hits": 1211
-      },
-      {
-        "label": "Stiker Brat",
-        "hits": 821
-      },
-      {
-        "label": "Putar Lagu",
-        "hits": 611
-      },
-      {
-        "label": "Siapakahaku",
-        "hits": 581
-      }
-    ],
-    "daily": [
-      {
-        "label": "Min",
-        "hits": 125
-      },
-      {
-        "label": "Sen",
-        "hits": 304
-      },
-      {
-        "label": "Sel",
-        "hits": 155
-      },
-      {
-        "label": "Rab",
-        "hits": 89
-      },
-      {
-        "label": "Kam",
-        "hits": 184
-      },
-      {
-        "label": "Jum",
-        "hits": 197
-      },
-      {
-        "label": "Sab",
-        "hits": 45
-      }
-    ]
-  };
-
-const fmt = n => Math.round(n).toLocaleString("id-ID");
-const fmtPct = n => Number(n).toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const finePointer = window.matchMedia("(pointer: fine)").matches;
-
-let statsData = FALLBACK;
-let ranksDone = false;
-let counted = false;
-let activeTweens = [];
-let currentSim = "default";
-
-/* ---------- toast ---------- */
-let toastTimer = null;
-function showToast(msg) {
-  const el = document.getElementById("toast");
-  if (!el) return;
-  el.textContent = msg;
-  el.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
-}
-
-/* ---------- interactive hero chat simulator ---------- */
-const chatBox = document.getElementById("chatBox");
-const phoneState = document.getElementById("phoneState");
-let chatTimers = [];
-
-function chatLater(fn, ms) {
-  chatTimers.push(setTimeout(fn, ms));
-}
-
-function getSimMessages(key) {
-  const top = statsData.top_features || FALLBACK.top_features;
-  const featN = statsData.features || 287;
-  const t1 = top[0] || { label: "Unduh TikTok", hits: 2654 };
-  const t2 = top[1] || { label: "Pembuat Stiker", hits: 2268 };
-  const t3 = top[2] || { label: "Tebak Bendera", hits: 1115 };
-
-  if (key === "rpg") {
-    return [
-      { dir: "out", html: '<span class="cmd">.tutorial</span>', time: "09.40" },
-      { dir: "in", html: '<b>Tutorial RPG Tempest</b><br>Mulai dari kerja dulu, kumpulin uang, baru masuk Labirin Tempest. Guild dan pet nyusul.', time: "09.40" },
-      { dir: "out", html: '<span class="cmd">.kerja</span>', time: "09.41" },
-      { dir: "in", html: '<b>Kerja selesai</b><br>Upah masuk ke dompet RPG-mu. Cek profil dengan <span class="cmd">.profilerpg</span>.', time: "09.41" }
-    ];
-  }
-  if (key === "tiktok") {
-    return [
-      { dir: "out", html: '<span class="cmd">.tt</span> https://vt.tiktok.com/ZSYx9…', time: "09.42" },
-      { dir: "in", html: '<b>TikTok Downloader</b><br>Video HD tanpa watermark, nih. Ukuran 4,2 MB.', time: "09.42" },
-      { dir: "out", html: '<span class="cmd">.play</span> Lantas - Juicy Luicy', time: "09.43" },
-      { dir: "in", html: '<b>Audio MP3 Terkirim</b><br>Juicy Luicy — Lantas (3:54 · 128kbps).', time: "09.43" }
-    ];
-  }
-  if (key === "sticker") {
-    return [
-      { dir: "out", html: '<span class="cmd">.sticker</span> (balas foto/video)', time: "09.43" },
-      { dir: "in", sticker: true, time: "09.43" },
-      { dir: "out", html: '<span class="cmd">.brat</span> gass mabar malem ini', time: "09.44" },
-      { dir: "in", html: 'Stiker brat selesai dibuat dan langsung dikirim ke chat.', time: "09.44" }
-    ];
-  }
-  if (key === "game") {
-    return [
-      { dir: "out", html: '<span class="cmd">.tebakbendera</span>', time: "09.45" },
-      { dir: "in", html: '<b>Tebak Bendera #42</b><br>Negara manakah ini? Waktu 30 detik.<br><span style="color:var(--text-2)">Petunjuk: J _ P _ N G</span>', time: "09.45" },
-      { dir: "out", html: 'Jepang', time: "09.45" },
-      { dir: "in", html: '<b>Benar!</b> +25 poin untuk kamu. Cek papan skor dengan <span class="cmd">.topskor</span>.', time: "09.45" }
-    ];
-  }
-  if (key === "playcall") {
-    return [
-      { dir: "out", html: '<span class="cmd">.playcall</span> audio Dewa 19 - Kangen', time: "09.47" },
-      { dir: "in", html: '<b>Playcall</b><br>Menyiapkan lagu dan memulai panggilan ke nomormu. Angkat ya.', time: "09.47" },
-      { dir: "in", html: 'Panggilan tersambung, lagu sedang diputar. Ketik <span class="cmd">.playcall</span> lagi untuk ganti lagu tanpa memutus panggilan.', time: "09.47" }
-    ];
-  }
-  if (key === "sholat") {
-    return [
-      { dir: "out", html: '<span class="cmd">.sholat</span> Surabaya', time: "09.46" },
-      { dir: "in", html: '<b>Jadwal Sholat — Surabaya</b><span class="row"><span>Subuh</span><span class="num">03.52</span></span><span class="row"><span>Dzuhur</span><span class="num">11.24</span></span><span class="row"><span>Ashar</span><span class="num">14.48</span></span><span class="row"><span>Maghrib</span><span class="num">17.36</span></span><span class="row"><span>Isya</span><span class="num">18.49</span></span>', time: "09.46" }
-    ];
-  }
-  return [
-    { dir: "out", html: '<span class="cmd">.menu</span>', time: "09.41" },
-    {
-      dir: "in",
-      html: '<b>Rimuru Assistant v1.2.5</b><br>' + fmt(featN) + ' fitur siap dipakai, 150 di antaranya RPG Tempest. Paling sering dipakai:' +
-        '<span class="row"><span>' + t1.label + '</span><span class="num">' + fmt(t1.hits) + 'x</span></span>' +
-        '<span class="row"><span>' + t2.label + '</span><span class="num">' + fmt(t2.hits) + 'x</span></span>' +
-        '<span class="row"><span>' + t3.label + '</span><span class="num">' + fmt(t3.hits) + 'x</span></span>',
-      time: "09.41"
-    },
-    { dir: "out", html: '<span class="cmd">.tt</span> https://vt.tiktok.com/…', time: "09.42" },
-    { dir: "in", html: 'Video terkirim tanpa watermark. Ada lagi yang mau diunduh?', time: "09.42" },
-    { dir: "out", html: '<span class="cmd">.sticker</span>', time: "09.43" },
-    { dir: "in", sticker: true, time: "09.43" }
-  ];
-}
-
-function playSim(key) {
-  if (!chatBox) return;
-  currentSim = key || currentSim;
-  chatTimers.forEach(clearTimeout);
-  chatTimers = [];
-
-  const msgs = getSimMessages(currentSim);
-  chatBox.innerHTML = "";
-  chatBox.classList.toggle("pre", !reducedMotion);
-
-  const nodes = msgs.map(m => {
-    const div = document.createElement("div");
-    div.className = "msg " + (m.dir === "out" ? "msg-out" : "msg-in");
-    if (m.sticker) {
-      div.style.cssText = "background:none;border:none;padding:2px";
-      div.innerHTML = '<img src="mascot.webp" alt="Stiker slime Rimuru" style="width:108px;height:108px;border-radius:14px;display:block"><span class="msg-time">' + m.time + '</span>';
-    } else {
-      div.innerHTML = m.html + '<span class="msg-time">' + m.time + '</span>';
-    }
-    chatBox.appendChild(div);
-    return { node: div, dir: m.dir };
-  });
-
-  const typing = document.createElement("div");
-  typing.className = "msg msg-in typing";
-  typing.setAttribute("aria-hidden", "true");
-  typing.innerHTML = "<span></span><span></span><span></span>";
-  chatBox.appendChild(typing);
-
-  if (reducedMotion) {
-    nodes.forEach(n => n.node.classList.add("on"));
-    if (phoneState) phoneState.textContent = "online";
-    return;
-  }
-
-  void chatBox.offsetWidth;
-  let t = 180;
-  nodes.forEach(item => {
-    if (item.dir === "in") {
-      chatLater(() => {
-        typing.classList.add("show");
-        if (phoneState) phoneState.textContent = "mengetik…";
-      }, t);
-      t += 480;
-      chatLater(() => {
-        typing.classList.remove("show");
-        item.node.classList.add("on");
-        if (phoneState) phoneState.textContent = "online";
-      }, t);
-      t += 420;
-    } else {
-      chatLater(() => item.node.classList.add("on"), t);
-      t += 340;
-    }
-  });
-}
-
-document.querySelectorAll(".sim-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".sim-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    playSim(btn.dataset.sim);
-  });
-});
-
-const replayBtn = document.getElementById("replayChat");
-if (replayBtn) replayBtn.addEventListener("click", () => playSim(currentSim));
-
-/* ---------- stats rendering (race-safe) ---------- */
-function cancelTweens() {
-  activeTweens.forEach(cancelAnimationFrame);
-  activeTweens = [];
-}
-
-function renderStats(d) {
-  if (!d) return;
-  statsData = d;
-  cancelTweens();
-
-  document.getElementById("stTotal").textContent = fmt(d.total_hits);
-  document.getElementById("stUsers").textContent = fmt(d.users);
-  document.getElementById("stToday").textContent = fmt(d.hits_today);
-  document.getElementById("stSuccess").textContent = fmtPct(d.success_pct);
-
-  if (typeof d.groups === "number") {
-    const gEl = document.getElementById("stGroupsSub");
-    if (gEl) gEl.textContent = "di " + fmt(d.groups) + " grup aktif & chat pribadi";
-  }
-
-  if (typeof d.features === "number") {
-    ["heroFeatCount"].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = fmt(d.features);
-    });
-  }
-
-  if (d.updated_at) {
-    const t = new Date(d.updated_at);
-    const label = t.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) +
-      ", " + t.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }).replace(":", ".") + " WIB";
-    document.getElementById("updatedLabel").textContent = "Data per " + label;
-  }
-
-  if (Array.isArray(d.daily) && d.daily.length) {
-    const max = Math.max(...d.daily.map(x => x.hits), 1);
-    const total7 = d.daily.reduce((s, x) => s + x.hits, 0);
-    const avg = total7 / d.daily.length;
-    const chart = document.getElementById("chart");
-    const labels = document.getElementById("chartLabels");
-    const hoverInfo = document.getElementById("chartHoverInfo");
-    chart.innerHTML = "";
-    labels.innerHTML = "";
-    d.daily.forEach((day, i) => {
-      const last = i === d.daily.length - 1;
-      const col = document.createElement("div");
-      col.className = "bar-col";
-      col.style.setProperty("--d", i);
-      col.innerHTML = '<span class="bar-val num' + (last ? " today" : "") + '">' + fmt(day.hits) + '</span>' +
-        '<div class="bar' + (last ? " today" : "") + '" style="height:' + Math.max(8, Math.round(day.hits / max * 68)) + 'px"></div>';
-      col.addEventListener("pointerenter", () => {
-        if (!hoverInfo) return;
-        const diff = Math.round(((day.hits - avg) / avg) * 100);
-        const sign = diff >= 0 ? "+" : "";
-        hoverInfo.textContent = day.label + ": " + fmt(day.hits) + " (" + sign + diff + "% vs rata-rata)";
-      });
-      col.addEventListener("pointerleave", () => {
-        if (hoverInfo) hoverInfo.textContent = "";
-      });
-      chart.appendChild(col);
-      const lab = document.createElement("span");
-      if (last) lab.className = "today";
-      lab.textContent = day.label;
-      labels.appendChild(lab);
-    });
-    document.getElementById("chartTotal").textContent = fmt(total7) + " perintah";
-  }
-
-  if (Array.isArray(d.top_features) && d.top_features.length) {
-    const rank = document.getElementById("rankList");
-    rank.innerHTML = "";
-    const maxHit = Math.max(...d.top_features.map(f => f.hits), 1);
-    d.top_features.forEach(f => {
-      const pct = Math.round(f.hits / maxHit * 100);
-      const row = document.createElement("div");
-      row.className = "rank-row";
-      row.innerHTML = '<span class="rank-name"></span><div class="rank-track"><div class="rank-fill" style="width:' +
-        (ranksDone ? pct : 0) + '%" data-w="' + pct + '"></div></div><span class="rank-hits num">' + fmt(f.hits) + 'x</span>';
-      row.querySelector(".rank-name").textContent = f.label;
-      rank.appendChild(row);
-    });
-  }
-}
-
-function tween(el, target, format, dur) {
-  if (reducedMotion || !el) { if (el) el.textContent = format(target); return; }
-  const t0 = performance.now();
-  function frame(t) {
-    const p = Math.min(1, (t - t0) / dur);
-    const e = 1 - Math.pow(1 - p, 3);
-    el.textContent = format(target * e);
-    if (p < 1) activeTweens.push(requestAnimationFrame(frame));
-  }
-  activeTweens.push(requestAnimationFrame(frame));
-}
-
-function runCountUp() {
-  if (counted || !statsData) return;
-  counted = true;
-  cancelTweens();
-  tween(document.getElementById("stTotal"), statsData.total_hits, fmt, 850);
-  tween(document.getElementById("stUsers"), statsData.users, fmt, 850);
-  tween(document.getElementById("stToday"), statsData.hits_today, fmt, 650);
-  tween(document.getElementById("stSuccess"), statsData.success_pct, fmtPct, 850);
-}
-
-renderStats(FALLBACK);
-playSim("default");
-fetch("stats.json", { cache: "no-store" })
-  .then(r => r.ok ? r.json() : Promise.reject())
-  .then(d => {
-    renderStats(d);
-    if (currentSim === "default") playSim("default");
-  })
-  .catch(() => {});
-
-if (GROUP_LINK) {
-  const a = document.getElementById("groupLink");
-  a.href = GROUP_LINK;
-  a.textContent = "Gabung grup";
-}
-
-/* ---------- interactive feature filter & search ---------- */
-let activeFilter = "all";
-const featSearch = document.getElementById("featSearch");
-const catCards = Array.from(document.querySelectorAll("#catGrid .cat"));
-const emptyCat = document.getElementById("emptyCat");
-
-function applyFilter() {
-  const q = (featSearch ? featSearch.value : "").trim().toLowerCase();
-  let visible = 0;
-  catCards.forEach(card => {
-    const matchCat = activeFilter === "all" || card.dataset.cat.split(" ").includes(activeFilter);
-    const hay = (card.dataset.tags + " " + card.textContent).toLowerCase();
-    const matchQ = !q || hay.includes(q);
-    const show = matchCat && matchQ;
-    card.classList.toggle("hidden", !show);
-    if (show) visible++;
-  });
-  if (emptyCat) emptyCat.classList.toggle("show", visible === 0);
-}
-
-document.querySelectorAll("#filterPills .filter-pill").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("#filterPills .filter-pill").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    activeFilter = btn.dataset.filter;
-    applyFilter();
-  });
-});
-
-if (featSearch) featSearch.addEventListener("input", applyFilter);
-
-/* ---------- mobile menu ---------- */
-const menuBtn = document.getElementById("menuBtn");
-const mobileNav = document.getElementById("mobileNav");
-if (menuBtn && mobileNav) {
-  menuBtn.addEventListener("click", () => {
-    const open = mobileNav.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", String(open));
-  });
-  mobileNav.querySelectorAll("a").forEach(a => {
-    a.addEventListener("click", () => {
-      mobileNav.classList.remove("open");
-      menuBtn.setAttribute("aria-expanded", "false");
-    });
-  });
-}
-
-/* ---------- scroll reveal & observers ---------- */
-if ("IntersectionObserver" in window && !reducedMotion) {
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      en.target.classList.add("in");
-      io.unobserve(en.target);
-      if (en.target.id === "statistik") runCountUp();
-    });
-  }, { threshold: 0.05, rootMargin: "0px 0px 48px 0px" });
-  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-  const st = document.getElementById("statistik");
-  if (st) io.observe(st);
-  const ch = document.getElementById("chart");
-  if (ch) io.observe(ch);
-} else {
-  document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
-  const ch = document.getElementById("chart");
-  if (ch) ch.classList.add("in");
-}
-
-setTimeout(() => {
-  document.querySelectorAll(".reveal:not(.in)").forEach(el => {
-    if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("in");
-  });
-  const ch = document.getElementById("chart");
-  if (ch && ch.getBoundingClientRect().top < window.innerHeight) {
-    ch.classList.add("in");
-    runCountUp();
-  }
-}, 1400);
-
-/* ---------- rank bars ---------- */
-function animateRanks() {
-  if (ranksDone) return;
-  ranksDone = true;
-  document.querySelectorAll(".rank-fill").forEach((f, i) => {
-    f.style.transitionDelay = (i * 80) + "ms";
-    f.style.width = f.dataset.w + "%";
-  });
-}
-
-if ("IntersectionObserver" in window && !reducedMotion) {
-  const ioRank = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      ioRank.unobserve(en.target);
-      animateRanks();
-    });
-  }, { threshold: 0.18 });
-  const rl = document.getElementById("rankList");
-  if (rl) ioRank.observe(rl);
-} else {
-  animateRanks();
-}
-setTimeout(animateRanks, 2200);
-
-/* ---------- header shadow, scroll progress, active nav & quick dock ---------- */
-const hdr = document.querySelector("header");
-const progressBar = document.getElementById("scrollProgress");
-const quickDock = document.getElementById("quickDock");
-const navLinks = Array.from(document.querySelectorAll("header nav a[href^='#']"));
-const sections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-
-function onScroll() {
-  const y = window.scrollY;
-  if (hdr) hdr.classList.toggle("scrolled", y > 8);
-  if (quickDock) quickDock.classList.toggle("show", y > 420);
-  if (progressBar) {
-    const h = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = h > 0 ? Math.min(1, Math.max(0, y / h)) : 0;
-    progressBar.style.transform = "scaleX(" + pct.toFixed(4) + ")";
-  }
-  let currentId = "";
-  for (let i = 0; i < sections.length; i++) {
-    if (sections[i].getBoundingClientRect().top <= 150) currentId = sections[i].id;
-  }
-  navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + currentId));
-}
-addEventListener("scroll", onScroll, { passive: true });
-onScroll();
-
-const backTop = document.getElementById("backTop");
-if (backTop) backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }));
-
-/* ---------- pointer spotlight + subtle 3D tilt on hero phone (desktop only) ---------- */
-if (finePointer && !reducedMotion) {
-  document.querySelectorAll(".cat,.step,.price-card,.contact-row,.stat-card").forEach(el => {
-    el.addEventListener("pointermove", e => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", (e.clientX - r.left) + "px");
-      el.style.setProperty("--my", (e.clientY - r.top) + "px");
-    });
-  });
-
-  const phone = document.getElementById("heroPhone");
-  if (phone) {
-    phone.addEventListener("pointermove", e => {
-      const r = phone.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      phone.style.transform = "perspective(950px) rotateX(" + (-py * 4.5).toFixed(2) + "deg) rotateY(" + (px * 4.5).toFixed(2) + "deg)";
-    });
-    phone.addEventListener("pointerleave", () => {
-      phone.style.transform = "";
-    });
-  }
-}
-
-/* ---------- safe copy buttons ---------- */
-document.querySelectorAll("[data-copy]").forEach(btn => {
-  let resetTimer = null;
-  const origText = btn.dataset.label || btn.textContent;
-  btn.addEventListener("click", async () => {
-    const val = btn.dataset.copy;
-    let ok = false;
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(val);
-        ok = true;
-      }
-    } catch (e) {}
-    if (ok) {
-      showToast("Disalin: " + val);
-      if (btn.dataset.label) {
-        btn.textContent = "Tersalin";
-        clearTimeout(resetTimer);
-        resetTimer = setTimeout(() => { btn.textContent = origText; }, 1600);
-      }
-    } else {
-      showToast("Salin manual: " + val);
-    }
-  });
-});
-</script>
-<script>
-(function () {
-  var btn = document.getElementById("themeToggle");
-  if (!btn) return;
-  btn.addEventListener("click", function () {
-    var next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem("theme", next); } catch (e) {}
-    var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute("content", next === "light" ? "#F1F5F0" : "#0C0F0D");
-  });
-})();
-</script>
+<script src="bot.js" defer></script>
 </body>
 </html>

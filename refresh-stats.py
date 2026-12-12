@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""Refresh stats.json + embedded FALLBACK for the Rimuru Assistant site.
+"""Refresh stats.json for the Rimuru Assistant site.
 
 Pulls aggregate-only stats from the production bot.db on serv00 via SSH
-(read-only queries), rewrites stats.json next to this script, and patches
-the FALLBACK literal inside index.html so the no-fetch fallback stays
-fresh too. Prints one summary line; exits non-zero on any failure.
+(read-only queries) and rewrites stats.json next to this script. The bot
+page fetches that file directly, so there is no embedded fallback to patch.
+Prints one summary line; exits non-zero on any failure.
 """
 import datetime
 import json
-import re
 import subprocess
 import sys
 from pathlib import Path
@@ -134,29 +133,6 @@ def main() -> int:
         json.dumps(data, indent=2, ensure_ascii=False, sort_keys=True) + "\n",
         encoding="utf-8")
 
-    # Patch the FALLBACK literal in index.html (same key order as the site).
-    fb = {
-        "updated_at": data["updated_at"],
-        "total_hits": data["total_hits"], "users": data["users"],
-        "groups": data["groups"], "hits_today": data["hits_today"],
-        "success_pct": data["success_pct"], "features": data["features"],
-        "top_features": [{"label": t["label"], "hits": t["hits"]} for t in tops],
-        "daily": data["daily"],
-    }
-    fb_json = json.dumps(fb, indent=2, ensure_ascii=False)
-    fb_lines = fb_json.splitlines()
-    fb_indented = fb_lines[0] + "\n" + "\n".join(
-        ("  " + ln if ln else ln) for ln in fb_lines[1:])
-    html_path = SITE / "index.html"
-    html = html_path.read_text(encoding="utf-8")
-    new_html, n = re.subn(r"const FALLBACK =\s*\{.*?\n\s*\};",
-                          "const FALLBACK = " + fb_indented + ";",
-                          html, count=1, flags=re.DOTALL)
-    if n != 1:
-        print("ERROR: blok FALLBACK tidak ditemukan di index.html", file=sys.stderr)
-        return 1
-    html_path.write_text(new_html, encoding="utf-8")
-
     # Publish: commit + push when the site files changed (Vercel deploy
     # follows the push automatically). Local-only failures here do not
     # fail the refresh itself.
@@ -165,7 +141,7 @@ def main() -> int:
             return subprocess.run(["git", "-C", str(HERE), *args],
                                   capture_output=True, text=True, timeout=120)
         if git("rev-parse", "--is-inside-work-tree").returncode == 0:
-            git("add", "public/bot/stats.json", "public/bot/index.html")
+            git("add", "public/bot/stats.json")
             if git("diff", "--cached", "--quiet").returncode != 0:
                 c = git("commit", "-m", f"stats: refresh {data['updated_at']}")
                 p = git("push", "origin", "main")
