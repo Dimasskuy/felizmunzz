@@ -21,7 +21,7 @@
 
   function paintTheme(theme) {
     root.dataset.theme = theme;
-    if (themeMeta) themeMeta.setAttribute("content", theme === "light" ? "#F3F7F1" : "#0B0F0C");
+    if (themeMeta) themeMeta.setAttribute("content", theme === "light" ? "#F4F8FA" : "#080D10");
     if (themeBtn) {
       const next = theme === "light" ? "gelap" : "terang";
       themeBtn.setAttribute("aria-label", "Aktifkan tema " + next);
