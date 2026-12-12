@@ -25,13 +25,13 @@
       "label": "Sab"
     },
     {
-      "hits": 20,
+      "hits": 23,
       "label": "Min"
     }
   ],
   "features": 287,
   "groups": 17,
-  "hits_today": 20,
+  "hits_today": 23,
   "success_pct": 97.1,
   "top_features": [
     {
@@ -65,7 +65,7 @@
       "name": "siapakahaku"
     }
   ],
-  "total_hits": 16532,
-  "updated_at": "2026-12-13T02:41:21+07:00",
+  "total_hits": 16535,
+  "updated_at": "2026-12-13T03:11:37+07:00",
   "users": 869
 }
