@@ -72,7 +72,7 @@ INFORMASI TENTANG PEMBUAT DAN WEBSITE:
 - Nama: DimasAjaa
 - Nomor WhatsApp Owner: +6282257529886 (https://wa.me/6282257529886)
 - Nomor Bot WhatsApp Rimuru: +6288212798840 (https://wa.me/6288212798840?text=.menu)
-- Halaman Web Bot Rimuru (141 fitur, statistik & harga sewa): https://felizmunzz.vercel.app/bot/
+- Halaman Web Bot Rimuru (v1.2.5, 287 fitur termasuk RPG Tempest 150 fitur, statistik & harga sewa): https://felizmunzz.vercel.app/bot/
 - WhatsApp Channel: https://whatsapp.com/channel/0029VaCvaNgBPzjcfrTixA1U
 - Grup Bot WhatsApp: https://chat.whatsapp.com/DXPU5F2cePXEaysvcImdUy
 - GitHub: https://github.com/dimasskuy

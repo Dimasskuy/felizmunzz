@@ -54,6 +54,10 @@ LABELS = {
     "hd": "Foto HD",
     "tourl": "Upload Gambar",
     "shortlink": "Shortlink",
+    "postermusic": "Poster Musik",
+    "tutorial": "Tutorial RPG",
+    "kerja": "Kerja RPG",
+    "profilerpg": "Profil RPG",
 }
 DAY_ID = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"]  # index: Sunday=0
 
@@ -121,7 +125,7 @@ def main() -> int:
         "groups": int(vals["groups"]),
         "hits_today": int(vals["hits_today"]),
         "success_pct": float(vals["success_pct"]),
-        "features": 141,
+        "features": 287,  # total fitur tampil menu v1.2.5 (RPG Tempest 150)
         "top_features": tops,
         "daily": daily,
     }
