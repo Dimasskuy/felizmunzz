@@ -14,7 +14,8 @@
 <meta property="og:url" content="https://felizmunzz.vercel.app/bot/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://felizmunzz.vercel.app/bot/og.jpg">
-<script>(function(){try{var t=localStorage.getItem("theme");if(!t){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.dataset.theme=t;if(t==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content","#F4F8FA");}}}catch(e){document.documentElement.dataset.theme="dark";}})();</script>
+<script>(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(!t){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.dataset.theme=t;if(t==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content","#F4F8FA");}}}catch(e){document.documentElement.dataset.theme="dark";}})();</script>
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="bot.css">
 </head>
 <body>
@@ -204,7 +205,7 @@
               <button type="button" class="filter-pill" data-filter="premium" aria-pressed="false">Premium</button>
               <button type="button" class="filter-pill" data-filter="lainnya" aria-pressed="false">Lainnya</button>
             </div>
-            <p class="visually-hidden-count" id="catCount" aria-live="polite">11 kategori</p>
+            <p class="visually-hidden-count" id="catCount" aria-live="polite">12 kategori</p>
           </div>
 
           <div class="cat-grid reveal" id="catGrid">
@@ -522,14 +523,14 @@
   <div class="wrap">
     <div class="footer-top">
       <p class="footer-note">&copy; 2026 Rimuru Assistant v1.2.5 — Dimass Store</p>
-      <div class="footer-links">
-        <a href="/">← Halaman utama</a>
-        <a href="/chat">Chat AI</a>
-        <a href="#statistik">Statistik</a>
-        <a href="#fitur">Fitur</a>
-        <a href="#harga">Harga</a>
-        <a href="#kontak">Kontak resmi</a>
-      </div>
+      <nav class="footer-links" aria-label="Tautan halaman">
+        <a class="footer-link footer-link--home" href="/"><span aria-hidden="true">←</span> Halaman utama</a>
+        <a class="footer-link" href="/chat">Chat AI</a>
+        <a class="footer-link" href="#statistik">Statistik</a>
+        <a class="footer-link" href="#fitur">Fitur</a>
+        <a class="footer-link" href="#harga">Harga</a>
+        <a class="footer-link" href="#kontak">Kontak resmi</a>
+      </nav>
     </div>
   </div>
 </footer>
@@ -543,6 +544,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="bot.js" defer></script>
+<script src="bot.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

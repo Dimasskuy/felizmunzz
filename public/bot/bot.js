@@ -4,6 +4,11 @@
 (() => {
   "use strict";
 
+  /* A script error must not leave the reveal sections invisible. */
+  window.addEventListener("error", () => {
+    document.documentElement.classList.remove("js");
+  });
+
   const GROUP_LINK = "https://chat.whatsapp.com/DXPU5F2cePXEaysvcImdUy";
   const FEATURES = 287;
   const RPG_FEATURES = 150;
