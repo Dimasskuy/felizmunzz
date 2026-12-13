@@ -230,7 +230,7 @@ section, #atas, #statistik, #fitur, #harga, #kontak {
   transition: background-color 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease), transform 0.18s var(--ease);
 }
 
-.btn:active { transform: translateY(1px); }
+.btn:active { transform: translateY(1px) scale(0.97); }
 
 .btn-primary {
   background: var(--accent);
@@ -1161,6 +1161,19 @@ h1 { font-size: var(--fs-2xl); }
 .cat:hover { border-color: var(--line-strong); }
 .cat.hidden { display: none; }
 
+/* Lift only where there is a real pointer; phones keep the page still. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cat {
+    transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease),
+      box-shadow 0.22s var(--ease), transform 0.22s var(--ease);
+  }
+
+  .cat:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-1);
+  }
+}
+
 .cat-top {
   display: flex;
   align-items: center;
@@ -1587,10 +1600,6 @@ footer {
 /* ---------- motion (only when the user allows it) ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  .rise {
-    animation: rise 0.7s var(--ease) both;
-  }
-
   /* Hidden only while the script that reveals it is alive: html.js is set by the
      inline boot script and dropped again if bot.js fails, so the page is never
      left blank. */
@@ -1604,6 +1613,10 @@ footer {
     opacity: 1;
     transform: none;
   }
+
+  /* GSAP owns the reveal and rank-bar timing; CSS only holds the start state. */
+  html.gsap .reveal { transition: none; }
+  html.gsap .rank-fill { transition: none; }
 
   .stats-grid.reveal { transition-delay: 80ms; }
 
@@ -1629,6 +1642,13 @@ footer {
     animation: msg-in 0.46s var(--ease) both;
   }
 
+  /* GSAP drives the bubble entrance; visible if a tween never runs. */
+  html.gsap .msg.on {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
   .typing .bubble span {
     animation: dot 1.35s var(--ease) infinite;
   }
@@ -1649,17 +1669,6 @@ footer {
     animation-delay: 0.18s;
   }
 
-  .rise .phone { animation: phone-in 0.8s var(--ease) both; }
-}
-
-@keyframes rise {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes phone-in {
-  from { opacity: 0; transform: translateY(18px) scale(0.98); }
-  to { opacity: 1; transform: none; }
 }
 
 @keyframes shimmer {

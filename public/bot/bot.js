@@ -13,6 +13,12 @@
   const FEATURES = 287;
   const RPG_FEATURES = 150;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const gsap = window.gsap || null;
+  const ScrollTrigger = window.ScrollTrigger || null;
+  const canAnimate = !reduceMotion.matches && !!gsap;
+  const useScroll = canAnimate && !!ScrollTrigger;
+
+  if (canAnimate) document.documentElement.classList.add("gsap");
 
   const $ = (id) => document.getElementById(id);
   const fmt = (n) => Math.round(n).toLocaleString("id-ID");
@@ -66,9 +72,14 @@
   const phoneState = $("phoneState");
   let statsData = null;
   let chatTimers = [];
+  let chatTl = null;
   let currentSim = "default";
 
   function chatLater(fn, ms) {
+    if (chatTl) {
+      chatTl.call(fn, null, ms / 1000);
+      return;
+    }
     chatTimers.push(setTimeout(fn, ms));
   }
 
@@ -254,8 +265,18 @@
     scrollChat();
   }
 
+  function popIn(node) {
+    if (!canAnimate) return;
+    gsap.fromTo(
+      node,
+      { opacity: 0, y: 10, scale: 0.985 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "power2.out", overwrite: true }
+    );
+  }
+
   function revealMessage(node, typing, isLast) {
     node.classList.add("on");
+    popIn(node);
     if (isLast && typing) typing.remove();
     trimChat();
   }
@@ -265,6 +286,10 @@
     currentSim = key || currentSim;
     chatTimers.forEach(clearTimeout);
     chatTimers = [];
+    if (chatTl) {
+      chatTl.kill();
+      chatTl = null;
+    }
 
     const msgs = getSimMessages(currentSim);
     chatBox.innerHTML = "";
@@ -291,6 +316,8 @@
       return;
     }
 
+    if (canAnimate) chatTl = gsap.timeline();
+
     let t = SIM_START;
     let prevDir = "";
 
@@ -305,6 +332,7 @@
 
         chatLater(() => {
           typing.classList.add("on");
+          popIn(typing);
           trimChat();
           if (phoneState) phoneState.textContent = "mengetik…";
         }, typingStarts);
@@ -341,7 +369,10 @@
   const valueEls = () => [$("stTotal"), $("stUsers"), $("stToday"), $("stSuccess")].filter(Boolean);
 
   function stopTweens() {
-    tweens.forEach(cancelAnimationFrame);
+    tweens.forEach((tw) => {
+      if (typeof tw === "number") cancelAnimationFrame(tw);
+      else if (tw && tw.kill) tw.kill();
+    });
     tweens = [];
   }
 
@@ -355,6 +386,22 @@
     if (!el) return;
     if (reduceMotion.matches) {
       el.textContent = format(target);
+      return;
+    }
+    if (canAnimate) {
+      const state = { v: 0 };
+      const tw = gsap.to(state, {
+        v: target,
+        duration: dur / 1000,
+        ease: "power2.out",
+        onUpdate: () => {
+          el.textContent = format(state.v);
+        },
+        onComplete: () => {
+          el.textContent = format(target);
+        }
+      });
+      tweens.push(tw);
       return;
     }
     const t0 = performance.now();
@@ -447,11 +494,14 @@
     if (quiet) chart.classList.add("in");
   }
 
+  let ranksShown = false;
+
   function renderRanks(top) {
     const rank = $("rankList");
     if (!rank || !Array.isArray(top) || !top.length) return;
     const max = Math.max.apply(null, top.map((f) => f.hits).concat(1));
     const animate = !reduceMotion.matches;
+    ranksShown = false;
     rank.innerHTML = "";
     top.forEach((f) => {
       const pct = Math.round((f.hits / max) * 100);
@@ -460,14 +510,30 @@
       row.innerHTML =
         '<span class="rank-name"></span>' +
         '<span class="rank-hits num">' + fmt(f.hits) + "x</span>" +
-        '<span class="rank-track"><span class="rank-fill" style="width:' + (animate ? 0 : pct) + '%" data-w="' + pct + '"></span></span>';
+        '<span class="rank-track"><span class="rank-fill" style="width:' + (canAnimate ? pct : animate ? 0 : pct) + '%" data-w="' + pct + '"></span></span>';
       row.querySelector(".rank-name").textContent = f.label;
+      const fill = row.querySelector(".rank-fill");
+      if (canAnimate) gsap.set(fill, { scaleX: 0, transformOrigin: "left center" });
       rank.appendChild(row);
     });
   }
 
   function animateRanks() {
-    document.querySelectorAll(".rank-fill").forEach((fill, i) => {
+    if (ranksShown) return;
+    const fills = Array.from(document.querySelectorAll(".rank-fill"));
+    if (!fills.length) return;
+    ranksShown = true;
+    if (canAnimate) {
+      gsap.to(fills, {
+        scaleX: 1,
+        duration: 0.9,
+        stagger: 0.07,
+        ease: "power3.out",
+        overwrite: true
+      });
+      return;
+    }
+    fills.forEach((fill, i) => {
       fill.style.transitionDelay = reduceMotion.matches ? "0ms" : i * 70 + "ms";
       fill.style.width = fill.dataset.w + "%";
     });
@@ -506,7 +572,11 @@
 
     renderChart(d.daily);
     renderRanks(d.top_features);
-    requestAnimationFrame(animateRanks);
+    if (canAnimate) {
+      if (isInView($("rankList"))) animateRanks();
+    } else {
+      requestAnimationFrame(animateRanks);
+    }
 
     const region = $("statsRegion");
     if (region) region.setAttribute("aria-busy", "false");
@@ -515,6 +585,7 @@
     if (err) err.classList.remove("show");
 
     if (currentSim === "default") playSim("default");
+    if (useScroll) ScrollTrigger.refresh();
 
     if (isInView($("statistik"))) {
       runCountUp();
@@ -720,7 +791,48 @@
   const chart = $("chart");
   const rankList = $("rankList");
 
-  if ("IntersectionObserver" in window) {
+  if (useScroll) {
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.batch(".reveal", {
+      start: "top 88%",
+      once: true,
+      onEnter: (batch) => {
+        gsap.to(batch, {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          stagger: 0.08,
+          ease: "power2.out",
+          onComplete: () => batch.forEach((el) => el.classList.add("in"))
+        });
+      }
+    });
+
+    if (statsSection) {
+      ScrollTrigger.create({
+        trigger: statsSection,
+        start: "top 85%",
+        once: true,
+        onEnter: runCountUp
+      });
+    }
+    if (chart) {
+      ScrollTrigger.create({
+        trigger: chart,
+        start: "top 90%",
+        once: true,
+        onEnter: () => chart.classList.add("in")
+      });
+    }
+    if (rankList) {
+      ScrollTrigger.create({
+        trigger: rankList,
+        start: "top 90%",
+        once: true,
+        onEnter: animateRanks
+      });
+    }
+  } else if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((en) => {
@@ -744,6 +856,89 @@
     animateRanks();
   }
 
+  if (useScroll) {
+    window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => ScrollTrigger.refresh());
+    }
+  }
+
+  /* ---------- hero, mascot and press feedback ---------- */
+
+  function initMotion() {
+    if (!canAnimate) return;
+
+    const rise = document.querySelector(".hero .rise");
+    const visual = document.querySelector(".hero-visual");
+    if (rise) {
+      const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+      intro.from(rise.children, {
+        opacity: 0,
+        y: 14,
+        duration: 0.7,
+        stagger: 0.08,
+        clearProps: "opacity,transform"
+      });
+      if (visual) {
+        intro.from(
+          visual,
+          { opacity: 0, y: 18, duration: 0.8, clearProps: "opacity,transform" },
+          0.14
+        );
+      }
+    }
+
+    const slime = document.querySelector(".slime-hero");
+    if (slime) {
+      gsap.set(slime, { xPercent: -50, transformOrigin: "50% 92%" });
+      gsap.to(slime, {
+        y: -7,
+        duration: 2.4,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: -1
+      });
+      gsap.to(slime, {
+        scaleX: 1.018,
+        scaleY: 0.968,
+        duration: 1.15,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: -1
+      });
+    }
+
+    const float = document.querySelector(".cta-band .float");
+    if (float) {
+      gsap.to(float, {
+        y: -5,
+        rotate: -1.2,
+        duration: 3.4,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: -1,
+        transformOrigin: "50% 80%"
+      });
+    }
+
+    document.querySelectorAll(".btn").forEach((btn) => {
+      const press = () =>
+        gsap.to(btn, { scale: 0.96, duration: 0.12, ease: "power2.out", overwrite: "auto" });
+      const release = () =>
+        gsap.to(btn, {
+          scale: 1,
+          duration: 0.24,
+          ease: "back.out(2.2)",
+          overwrite: "auto",
+          clearProps: "transform"
+        });
+      btn.addEventListener("pointerdown", press);
+      btn.addEventListener("pointerup", release);
+      btn.addEventListener("pointerleave", release);
+      btn.addEventListener("pointercancel", release);
+    });
+  }
+
   /* ---------- boot ---------- */
 
   if (GROUP_LINK) {
@@ -754,6 +949,7 @@
     }
   }
 
+  initMotion();
   playSim("default");
   loadStats();
 })();
