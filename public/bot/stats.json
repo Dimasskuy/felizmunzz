@@ -25,13 +25,13 @@
       "label": "Min"
     },
     {
-      "hits": 130,
+      "hits": 141,
       "label": "Sen"
     }
   ],
   "features": 287,
   "groups": 17,
-  "hits_today": 130,
+  "hits_today": 141,
   "success_pct": 97.0,
   "top_features": [
     {
@@ -55,7 +55,7 @@
       "name": "brat"
     },
     {
-      "hits": 631,
+      "hits": 639,
       "label": "Siapakahaku",
       "name": "siapakahaku"
     },
@@ -65,7 +65,7 @@
       "name": "play"
     }
   ],
-  "total_hits": 16596,
-  "updated_at": "2026-12-14T20:42:29+07:00",
+  "total_hits": 16607,
+  "updated_at": "2026-12-14T21:11:21+07:00",
   "users": 871
 }
