@@ -25,17 +25,17 @@
       "label": "Min"
     },
     {
-      "hits": 62,
+      "hits": 78,
       "label": "Sen"
     }
   ],
   "features": 287,
   "groups": 17,
-  "hits_today": 62,
+  "hits_today": 78,
   "success_pct": 97.0,
   "top_features": [
     {
-      "hits": 2598,
+      "hits": 2600,
       "label": "Unduh TikTok",
       "name": "tiktok"
     },
@@ -45,7 +45,7 @@
       "name": "sticker"
     },
     {
-      "hits": 1263,
+      "hits": 1264,
       "label": "Tebak Bendera",
       "name": "tebakbendera"
     },
@@ -55,7 +55,7 @@
       "name": "brat"
     },
     {
-      "hits": 614,
+      "hits": 623,
       "label": "Siapakahaku",
       "name": "siapakahaku"
     },
@@ -65,7 +65,7 @@
       "name": "play"
     }
   ],
-  "total_hits": 16528,
-  "updated_at": "2026-12-14T13:40:53+07:00",
+  "total_hits": 16544,
+  "updated_at": "2026-12-14T14:10:42+07:00",
   "users": 870
 }
