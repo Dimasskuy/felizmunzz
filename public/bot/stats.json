@@ -25,13 +25,13 @@
       "label": "Sen"
     },
     {
-      "hits": 69,
+      "hits": 76,
       "label": "Sel"
     }
   ],
   "features": 287,
   "groups": 17,
-  "hits_today": 69,
+  "hits_today": 76,
   "success_pct": 97.0,
   "top_features": [
     {
@@ -50,7 +50,7 @@
       "name": "tebakbendera"
     },
     {
-      "hits": 787,
+      "hits": 788,
       "label": "Stiker Brat",
       "name": "brat"
     },
@@ -65,7 +65,7 @@
       "name": "play"
     }
   ],
-  "total_hits": 16489,
-  "updated_at": "2026-12-15T17:11:05+07:00",
-  "users": 872
+  "total_hits": 16496,
+  "updated_at": "2026-12-15T17:41:32+07:00",
+  "users": 873
 }
