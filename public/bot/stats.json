@@ -25,13 +25,13 @@
       "label": "Sel"
     },
     {
-      "hits": 39,
+      "hits": 50,
       "label": "Rab"
     }
   ],
   "features": 287,
   "groups": 17,
-  "hits_today": 39,
+  "hits_today": 50,
   "success_pct": 97.0,
   "top_features": [
     {
@@ -45,7 +45,7 @@
       "name": "sticker"
     },
     {
-      "hits": 1266,
+      "hits": 1272,
       "label": "Tebak Bendera",
       "name": "tebakbendera"
     },
@@ -65,7 +65,7 @@
       "name": "play"
     }
   ],
-  "total_hits": 16287,
-  "updated_at": "2026-12-16T10:11:00+07:00",
+  "total_hits": 16298,
+  "updated_at": "2026-12-16T10:40:52+07:00",
   "users": 875
 }
