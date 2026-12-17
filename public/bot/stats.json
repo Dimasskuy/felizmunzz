@@ -25,13 +25,13 @@
       "label": "Kam"
     },
     {
-      "hits": 2,
+      "hits": 16,
       "label": "Jum"
     }
   ],
   "features": 287,
   "groups": 17,
-  "hits_today": 2,
+  "hits_today": 16,
   "success_pct": 97.0,
   "top_features": [
     {
@@ -45,7 +45,7 @@
       "name": "sticker"
     },
     {
-      "hits": 1245,
+      "hits": 1257,
       "label": "Tebak Bendera",
       "name": "tebakbendera"
     },
@@ -65,7 +65,7 @@
       "name": "play"
     }
   ],
-  "total_hits": 16060,
-  "updated_at": "2026-12-18T01:10:57+07:00",
+  "total_hits": 16074,
+  "updated_at": "2026-12-18T01:40:47+07:00",
   "users": 875
 }
