@@ -25,13 +25,13 @@
       "label": "Kam"
     },
     {
-      "hits": 16,
+      "hits": 18,
       "label": "Jum"
     }
   ],
   "features": 287,
   "groups": 17,
-  "hits_today": 16,
+  "hits_today": 18,
   "success_pct": 97.0,
   "top_features": [
     {
@@ -60,12 +60,12 @@
       "name": "siapakahaku"
     },
     {
-      "hits": 600,
+      "hits": 601,
       "label": "Putar Lagu",
       "name": "play"
     }
   ],
-  "total_hits": 16074,
-  "updated_at": "2026-12-18T01:40:47+07:00",
+  "total_hits": 16076,
+  "updated_at": "2026-12-18T02:10:58+07:00",
   "users": 875
 }
