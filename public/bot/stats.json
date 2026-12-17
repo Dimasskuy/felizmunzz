@@ -25,17 +25,17 @@
       "label": "Rab"
     },
     {
-      "hits": 22,
+      "hits": 29,
       "label": "Kam"
     }
   ],
   "features": 287,
   "groups": 17,
-  "hits_today": 22,
+  "hits_today": 29,
   "success_pct": 97.0,
   "top_features": [
     {
-      "hits": 2580,
+      "hits": 2587,
       "label": "Unduh TikTok",
       "name": "tiktok"
     },
@@ -65,7 +65,7 @@
       "name": "play"
     }
   ],
-  "total_hits": 16177,
-  "updated_at": "2026-12-17T08:40:53+07:00",
+  "total_hits": 16184,
+  "updated_at": "2026-12-17T09:10:46+07:00",
   "users": 875
 }
