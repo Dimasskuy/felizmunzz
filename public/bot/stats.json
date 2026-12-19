@@ -25,13 +25,13 @@
       "label": "Jum"
     },
     {
-      "hits": 58,
+      "hits": 64,
       "label": "Sab"
     }
   ],
   "features": 287,
   "groups": 17,
-  "hits_today": 58,
+  "hits_today": 64,
   "success_pct": 97.0,
   "top_features": [
     {
@@ -40,7 +40,7 @@
       "name": "tiktok"
     },
     {
-      "hits": 1930,
+      "hits": 1936,
       "label": "Pembuat Stiker",
       "name": "sticker"
     },
@@ -65,7 +65,7 @@
       "name": "play"
     }
   ],
-  "total_hits": 16147,
-  "updated_at": "2026-12-19T12:10:46+07:00",
+  "total_hits": 16153,
+  "updated_at": "2026-12-19T12:40:49+07:00",
   "users": 880
 }
