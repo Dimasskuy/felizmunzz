@@ -25,17 +25,17 @@
       "label": "Jum"
     },
     {
-      "hits": 125,
+      "hits": 140,
       "label": "Sab"
     }
   ],
   "features": 287,
   "groups": 17,
-  "hits_today": 125,
+  "hits_today": 140,
   "success_pct": 97.0,
   "top_features": [
     {
-      "hits": 2614,
+      "hits": 2617,
       "label": "Unduh TikTok",
       "name": "tiktok"
     },
@@ -50,7 +50,7 @@
       "name": "tebakbendera"
     },
     {
-      "hits": 722,
+      "hits": 723,
       "label": "Siapakahaku",
       "name": "siapakahaku"
     },
@@ -65,7 +65,7 @@
       "name": "play"
     }
   ],
-  "total_hits": 16214,
-  "updated_at": "2026-12-19T19:10:45+07:00",
-  "users": 880
+  "total_hits": 16229,
+  "updated_at": "2026-12-19T19:40:45+07:00",
+  "users": 881
 }
