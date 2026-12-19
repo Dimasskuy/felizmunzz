@@ -25,17 +25,17 @@
       "label": "Jum"
     },
     {
-      "hits": 49,
+      "hits": 58,
       "label": "Sab"
     }
   ],
   "features": 287,
   "groups": 17,
-  "hits_today": 49,
-  "success_pct": 97.1,
+  "hits_today": 58,
+  "success_pct": 97.0,
   "top_features": [
     {
-      "hits": 2603,
+      "hits": 2604,
       "label": "Unduh TikTok",
       "name": "tiktok"
     },
@@ -60,12 +60,12 @@
       "name": "siapakahaku"
     },
     {
-      "hits": 597,
+      "hits": 600,
       "label": "Putar Lagu",
       "name": "play"
     }
   ],
-  "total_hits": 16138,
-  "updated_at": "2026-12-19T11:41:00+07:00",
+  "total_hits": 16147,
+  "updated_at": "2026-12-19T12:10:46+07:00",
   "users": 880
 }
