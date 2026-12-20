@@ -25,22 +25,22 @@
       "label": "Sab"
     },
     {
-      "hits": 105,
+      "hits": 169,
       "label": "Min"
     }
   ],
   "features": 287,
   "groups": 17,
-  "hits_today": 105,
+  "hits_today": 169,
   "success_pct": 97.1,
   "top_features": [
     {
-      "hits": 2615,
+      "hits": 2618,
       "label": "Unduh TikTok",
       "name": "tiktok"
     },
     {
-      "hits": 1932,
+      "hits": 1935,
       "label": "Pembuat Stiker",
       "name": "sticker"
     },
@@ -55,7 +55,7 @@
       "name": "siapakahaku"
     },
     {
-      "hits": 712,
+      "hits": 713,
       "label": "Stiker Brat",
       "name": "brat"
     },
@@ -65,7 +65,7 @@
       "name": "play"
     }
   ],
-  "total_hits": 16140,
-  "updated_at": "2026-12-20T20:10:52+07:00",
-  "users": 883
+  "total_hits": 16204,
+  "updated_at": "2026-12-20T20:54:05+07:00",
+  "users": 885
 }
