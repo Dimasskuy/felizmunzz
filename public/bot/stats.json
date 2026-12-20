@@ -25,17 +25,17 @@
       "label": "Min"
     },
     {
-      "hits": 51,
+      "hits": 60,
       "label": "Sen"
     }
   ],
   "features": 287,
   "groups": 17,
-  "hits_today": 51,
+  "hits_today": 60,
   "success_pct": 97.1,
   "top_features": [
     {
-      "hits": 2581,
+      "hits": 2582,
       "label": "Unduh TikTok",
       "name": "tiktok"
     },
@@ -65,7 +65,7 @@
       "name": "play"
     }
   ],
-  "total_hits": 16005,
-  "updated_at": "2026-12-21T05:10:55+07:00",
+  "total_hits": 16014,
+  "updated_at": "2026-12-21T05:40:47+07:00",
   "users": 888
 }
