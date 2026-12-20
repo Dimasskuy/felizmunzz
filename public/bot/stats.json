@@ -25,13 +25,13 @@
       "label": "Sab"
     },
     {
-      "hits": 63,
+      "hits": 64,
       "label": "Min"
     }
   ],
   "features": 287,
   "groups": 17,
-  "hits_today": 63,
+  "hits_today": 64,
   "success_pct": 97.1,
   "top_features": [
     {
@@ -65,7 +65,7 @@
       "name": "play"
     }
   ],
-  "total_hits": 16098,
-  "updated_at": "2026-12-20T13:10:46+07:00",
+  "total_hits": 16099,
+  "updated_at": "2026-12-20T13:41:07+07:00",
   "users": 882
 }
