@@ -25,17 +25,17 @@
       "label": "Sab"
     },
     {
-      "hits": 102,
+      "hits": 105,
       "label": "Min"
     }
   ],
   "features": 287,
   "groups": 17,
-  "hits_today": 102,
+  "hits_today": 105,
   "success_pct": 97.1,
   "top_features": [
     {
-      "hits": 2614,
+      "hits": 2615,
       "label": "Unduh TikTok",
       "name": "tiktok"
     },
@@ -65,7 +65,7 @@
       "name": "play"
     }
   ],
-  "total_hits": 16137,
-  "updated_at": "2026-12-20T19:40:48+07:00",
+  "total_hits": 16140,
+  "updated_at": "2026-12-20T20:10:52+07:00",
   "users": 883
 }
