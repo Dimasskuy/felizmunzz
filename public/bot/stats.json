@@ -25,22 +25,22 @@
       "label": "Min"
     },
     {
-      "hits": 413,
+      "hits": 424,
       "label": "Sen"
     }
   ],
   "features": 287,
   "groups": 17,
-  "hits_today": 413,
+  "hits_today": 424,
   "success_pct": 97.2,
   "top_features": [
     {
-      "hits": 2595,
+      "hits": 2596,
       "label": "Unduh TikTok",
       "name": "tiktok"
     },
     {
-      "hits": 1856,
+      "hits": 1858,
       "label": "Pembuat Stiker",
       "name": "sticker"
     },
@@ -65,7 +65,7 @@
       "name": "play"
     }
   ],
-  "total_hits": 16367,
-  "updated_at": "2026-12-21T17:40:50+07:00",
-  "users": 891
+  "total_hits": 16378,
+  "updated_at": "2026-12-21T18:11:00+07:00",
+  "users": 892
 }
