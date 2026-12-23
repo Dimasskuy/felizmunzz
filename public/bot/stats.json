@@ -25,13 +25,13 @@
       "label": "Sel"
     },
     {
-      "hits": 72,
+      "hits": 76,
       "label": "Rab"
     }
   ],
   "features": 287,
   "groups": 17,
-  "hits_today": 72,
+  "hits_today": 76,
   "success_pct": 97.2,
   "top_features": [
     {
@@ -60,12 +60,12 @@
       "name": "brat"
     },
     {
-      "hits": 610,
+      "hits": 611,
       "label": "Putar Lagu",
       "name": "play"
     }
   ],
-  "total_hits": 16436,
-  "updated_at": "2026-12-23T15:10:46+07:00",
+  "total_hits": 16440,
+  "updated_at": "2026-12-23T15:40:45+07:00",
   "users": 893
 }
