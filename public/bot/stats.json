@@ -1,14 +1,6 @@
 {
   "daily": [
     {
-      "hits": 160,
-      "label": "Sab"
-    },
-    {
-      "hits": 206,
-      "label": "Min"
-    },
-    {
       "hits": 596,
       "label": "Sen"
     },
@@ -27,6 +19,14 @@
     {
       "hits": 0,
       "label": "Jum"
+    },
+    {
+      "hits": 0,
+      "label": "Sab"
+    },
+    {
+      "hits": 0,
+      "label": "Min"
     }
   ],
   "features": 287,
@@ -66,6 +66,6 @@
     }
   ],
   "total_hits": 16336,
-  "updated_at": "2026-12-25T13:40:45+07:00",
+  "updated_at": "2026-12-27T03:10:43+07:00",
   "users": 893
 }
