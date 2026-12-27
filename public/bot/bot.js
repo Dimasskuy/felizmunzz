@@ -99,10 +99,10 @@
     const head =
       "<b>Rimuru Assistant</b><br>" +
       count +
-      " fitur siap dipakai, " +
+      " perintah, " +
       RPG_FEATURES +
       " di antaranya RPG Tempest.";
-    const tail = top.length ? " Paling sering dipakai:" + listRows(top) : " Ketik .menu untuk lihat semuanya.";
+    const tail = top.length ? " Paling sering dipakai:" + listRows(top) : " Ketik .menu untuk daftar lengkap.";
     return head + tail;
   }
 
@@ -768,10 +768,6 @@
   });
 
   if (featSearch) featSearch.addEventListener("input", applyFeatureFilter);
-
-  // Markup kartu kategori lama tidak dipakai lagi; katalog baru menggantikannya.
-  const legacyCatGrid = $("catGrid");
-  if (legacyCatGrid) legacyCatGrid.remove();
 
   /* ---------- header, progress, dock, scroll spy ---------- */
 
