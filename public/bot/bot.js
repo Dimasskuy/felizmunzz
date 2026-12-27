@@ -555,7 +555,7 @@
 
     const groupsSub = $("stGroupsSub");
     if (groupsSub && typeof d.groups === "number") {
-      groupsSub.textContent = "di " + fmt(d.groups) + " grup aktif & chat pribadi";
+      groupsSub.textContent = "pernah dipakai di " + fmt(d.groups) + " grup, plus chat pribadi";
     }
 
     if (typeof d.features === "number") {
