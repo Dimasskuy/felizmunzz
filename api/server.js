@@ -8,9 +8,10 @@ const RAW_STATS_URL =
     'https://raw.githubusercontent.com/Dimasskuy/felizmunzz/stats-data/public/bot/stats.json';
 
 app.get('/bot/stats.json', (req, res) => {
-    res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate=300');
+    res.setHeader('Cache-Control', 'public, s-maxage=30, stale-while-revalidate=60');
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    https.get(RAW_STATS_URL, { headers: { 'User-Agent': 'felizmunzz-bot-stats' } }, (upstream) => {
+    const statsUrl = RAW_STATS_URL + (RAW_STATS_URL.includes('?') ? '&' : '?') + 'v=' + Date.now();
+    https.get(statsUrl, { headers: { 'User-Agent': 'felizmunzz-bot-stats', 'Cache-Control': 'no-cache' } }, (upstream) => {
         if (upstream.statusCode !== 200) {
             upstream.resume();
             res.status(502).json({ error: 'stats unavailable' });
