@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T13:45:41+07:00",
-  "total_hits": 16053,
+  "updated_at": "2026-12-27T13:55:41+07:00",
+  "total_hits": 16043,
   "users": 902,
   "groups": 17,
   "hits_today": 38,
@@ -10,12 +10,12 @@
     {
       "name": "tiktok",
       "label": "Unduh TikTok",
-      "hits": 2494
+      "hits": 2492
     },
     {
       "name": "sticker",
       "label": "Pembuat Stiker",
-      "hits": 1748
+      "hits": 1746
     },
     {
       "name": "tebakbendera",
