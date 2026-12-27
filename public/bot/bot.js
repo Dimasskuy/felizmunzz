@@ -180,8 +180,8 @@
     if (m.sticker) {
       node.classList.add("sticker");
       const img = document.createElement("img");
-      img.src = "rimuru-tempest.webp";
-      img.alt = "Rimuru Tempest";
+      img.src = "mascot-slime.png";
+      img.alt = "Stiker slime Rimuru";
       img.width = 104;
       img.height = 104;
       img.loading = "lazy";
