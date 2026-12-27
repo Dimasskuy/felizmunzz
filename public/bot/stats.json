@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-27T19:44:55+07:00",
-  "total_hits": 16067,
-  "users": 922,
-  "groups": 19,
+  "updated_at": "2026-12-27T19:49:55+07:00",
+  "total_hits": 16068,
+  "users": 923,
+  "groups": 20,
   "active_groups": 2,
-  "hits_today": 138,
+  "hits_today": 139,
   "success_pct": 97.4,
   "features": 303,
   "top_features": [
     {
       "name": "tiktok",
       "label": "Unduh TikTok",
-      "hits": 2486
+      "hits": 2487
     },
     {
       "name": "sticker",
@@ -66,7 +66,7 @@
     },
     {
       "label": "Min",
-      "hits": 138
+      "hits": 139
     }
   ]
 }
