@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-28T06:28:27+07:00",
-  "total_hits": 15994,
+  "updated_at": "2026-12-28T06:33:27+07:00",
+  "total_hits": 15996,
   "users": 933,
   "groups": 21,
   "active_groups": 2,
-  "hits_today": 16,
+  "hits_today": 18,
   "success_pct": 97.4,
   "features": 303,
   "top_features": [
@@ -66,7 +66,7 @@
     },
     {
       "label": "Sen",
-      "hits": 16
+      "hits": 18
     }
   ]
 }
