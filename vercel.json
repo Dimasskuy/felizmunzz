@@ -8,9 +8,17 @@
     {
       "src": "api/server.js",
       "use": "@vercel/node"
+    },
+    {
+      "src": "api/stats.js",
+      "use": "@vercel/node"
     }
   ],
   "routes": [
+    {
+      "src": "/bot/stats\\.json",
+      "dest": "/api/stats.js"
+    },
     {
       "src": "/api/chat",
       "dest": "/api/chat.js"
