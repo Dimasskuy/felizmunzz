@@ -1,9 +1,10 @@
 {
-  "updated_at": "2026-12-27T14:15:41+07:00",
-  "total_hits": 16050,
+  "updated_at": "2026-12-27T14:16:50+07:00",
+  "total_hits": 16051,
   "users": 905,
   "groups": 17,
-  "hits_today": 45,
+  "active_groups": 2,
+  "hits_today": 46,
   "success_pct": 97.3,
   "features": 302,
   "top_features": [
@@ -65,7 +66,7 @@
     },
     {
       "label": "Min",
-      "hits": 45
+      "hits": 46
     }
   ]
 }
