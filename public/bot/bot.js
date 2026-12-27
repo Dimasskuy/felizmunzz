@@ -553,9 +553,15 @@
     setStat($("stToday"), fmt(d.hits_today));
     setStat($("stSuccess"), fmtPct(d.success_pct));
 
-    const groupsSub = $("stGroupsSub");
-    if (groupsSub && typeof d.groups === "number") {
-      groupsSub.textContent = "pernah dipakai di " + fmt(d.groups) + " grup, plus chat pribadi";
+    const activeGroupsEl = $("stActiveGroups");
+    if (activeGroupsEl) {
+      setStat(activeGroupsEl, typeof d.active_groups === "number" ? fmt(d.active_groups) : "—");
+    }
+    const activeGroupsSub = $("stActiveGroupsSub");
+    if (activeGroupsSub) {
+      activeGroupsSub.textContent = typeof d.active_groups === "number"
+        ? "bot masih di dalam grup"
+        : "belum tersedia";
     }
 
     if (typeof d.features === "number") {
