@@ -7,7 +7,7 @@
 
     <!-- SEO & Meta Tags -->
     <meta name="description" content="Portfolio DimasAjaa - WhatsApp Bot Developer & Content Creator. Chat dengan AI, gabung channel & grup WhatsApp, dan temukan semua sosial media dalam satu tempat.">
-    <meta name="theme-color" content="#050510" id="meta-theme-color">
+    <meta name="theme-color" content="#0B1511" id="meta-theme-color">
     <meta property="og:title" content="DimasAjaa | Portfolio">
     <meta property="og:description" content="Portfolio WhatsApp Bot Developer & Content Creator. Chat AI, channel & grup WhatsApp, dan sosial media dalam satu tempat.">
     <meta property="og:image" content="https://i.ibb.co.com/7xfZyYpS/IMG-20260310-094735-1.jpg">
@@ -22,7 +22,7 @@
                 var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
                 document.documentElement.setAttribute('data-theme', theme);
                 var meta = document.getElementById('meta-theme-color');
-                if (meta) meta.setAttribute('content', theme === 'dark' ? '#050510' : '#eef2fd');
+                if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B1511' : '#EEF1E6');
             } catch (e) {
                 document.documentElement.setAttribute('data-theme', 'dark');
             }
@@ -360,7 +360,7 @@
             document.documentElement.setAttribute('data-theme', theme);
             try { localStorage.setItem('theme', theme); } catch (e) {}
             var meta = document.getElementById('meta-theme-color');
-            if (meta) meta.setAttribute('content', theme === 'dark' ? '#050510' : '#eef2fd');
+            if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B1511' : '#EEF1E6');
         }
 
         themeBtn.addEventListener('click', function () {
@@ -431,7 +431,7 @@
                 if (typeof d.features === 'number') parts.push(d.features + ' fitur');
                 if (typeof d.users === 'number') parts.push(d.users.toLocaleString('id-ID') + ' user');
                 parts.push('update ' + jam + ' WIB');
-                el.textContent = parts.join(' · ');
+                el.textContent = parts.join(', ');
             })
             .catch(function () {});
     </script>
