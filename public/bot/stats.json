@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T05:38:27+07:00",
-  "total_hits": 15999,
+  "updated_at": "2026-12-28T06:08:27+07:00",
+  "total_hits": 15993,
   "users": 933,
   "groups": 21,
   "active_groups": 2,
@@ -11,7 +11,7 @@
     {
       "name": "tiktok",
       "label": "Unduh TikTok",
-      "hits": 2482
+      "hits": 2481
     },
     {
       "name": "sticker",
@@ -21,7 +21,7 @@
     {
       "name": "tebakbendera",
       "label": "Tebak Bendera",
-      "hits": 1080
+      "hits": 1079
     },
     {
       "name": "siapakahaku",
