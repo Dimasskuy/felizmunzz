@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rimuru Assistant — Bot WhatsApp buat grup</title>
-<link rel="icon" type="image/webp" href="mascot.webp">
+<link rel="icon" type="image/webp" href="rimuru-tempest.webp">
 <meta name="description" content="Rimuru Assistant, bot WhatsApp buat grup: 302 fitur termasuk RPG Tempest 161 fitur, downloader TikTok/Instagram/YouTube, stiker, game grup, admin grup, dan tools. Gratis dipakai, sewa dan premium tersedia.">
-<meta name="theme-color" content="#F2EDE4">
+<meta name="theme-color" content="#EEF5FC">
 <meta property="og:title" content="Rimuru Assistant — Bot WhatsApp buat grup">
 <meta property="og:description" content="Bot WhatsApp aktif 24 jam dengan 302 fitur: RPG Tempest 161 fitur, unduh TikTok/IG tanpa watermark, stiker, game grup, dan admin otomatis.">
-<meta property="og:image" content="https://felizmunzz.vercel.app/bot/og.jpg">
+<meta property="og:image" content="https://felizmunzz.vercel.app/bot/rimuru-tempest.webp">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://felizmunzz.vercel.app/bot/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://felizmunzz.vercel.app/bot/og.jpg">
-<script>(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(!t){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.dataset.theme=t;if(t==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content","#F2EDE4");}}}catch(e){document.documentElement.dataset.theme="dark";}})();</script>
+<meta name="twitter:image" content="https://felizmunzz.vercel.app/bot/rimuru-tempest.webp">
+<script>(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(!t){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.dataset.theme=t;if(t==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content","#EEF5FC");}}}catch(e){document.documentElement.dataset.theme="dark";}})();</script>
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="bot.css">
@@ -66,7 +66,7 @@
           <span class="eyebrow-sep" aria-hidden="true">/</span>
           <span class="mono">statistik live dari database</span>
         </p>
-        <h1>Slime biru,<br><span id="heroFeatCount" class="num">302</span> fitur, angka yang jujur.</h1>
+        <h1>Rimuru Tempest,<br><span class="num" id="heroFeatCount">302</span> fitur, angka<br>yang jujur.</h1>
         <p class="lede">Rimuru Assistant buat grup WhatsApp kamu: RPG Tempest 161 fitur, downloader TikTok tanpa watermark, stiker, game grup, dan saringan spam. Gratis dipakai, jalan 24 jam. Statistik di halaman ini bukan karangan, semuanya diambil dari database bot.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://wa.me/6288212798840?text=.menu" target="_blank" rel="noopener">Chat bot sekarang</a>
@@ -76,11 +76,27 @@
       </div>
 
       <div class="hero-visual">
-        <img class="slime-hero" src="mascot-slime.png" alt="" width="760" height="689" decoding="async">
+        <div class="mana-stage" aria-hidden="true">
+          <svg class="mana-ring" viewBox="0 0 420 420" focusable="false">
+            <circle cx="210" cy="210" r="186" />
+            <circle cx="210" cy="210" r="168" stroke-dasharray="18 12" />
+            <circle cx="210" cy="210" r="132" stroke-dasharray="4 10" />
+            <path d="M210 24 L238 152 L366 180 L238 208 L210 336 L182 208 L54 180 L182 152 Z" />
+          </svg>
+          <svg class="mana-ring mana-ring--reverse" viewBox="0 0 420 420" focusable="false">
+            <circle cx="210" cy="210" r="152" stroke-dasharray="2 14" />
+            <circle cx="210" cy="210" r="112" stroke-dasharray="24 18" />
+          </svg>
+          <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span>
+          <span class="spark s5"></span><span class="spark s6"></span><span class="spark s7"></span><span class="spark s8"></span>
+        </div>
+        <div class="portrait-frame">
+          <img class="rimuru-hero" src="rimuru-tempest.webp" alt="Rimuru Tempest" width="720" height="1275" decoding="async">
+        </div>
         <div class="phone-wrap">
           <div class="phone" id="heroPhone" role="group" aria-label="Simulasi percakapan dengan Rimuru Assistant">
             <div class="phone-head">
-              <div class="avatar"><img src="mascot-slime.png" alt="Maskot slime Rimuru Assistant" width="36" height="36" loading="eager" decoding="async"></div>
+              <div class="avatar"><img src="rimuru-tempest.webp" alt="Rimuru Tempest" width="40" height="40" loading="eager" decoding="async"></div>
               <div class="phone-meta">
                 <p class="phone-name">Rimuru Assistant</p>
                 <p class="phone-sub mono">bot WhatsApp</p>
@@ -151,9 +167,8 @@
           <p class="chart-title">Aktivitas 7 hari terakhir <span id="chartHoverInfo" class="mono" aria-live="polite"></span></p>
           <p class="chart-total num" id="chartTotal"></p>
         </div>
-        <div class="chart" id="chart" role="group" aria-label="Aktivitas perintah 7 hari terakhir, gunakan Tab lalu panah kiri dan kanan"></div>
+        <div class="chart" id="chart" role="group" aria-label="Aktivitas perintah 7 hari terakhir"></div>
         <div class="bar-labels" id="chartLabels" aria-hidden="true"></div>
-        <p class="chart-hint">Tiap batang bisa difokus dengan Tab. Panah kiri dan kanan memindah antar hari.</p>
       </div>
     </div>
   </section>
@@ -164,7 +179,7 @@
       <div class="sec-head reveal">
         <p class="sec-index mono">02 / Fitur</p>
         <h2>302 fitur, 161 di antaranya RPG Tempest</h2>
-        <p class="sec-sub">Peringkat di kiri dihitung dari pemakaian asli di database bot. Kartu di kanan jumlahnya persis isi menu terbaru. Cari lewat kolom di samping, atau saring per kategori.</p>
+        <p class="sec-sub">Peringkat di kiri dihitung dari pemakaian asli di database bot. Daftar di kanan memuat semua 302 perintah dari menu bot lengkap dengan deskripsi dan biaya limitnya. Cari atau saring per kategori.</p>
       </div>
 
       <div class="feat-layout">
@@ -199,20 +214,23 @@
             <div class="filter-pills" id="filterPills" role="group" aria-label="Filter kategori fitur">
               <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">Semua</button>
               <button type="button" class="filter-pill" data-filter="rpg" aria-pressed="false">RPG</button>
-              <button type="button" class="filter-pill" data-filter="admin" aria-pressed="false">Grup</button>
+              <button type="button" class="filter-pill" data-filter="group" aria-pressed="false">Grup</button>
               <button type="button" class="filter-pill" data-filter="game" aria-pressed="false">Game</button>
               <button type="button" class="filter-pill" data-filter="downloader" aria-pressed="false">Downloader</button>
-              <button type="button" class="filter-pill" data-filter="stiker" aria-pressed="false">Maker</button>
-              <button type="button" class="filter-pill" data-filter="dokumen" aria-pressed="false">Convert</button>
+              <button type="button" class="filter-pill" data-filter="maker" aria-pressed="false">Maker</button>
+              <button type="button" class="filter-pill" data-filter="convert" aria-pressed="false">Convert</button>
               <button type="button" class="filter-pill" data-filter="islami" aria-pressed="false">Islami</button>
               <button type="button" class="filter-pill" data-filter="tools" aria-pressed="false">Tools</button>
               <button type="button" class="filter-pill" data-filter="general" aria-pressed="false">General</button>
-              <button type="button" class="filter-pill" data-filter="lainnya" aria-pressed="false">Lainnya</button>
+              <button type="button" class="filter-pill" data-filter="fun" aria-pressed="false">Fun</button>
+              <button type="button" class="filter-pill" data-filter="owner" aria-pressed="false">Owner</button>
             </div>
-            <p class="visually-hidden-count" id="catCount" aria-live="polite">11 kategori</p>
+            <p class="visually-hidden-count" id="catCount" aria-live="polite">302 fitur</p>
           </div>
 
-          <div class="cat-grid reveal" id="catGrid">
+          <div class="feature-catalog reveal" id="featureCatalog" aria-live="polite"></div>
+
+          <div class="cat-grid reveal" id="catGrid" hidden>
             <div class="cat featured" data-cat="rpg" data-tags="rpg tempest tutorial kerja adventure labirin guild perang guild pet profil level quest">
               <div class="cat-top">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
@@ -376,7 +394,7 @@
       <div class="sec-head reveal">
         <p class="sec-index mono">04 / Harga</p>
         <h2 id="hargaTitle">Harga sewa dan premium</h2>
-        <p class="sec-sub">Bot gratis dipakai dengan batas harian. Sewa membuat bot menetap di grupmu, premium membuka batas dan fitur khusus untuk akunmu.</p>
+        <p class="sec-sub">Bot gratis dipakai dengan batas harian. Sewa bikin bot menetap di grupmu, premium membuka semua fitur tanpa limit.</p>
       </div>
       <div class="price-split">
         <div class="price-card featured reveal">
@@ -385,6 +403,11 @@
             <span class="price-tag">Populer</span>
           </div>
           <p class="price-desc">Bot menetap di satu grup selama masa sewa. Pesan <span class="inline-code mono">.sewa</span> di grup untuk mulai, pembayaran lewat QRIS.</p>
+          <ul class="benefits">
+            <li>Bebas dipakai di grup selama masa sewa, nggak di-kick otomatis</li>
+            <li>Fitur grup kebuka semua: welcome, antilink, antitoxic, game, dan lainnya</li>
+            <li>Pengingat otomatis H-1 sebelum masa sewa habis</li>
+          </ul>
           <div class="tiers">
             <div class="tier"><span class="tier-days">7 hari</span><span class="tier-per">coba dulu</span><span class="tier-price num">Rp10.000</span></div>
             <div class="tier"><span class="tier-days">30 hari</span><span class="tier-per">~Rp667/hari</span><span class="tier-price num">Rp20.000</span></div>
@@ -395,7 +418,13 @@
           <div class="price-head">
             <h3>Premium</h3>
           </div>
-          <p class="price-desc">Untuk akun pribadi: batas harian naik, fitur khusus terbuka, dan RPG dapat boost EXP +50%, uang +25%, cooldown −25%. Pesan <span class="inline-code mono">.sewa prem</span> di chat bot.</p>
+          <p class="price-desc">Untuk akun pribadi. Pesan <span class="inline-code mono">.sewa prem</span> di chat bot, bayar lewat QRIS.</p>
+          <ul class="benefits">
+            <li>Semua fitur bebas dipakai tanpa kepotong limit harian</li>
+            <li>Kirim dan jadwalkan pesan ke Channel WhatsApp lewat <span class="inline-code mono">.kirim</span></li>
+            <li>Download lebih lega: YouTube 720p/1080p, Pinterest 10 foto, MediaFire 2 GB</li>
+            <li>Boost RPG: EXP +50%, uang +25%, cooldown −25%</li>
+          </ul>
           <div class="tiers">
             <div class="tier"><span class="tier-days">7 hari</span><span class="tier-per">coba dulu</span><span class="tier-price num">Rp5.000</span></div>
             <div class="tier"><span class="tier-days">30 hari</span><span class="tier-per">~Rp333/hari</span><span class="tier-price num">Rp10.000</span></div>
@@ -507,7 +536,7 @@
     <div class="wrap">
       <div class="cta-band reveal" id="ctaBand">
         <div class="float-tile">
-          <img class="float" src="mascot-slime.png" alt="Maskot slime Rimuru Assistant" width="760" height="689" loading="lazy" decoding="async">
+          <img class="float" src="rimuru-tempest.webp" alt="Rimuru Tempest" width="720" height="1275" loading="lazy" decoding="async">
         </div>
         <div>
           <p class="sec-index mono">07 / Masuk</p>

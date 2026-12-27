@@ -32,7 +32,7 @@
 
   function paintTheme(theme) {
     root.dataset.theme = theme;
-    if (themeMeta) themeMeta.setAttribute("content", theme === "light" ? "#F2EDE4" : "#12100D");
+    if (themeMeta) themeMeta.setAttribute("content", theme === "light" ? "#EEF5FC" : "#0A1220");
     if (themeBtn) {
       const next = theme === "light" ? "gelap" : "terang";
       themeBtn.setAttribute("aria-label", "Aktifkan tema " + next);
@@ -180,8 +180,8 @@
     if (m.sticker) {
       node.classList.add("sticker");
       const img = document.createElement("img");
-      img.src = "mascot-slime.png";
-      img.alt = "Stiker slime Rimuru";
+      img.src = "rimuru-tempest.webp";
+      img.alt = "Rimuru Tempest";
       img.width = 104;
       img.height = 104;
       img.loading = "lazy";
@@ -636,30 +636,126 @@
   const retryBtn = $("statsRetry");
   if (retryBtn) retryBtn.addEventListener("click", loadStats);
 
-  /* ---------- feature filter & search ---------- */
+  /* ---------- feature catalog (all 302 commands from bot) ---------- */
 
   const featSearch = $("featSearch");
-  const catCards = Array.from(document.querySelectorAll("#catGrid .cat"));
-  const emptyCat = $("emptyCat");
+  const catalog = $("featureCatalog");
   const catCount = $("catCount");
   const pills = Array.from(document.querySelectorAll("#filterPills .filter-pill"));
   let activeFilter = "all";
+  let allFeatures = [];
 
-  function applyFilter() {
+  const CATEGORY_LABELS = {
+    rpg: "RPG Tempest",
+    group: "Grup & admin",
+    game: "Game",
+    downloader: "Downloader",
+    maker: "Maker & stiker",
+    convert: "Convert dokumen",
+    islami: "Islami",
+    tools: "Tools",
+    general: "General",
+    fun: "Fun",
+    owner: "Owner",
+  };
+  const CATEGORY_ORDER = [
+    "rpg", "group", "game", "downloader", "maker", "convert",
+    "islami", "tools", "general", "fun", "owner",
+  ];
+
+  function featureCard(f) {
+    const row = document.createElement("div");
+    row.className = "feature-row";
+    const line = document.createElement("div");
+    line.className = "feature-cmd-line";
+    const cmd = document.createElement("code");
+    cmd.className = "feature-cmd";
+    cmd.textContent = "." + f.name;
+    line.appendChild(cmd);
+    const badges = [];
+    if (Number(f.limit) > 0) badges.push("Ⓛ" + f.limit);
+    if (f.premium) badges.push("Ⓟ");
+    if (badges.length) {
+      const badge = document.createElement("span");
+      badge.className = "feature-badge mono";
+      badge.textContent = badges.join(" · ");
+      line.appendChild(badge);
+    }
+    row.appendChild(line);
+    if (f.description) {
+      const desc = document.createElement("p");
+      desc.className = "feature-desc";
+      desc.textContent = f.description;
+      row.appendChild(desc);
+    }
+    return row;
+  }
+
+  function applyFeatureFilter() {
+    if (!catalog) return;
     const q = (featSearch ? featSearch.value : "").trim().toLowerCase();
-    let visible = 0;
-    catCards.forEach((card) => {
-      const matchCat = activeFilter === "all" || card.dataset.cat.split(" ").includes(activeFilter);
-      const hay = (card.dataset.tags + " " + card.textContent).toLowerCase();
-      const show = matchCat && (!q || hay.includes(q));
-      card.classList.toggle("hidden", !show);
-      if (show) visible++;
+    const matches = allFeatures.filter((f) => {
+      const catOk = activeFilter === "all" || f.category === activeFilter;
+      if (!catOk) return false;
+      if (!q) return true;
+      const hay = `${f.name} ${f.description || ""} ${CATEGORY_LABELS[f.category] || f.category}`.toLowerCase();
+      return hay.includes(q);
     });
-    if (emptyCat) emptyCat.classList.toggle("show", visible === 0);
+
+    catalog.innerHTML = "";
+    if (!matches.length) {
+      const empty = document.createElement("p");
+      empty.className = "catalog-empty";
+      empty.textContent = "Tidak ada fitur yang cocok. Coba kata lain atau pilih Semua.";
+      catalog.appendChild(empty);
+    } else {
+      const byCat = new Map();
+      for (const f of matches) {
+        if (!byCat.has(f.category)) byCat.set(f.category, []);
+        byCat.get(f.category).push(f);
+      }
+      const order = CATEGORY_ORDER.filter((c) => byCat.has(c))
+        .concat(Array.from(byCat.keys()).filter((c) => !CATEGORY_ORDER.includes(c)));
+      for (const cat of order) {
+        const items = byCat.get(cat);
+        const group = document.createElement("section");
+        group.className = "feature-group";
+        const head = document.createElement("div");
+        head.className = "feature-group-head";
+        const title = document.createElement("h3");
+        title.textContent = CATEGORY_LABELS[cat] || cat;
+        const count = document.createElement("span");
+        count.className = "mono";
+        count.textContent = items.length + " perintah";
+        head.append(title, count);
+        const list = document.createElement("div");
+        list.className = "feature-list";
+        for (const f of items) list.appendChild(featureCard(f));
+        group.append(head, list);
+        catalog.appendChild(group);
+      }
+    }
+
     if (catCount) {
       catCount.textContent =
-        visible === catCards.length ? catCards.length + " kategori" : visible + " dari " + catCards.length + " kategori";
+        matches.length === allFeatures.length
+          ? allFeatures.length + " fitur"
+          : matches.length + " dari " + allFeatures.length + " fitur";
     }
+    if (useScroll) ScrollTrigger.refresh();
+  }
+
+  function loadFeatureCatalog() {
+    if (!catalog) return;
+    fetch("./features.json", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("features.json " + r.status))))
+      .then((data) => {
+        allFeatures = Array.isArray(data) ? data : [];
+        applyFeatureFilter();
+      })
+      .catch(() => {
+        catalog.innerHTML = '<p class="catalog-empty">Daftar fitur belum bisa dimuat.</p>';
+      });
   }
 
   pills.forEach((btn) => {
@@ -667,11 +763,15 @@
       pills.forEach((b) => b.setAttribute("aria-pressed", "false"));
       btn.setAttribute("aria-pressed", "true");
       activeFilter = btn.dataset.filter;
-      applyFilter();
+      applyFeatureFilter();
     });
   });
 
-  if (featSearch) featSearch.addEventListener("input", applyFilter);
+  if (featSearch) featSearch.addEventListener("input", applyFeatureFilter);
+
+  // Markup kartu kategori lama tidak dipakai lagi; katalog baru menggantikannya.
+  const legacyCatGrid = $("catGrid");
+  if (legacyCatGrid) legacyCatGrid.remove();
 
   /* ---------- header, progress, dock, scroll spy ---------- */
 
@@ -923,4 +1023,5 @@
   initMotion();
   playSim("default");
   loadStats();
+  loadFeatureCatalog();
 })();

@@ -1,0 +1,2116 @@
+[
+  {
+    "name": "acc",
+    "category": "group",
+    "description": "Kelola permintaan gabung grup",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "accprem",
+    "category": "owner",
+    "description": "Setujui order premium self-service",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "accsewa",
+    "category": "owner",
+    "description": "Setujui order sewa self-service",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "addlevel",
+    "category": "rpg",
+    "description": "Naikkan level RPG langsung (owner)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "addpremium",
+    "category": "owner",
+    "description": "Tambah masa premium user",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "addredeem",
+    "category": "owner",
+    "description": "Buat kode redeem RPG baru (owner)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "addrpgbal",
+    "category": "owner",
+    "description": "Tambah saldo koin RPG pemain (owner)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "addrpgitem",
+    "category": "rpg",
+    "description": "Tambah item RPG ke pemain (owner)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "addsewa",
+    "category": "owner",
+    "description": "Atur durasi sewa bot grup",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "adventure",
+    "category": "rpg",
+    "description": "Bertualang melawan monster PvE untuk koin, EXP, dan drop langka",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "afk",
+    "category": "group",
+    "description": "Aktifkan mode AFK",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "airdrop",
+    "category": "rpg",
+    "description": "Cari kotak airdrop di grup (cooldown 1 jam)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "akunyt",
+    "category": "rpg",
+    "description": "Lihat akun YouTube RPG milikmu atau pemain lain",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "anonymous",
+    "category": "fun",
+    "description": "Mulai obrolan anonim dengan pengguna lain",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "asahotak",
+    "category": "game",
+    "description": "Tebak jawaban dari soal",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "attacktitan",
+    "category": "rpg",
+    "description": "Serang para Titan dengan perlengkapan tempurmu",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "autobackup",
+    "category": "owner",
+    "description": "Backup otomatis harian database + sesi (on/off)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "backup",
+    "category": "owner",
+    "description": "Backup database + file bot (zip)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "bahasa",
+    "category": "general",
+    "description": "Pilih bahasa bot: Indonesia atau English",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "banchat",
+    "category": "owner",
+    "description": "Blokir bot di chat/grup ini (owner)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "bank",
+    "category": "rpg",
+    "description": "Cek informasi brankas bank RPG",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "bansos",
+    "category": "rpg",
+    "description": "Undian korupsi dana bansos di grup (cooldown 1 jam)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "base64",
+    "category": "tools",
+    "description": "Encode/decode teks base64",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "battlepet",
+    "category": "rpg",
+    "description": "Adu pet RPG melawan pemain lain di grup (exp pet dibaca kekuatan)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "bebas",
+    "category": "rpg",
+    "description": "Bebas dari penjara dengan tebusan koin, atau bebaskan target (polisi)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "bebaskan",
+    "category": "rpg",
+    "description": "Bebaskan pemain dari penjara (khusus polisi)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "berbisnis",
+    "category": "rpg",
+    "description": "Bisnis bersama 3 pemain lain (modal 10.000)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "berburu",
+    "category": "rpg",
+    "description": "Berburu hewan buruan tiap 1 jam",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "berdagang",
+    "category": "rpg",
+    "description": "Berdagang berpasangan dengan pemain lain (modal 5.000)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "berkebun",
+    "category": "rpg",
+    "description": "Berkebon RPG: tanam 5 bibit, panen buah",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "berlatih",
+    "category": "rpg",
+    "description": "Latih satu stat tempur naik 1 dengan biaya 10 stamina",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "bertarung",
+    "category": "rpg",
+    "description": "Tantang pemain lain bertarung dengan taruhan koin",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "bonus",
+    "category": "rpg",
+    "description": "Bonus harian RPG: koin acak",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "brat",
+    "category": "maker",
+    "description": "Buat stiker brat dari teks",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "bratvideo",
+    "category": "maker",
+    "description": "Buat stiker video brat dari teks",
+    "limit": 2,
+    "premium": false
+  },
+  {
+    "name": "broadcastgrup",
+    "category": "owner",
+    "description": "Broadcast pengumuman ke semua grup (owner)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "buah",
+    "category": "rpg",
+    "description": "Lihat stok buah RPG",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "buatakunyt",
+    "category": "rpg",
+    "description": "Buat atau hapus akun YouTube RPG",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "build",
+    "category": "rpg",
+    "description": "Bangun benteng, pertanian, camp troops, pertambangan, rumah sakit",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "buyattack",
+    "category": "rpg",
+    "description": "Beli attack 25.000 per poin (batas beli 500)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "buydefense",
+    "category": "rpg",
+    "description": "Beli defense 25.000 per poin (batas beli 500)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "buygift",
+    "category": "rpg",
+    "description": "Beli kode gift (1.000 koin per kode, maks 10)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "buyrpg",
+    "category": "rpg",
+    "description": "Beli item dari Toko Tempest RPG",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "buyspeed",
+    "category": "rpg",
+    "description": "Beli speed 25.000 per poin (batas beli 500)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "buystrength",
+    "category": "rpg",
+    "description": "Beli strength 25.000 per poin (batas beli 500)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "caklontong",
+    "category": "game",
+    "description": "Tebak jawaban lucu dari soal",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "casino",
+    "category": "rpg",
+    "description": "Main casino roll melawan bot dengan taruhan koin (khusus grup)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "casinopvp",
+    "category": "rpg",
+    "description": "Tantang pemain lain main casino dadu dengan taruhan koin (khusus grup)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "cekpoin",
+    "category": "rpg",
+    "description": "Cek Poin Tempest",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "cekrole",
+    "category": "rpg",
+    "description": "Cek role RPG dari level",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "cheat",
+    "category": "rpg",
+    "description": "Beri sumber daya RPG (owner)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "claim",
+    "category": "rpg",
+    "description": "Klaim bonus RPG 12 jam sekali",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "coinflip",
+    "category": "rpg",
+    "description": "Lempar koin 50/50 (atas/bawah) dengan taruhan koin RPG",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "collect",
+    "category": "rpg",
+    "description": "Collect RPG: koin dan potion tiap 12 jam",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "cook",
+    "category": "rpg",
+    "description": "Masak bahan mentah + coal jadi makanan",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "cooldown",
+    "category": "rpg",
+    "description": "Status cooldown aksi RPG",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "copet",
+    "category": "rpg",
+    "description": "Mencopet di grup (cooldown 5 menit)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "craft",
+    "category": "rpg",
+    "description": "Buat peralatan RPG dari bahan inventaris",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "createguild",
+    "category": "rpg",
+    "description": "Buat guild RPG baru (biaya 10.000.000)",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "crime",
+    "category": "rpg",
+    "description": "Merampok koin pemain lain di grup (cooldown 1 jam)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "cuaca",
+    "category": "tools",
+    "description": "Cek cuaca kota",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "daftarrpg",
+    "category": "rpg",
+    "description": "Daftar sebagai pemain RPG Tempest",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "daily",
+    "category": "rpg",
+    "description": "Klaim hadiah harian RPG",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "delete",
+    "category": "group",
+    "description": "Hapus pesan (admin bisa hapus pesan member)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "delpremium",
+    "category": "owner",
+    "description": "Hapus status premium user",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "delrules",
+    "category": "group",
+    "description": "Hapus rules grup (admin)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "delsewa",
+    "category": "owner",
+    "description": "Hapus masa sewa grup",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "delwelcome",
+    "category": "group",
+    "description": "Hapus pesan selamat datang kustom (kembali ke default)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "deposit",
+    "category": "rpg",
+    "description": "Simpan Koin Tempest ke Brankas Guild (1:1 tanpa biaya)",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "dino",
+    "category": "game",
+    "description": "Main Dino Run langsung di dalam chat",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "disable",
+    "category": "owner",
+    "description": "Matikan fitur bot (owner)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "doa",
+    "category": "islami",
+    "description": "Doa harian: acak atau cari berdasarkan tema",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "dokter",
+    "category": "rpg",
+    "description": "Sesi dokter: cari pasien, tangani, cairkan penghasilan",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "dompet",
+    "category": "rpg",
+    "description": "Cek saldo dompet, brankas bank, dan diamond RPG",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "duel",
+    "category": "rpg",
+    "description": "Tantang pemain lain duel PvP (terima/tolak dalam 5 menit)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "dungeon",
+    "category": "rpg",
+    "description": "Masuki dungeon bersama sampai 4 pemain dan taklukkan ruangannya",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "enable",
+    "category": "owner",
+    "description": "Aktifkan fitur bot (owner)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "endpoll",
+    "category": "group",
+    "description": "Tutup polling dan lihat hasil (admin)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "exchange",
+    "category": "rpg",
+    "description": "Tukar Koin↔Poin, Gems/XP→Diamond, atau Point XP→Stat",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "exec",
+    "category": "owner",
+    "description": "Jalankan kode JS (.eval) atau perintah shell (.sh) — owner",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "facebook",
+    "category": "downloader",
+    "description": "Download video/foto dari Facebook",
+    "limit": 2,
+    "premium": false
+  },
+  {
+    "name": "family100",
+    "category": "game",
+    "description": "Cari semua jawaban dari satu kategori",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "feeding",
+    "category": "rpg",
+    "description": "Beri makan pet RPG: naik exp, level, dan kekuatan battle",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "fightcentaur",
+    "category": "rpg",
+    "description": "Adu pet Centaur melawan pet lawan di grup",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "fightgriffin",
+    "category": "rpg",
+    "description": "Adu pet Griffin melawan pet lawan di grup",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "fightkucing",
+    "category": "rpg",
+    "description": "Adu pet Kucing melawan pet lawan di grup",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "fightkyubi",
+    "category": "rpg",
+    "description": "Adu pet Kyubi melawan pet lawan di grup",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "fightnaga",
+    "category": "rpg",
+    "description": "Adu pet Naga melawan pet lawan di grup",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "fightphoenix",
+    "category": "rpg",
+    "description": "Adu pet Phoenix melawan pet lawan di grup",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "freegift",
+    "category": "rpg",
+    "description": "Tukar kode gift dari .buygift",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "gabung",
+    "category": "convert",
+    "description": "Gabung 2+ file PDF menjadi satu",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "gajian",
+    "category": "rpg",
+    "description": "Gajian harian RPG: koin tetap",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "game",
+    "category": "game",
+    "description": "Lihat daftar game dan cara main",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "gclose",
+    "category": "group",
+    "description": "Kunci grup (hanya admin chat)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "ginfo",
+    "category": "group",
+    "description": "Lihat info grup yang sedang dipakai",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "gopen",
+    "category": "group",
+    "description": "Buka kunci grup",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "gsetting",
+    "category": "group",
+    "description": "Atur fitur grup (pilih nomor)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "guild",
+    "category": "rpg",
+    "description": "Lihat informasi guild milikmu atau pemain lain",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "guildaccept",
+    "category": "rpg",
+    "description": "Terima permintaan bergabung ke guild (owner/staff)",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "guildbubar",
+    "category": "rpg",
+    "description": "Bubarkan guild milikmu (owner)",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "guilddecline",
+    "category": "rpg",
+    "description": "Tolak permintaan bergabung, atau batalkan undangan/permintaanmu",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "guilddemote",
+    "category": "rpg",
+    "description": "Turunkan staff guild menjadi anggota (owner)",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "guilddetail",
+    "category": "rpg",
+    "description": "Lihat detail guild untuk satu anggota (owner)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "guilddonate",
+    "category": "rpg",
+    "description": "Donasikan saldo pribadimu ke kas guild",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "guildinvite",
+    "category": "rpg",
+    "description": "Undang pemain ke guild (owner)",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "guildkeluar",
+    "category": "rpg",
+    "description": "Keluar dari guild RPG",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "guildkick",
+    "category": "rpg",
+    "description": "Keluarkan anggota dari guild (owner/staff)",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "guildlist",
+    "category": "rpg",
+    "description": "Lihat daftar guild publik",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "guildlistanggota",
+    "category": "rpg",
+    "description": "Daftar guild publik (khusus anggota guild)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "guildpanduan",
+    "category": "rpg",
+    "description": "Panduan bermain guild RPG",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "guildpromote",
+    "category": "rpg",
+    "description": "Promosikan anggota menjadi staff guild (owner)",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "guildserang",
+    "category": "rpg",
+    "description": "Serang guild lain secara acak dan jarah atributnya (owner/staff)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "guildstaff",
+    "category": "rpg",
+    "description": "Tambah atau hapus staff guild (owner)",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "guildterimaperang",
+    "category": "rpg",
+    "description": "Terima deklarasi perang guild dan selesaikan perangnya (owner)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "guildterimaundangan",
+    "category": "rpg",
+    "description": "Terima undangan guild yang pending",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "guildupgrade",
+    "category": "rpg",
+    "description": "Upgrade atribut guild (attack/guardian/harta/eliksir/level)",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "guildwar",
+    "category": "rpg",
+    "description": "Deklarasikan perang guild melawan guild lain (biaya 50.000)",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "guildwarpause",
+    "category": "rpg",
+    "description": "Batalkan deklarasi perang keluar atau tolak deklarasi perang masuk (owner)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "hadist",
+    "category": "islami",
+    "description": "Hadis acak atau berdasarkan perawi & nomor",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "hapuskode",
+    "category": "owner",
+    "description": "Nonaktifkan kode redeem (owner)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "hapustoxic",
+    "category": "group",
+    "description": "Hapus kata dari blacklist (admin)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "hd",
+    "category": "tools",
+    "description": "Tingkatkan kualitas gambar",
+    "limit": 2,
+    "premium": false
+  },
+  {
+    "name": "hidetag",
+    "category": "group",
+    "description": "Tag semua anggota grup (tag tersembunyi)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "hitman",
+    "category": "rpg",
+    "description": "Jadi hitman: hadiah koin & exp, menambah warn (min level 10)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "hourly",
+    "category": "rpg",
+    "description": "Absen RPG per jam: EXP dan Koin",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "hunter",
+    "category": "rpg",
+    "description": "Berburu Monster RPG: lawan monster acak, menang atau mati",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "hutang",
+    "category": "rpg",
+    "description": "Cek hutang RPG",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "igdl",
+    "category": "downloader",
+    "description": "Ambil media dari posting Instagram publik",
+    "limit": 2,
+    "premium": false
+  },
+  {
+    "name": "inv",
+    "category": "rpg",
+    "description": "Lihat isi tas / inventaris RPG kamu",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "iqc",
+    "category": "maker",
+    "description": "Buat fake chat iPhone custom",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "jadwalsholat",
+    "category": "islami",
+    "description": "Lihat jadwal sholat kota di Indonesia",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "jail",
+    "category": "rpg",
+    "description": "Cek status penjara atau penjarakan pemain (khusus polisi)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "jalur",
+    "category": "rpg",
+    "description": "Pilih kelas/jalur RPG untuk bonus tempur nyata",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "job",
+    "category": "rpg",
+    "description": "Info pekerjaan tetap RPG kamu",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "joinguild",
+    "category": "rpg",
+    "description": "Bergabung ke guild RPG",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "judi",
+    "category": "rpg",
+    "description": "Main judi roll melawan bot dengan taruhan koin (khusus grup)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "judipvp",
+    "category": "rpg",
+    "description": "Tantang pemain lain berjudi taruhan money/diamond/emas/berlian (khusus grup)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "kalender",
+    "category": "general",
+    "description": "Lihat kalender + hari libur nasional",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "kalkulator",
+    "category": "tools",
+    "description": "Hitung ekspresi matematika",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "kencan",
+    "category": "rpg",
+    "description": "Kencan dengan karakter pilihan (cooldown 10 menit)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "kerjajob",
+    "category": "rpg",
+    "description": "Bekerja sesuai pekerjaan tetap RPG",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "kick",
+    "category": "group",
+    "description": "Keluarkan anggota dari grup (reply pesan atau mention)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "kill",
+    "category": "rpg",
+    "description": "Bunuh target untuk hadiah koin, bank, exp, dan kardus (7 hari)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "kirim",
+    "category": "tools",
+    "description": "Kirim pesan/media ke Channel WhatsApp, bisa terjadwal (khusus premium)",
+    "limit": 0,
+    "premium": true
+  },
+  {
+    "name": "koboy",
+    "category": "rpg",
+    "description": "Kejar penjahat di lintasan 6 posisi (kiri/kanan)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "kodebahasa",
+    "category": "tools",
+    "description": "Lihat daftar kode bahasa",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "kompres",
+    "category": "convert",
+    "description": "Kompres ukuran file",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "kuisquest",
+    "category": "rpg",
+    "description": "Kuis quest: jawab pertanyaan untuk exp dan kristal",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "kupon",
+    "category": "rpg",
+    "description": "Lihat jumlah kupon RPG",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "lamarkerja",
+    "category": "rpg",
+    "description": "Lamar pekerjaan tetap RPG sesuai level",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "lbrpg",
+    "category": "rpg",
+    "description": "Lihat papan peringkat RPG (pilih papan)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "leaderboard",
+    "category": "game",
+    "description": "Lihat peringkat pemain game (papan juara)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "leaveguild",
+    "category": "rpg",
+    "description": "Keluar dari guild RPG saat ini",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "liga",
+    "category": "rpg",
+    "description": "Lihat klasemen dan progres Liga RPG Mingguan kamu",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "lirik",
+    "category": "tools",
+    "description": "Cari lirik lagu",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "listclosetime",
+    "category": "group",
+    "description": "Lihat jadwal buka/tutup otomatis",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "listcrate",
+    "category": "rpg",
+    "description": "Lihat katalog crate, harga, stokmu, dan ringkasan isi",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "listjob",
+    "category": "rpg",
+    "description": "Lihat daftar pekerjaan RPG beserta syarat level dan gaji",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "listkode",
+    "category": "owner",
+    "description": "Lihat daftar kode redeem aktif (owner)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "listpenjara",
+    "category": "rpg",
+    "description": "Lihat daftar pemain yang sedang dipenjara (khusus polisi)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "listpremium",
+    "category": "owner",
+    "description": "Lihat daftar user premium",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "listsewa",
+    "category": "owner",
+    "description": "Lihat daftar grup + status sewa",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "listtoxic",
+    "category": "group",
+    "description": "Lihat daftar kata kasar khusus di grup ini",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "maling",
+    "category": "rpg",
+    "description": "Merampok bank (cooldown 7 hari)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "mancing",
+    "category": "rpg",
+    "description": "Memancing ikan mode emosi, easy, normal, hard, atau extreme",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "mediafire",
+    "category": "downloader",
+    "description": "Download file dari link MediaFire",
+    "limit": 4,
+    "premium": false
+  },
+  {
+    "name": "membunuh",
+    "category": "rpg",
+    "description": "Bunuh pemain lain dan curi sebagian uangnya",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "memory",
+    "category": "game",
+    "description": "Main Memory Match langsung di dalam chat",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "mentransfer",
+    "category": "rpg",
+    "description": "Transfer RPG varian klasik",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "menu",
+    "category": "general",
+    "description": "Tampilkan menu bot",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "meracik",
+    "category": "rpg",
+    "description": "Racik bahan jadi ramuan, potion, string, sword, weapon, iron, pancingan",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "minesweeper",
+    "category": "game",
+    "description": "Main Minesweeper langsung di dalam chat",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "mining",
+    "category": "rpg",
+    "description": "Menambang batu, iron, emerald, emas, diamond, dan crate",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "misi",
+    "category": "rpg",
+    "description": "Ambil dan selesaikan misi RPG acak (Rank F–SSS)",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "misi7",
+    "category": "rpg",
+    "description": "Misi 7 hari pertama Jalur Pendatang",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "misiharian",
+    "category": "rpg",
+    "description": "Misi harian RPG: Koin, EXP, dan Limit RPG acak",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "monthly",
+    "category": "rpg",
+    "description": "Klaim hadiah bulanan RPG",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "mulung",
+    "category": "rpg",
+    "description": "Memulung botol, kaleng, dan kardus bekas",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "nambang",
+    "category": "rpg",
+    "description": "Nambang RPG: coal, emas, diamond, dan tiketcoin",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "nebang",
+    "category": "rpg",
+    "description": "Menebang kayu di hutan untuk kayu, batu, iron, dan diamond",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "ngaji",
+    "category": "rpg",
+    "description": "Belajar mengaji untuk uang jajan dan EXP (cooldown 5 menit)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "ngepet",
+    "category": "rpg",
+    "description": "Ngepet RPG: coba ngepet, untung atau buntung",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "nguli",
+    "category": "rpg",
+    "description": "Nguli RPG: klaim upah +10 limit, sekali sehari",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "npmsearch",
+    "category": "tools",
+    "description": "Cari package npm",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "nyawer",
+    "category": "rpg",
+    "description": "Sawer saldo ke satu peserta grup acak",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "ocr",
+    "category": "tools",
+    "description": "Pindai teks dari gambar",
+    "limit": 2,
+    "premium": false
+  },
+  {
+    "name": "ojek",
+    "category": "rpg",
+    "description": "Ngojek RPG: antar penumpang, dapat uang dan exp",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "opencrate",
+    "category": "rpg",
+    "description": "Buka crate RPG dari inventaris (cooldown 30 detik)",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "owner",
+    "category": "general",
+    "description": "Lihat kontak owner bot",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "pasar",
+    "category": "rpg",
+    "description": "Pasar RPG: jual ikan & hewan buruan",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "pet",
+    "category": "rpg",
+    "description": "Katalog, adopsi, jual, beri makan, dan adu pet",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "petshop",
+    "category": "rpg",
+    "description": "Toko Pet RPG: adopsi & jual pet dengan Koin Tempest",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "pilihjob",
+    "category": "rpg",
+    "description": "Pilih atau ganti pekerjaan RPG sesuai levelmu",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "pindl",
+    "category": "downloader",
+    "description": "Download gambar/video dari URL Pinterest pin",
+    "limit": 2,
+    "premium": false
+  },
+  {
+    "name": "ping",
+    "category": "general",
+    "description": "Cek status bot dan sistem",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "pinterest",
+    "category": "downloader",
+    "description": "Cari gambar Pinterest",
+    "limit": 2,
+    "premium": false
+  },
+  {
+    "name": "pinvid",
+    "category": "downloader",
+    "description": "Cari & download video dari Pinterest",
+    "limit": 4,
+    "premium": false
+  },
+  {
+    "name": "pisah",
+    "category": "convert",
+    "description": "Pisah halaman PDF tertentu",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "play",
+    "category": "downloader",
+    "description": "Cari dan download lagu YouTube",
+    "limit": 2,
+    "premium": false
+  },
+  {
+    "name": "polisi",
+    "category": "rpg",
+    "description": "Mini-game polisi dan pencuri (cari, kejar, item, leaderboard)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "poll",
+    "category": "group",
+    "description": "Buat polling grup (admin)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "postermusic",
+    "category": "maker",
+    "description": "Foto kamu jadi poster bareng kartu musik favoritmu — kirim foto + .postermusic judul lagu, maks 4 lagu",
+    "limit": 2,
+    "premium": false
+  },
+  {
+    "name": "premgift",
+    "category": "rpg",
+    "description": "Klaim gift bulanan khusus user premium",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "profile",
+    "category": "general",
+    "description": "Lihat info akunmu",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "profilerpg",
+    "category": "rpg",
+    "description": "Lihat profil dan kartu RPG",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "putus",
+    "category": "rpg",
+    "description": "Akhiri hubungan pasangan RPG saat ini",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "qr",
+    "category": "maker",
+    "description": "Buat QR code dari teks atau URL",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "quran",
+    "category": "islami",
+    "description": "Baca Al-Qur'an: info surat & ayat + terjemahan",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "ramuan",
+    "category": "rpg",
+    "description": "Beri ramuan ke pet RPG (1 ramuan, cooldown 10 menit)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "redeem",
+    "category": "rpg",
+    "description": "Tukar kode redeem hadiah RPG",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "register",
+    "category": "general",
+    "description": "Daftar sebagai pengguna bot",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "removebg",
+    "category": "tools",
+    "description": "Hapus background foto otomatis",
+    "limit": 2,
+    "premium": false
+  },
+  {
+    "name": "repair",
+    "category": "rpg",
+    "description": "Perbaiki durability peralatan RPG",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "resetrpg",
+    "category": "rpg",
+    "description": "Reset seluruh progres dan item RPG pemain (owner)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "resto",
+    "category": "rpg",
+    "description": "Restauran RPG: beli makanan jadi",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "roket",
+    "category": "rpg",
+    "description": "Roket RPG: mendarat dengan roket, dapat uang dan exp",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "rpginfo",
+    "category": "rpg",
+    "description": "Lihat detail stat tempur, aset, dan info karakter RPG",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "rules",
+    "category": "group",
+    "description": "Lihat rules grup ini",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "sc",
+    "category": "general",
+    "description": "Lihat info pembelian source code",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "selectskill",
+    "category": "rpg",
+    "description": "Pilih kelas tempur yang memberi efek nyata di pertarungan",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "sellrpg",
+    "category": "rpg",
+    "description": "Jual item ke Toko Tempest RPG",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "setclose",
+    "category": "group",
+    "description": "Atur pesan saat grup dikunci",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "setclosetime",
+    "category": "group",
+    "description": "Jadwalkan tutup grup otomatis (admin)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "setgoodbye",
+    "category": "group",
+    "description": "Atur pesan perpisahan kustom untuk grup ini",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "setjobtitle",
+    "category": "rpg",
+    "description": "Atur title kustom profil RPG",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "setkota",
+    "category": "islami",
+    "description": "Atur kota grup untuk auto jadwal sholat (admin)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "setlevelrpg",
+    "category": "rpg",
+    "description": "Atur level pemain RPG secara langsung (owner)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "setlimit",
+    "category": "owner",
+    "description": "Atur limit harian user (owner)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "setlokasirpg",
+    "category": "rpg",
+    "description": "Atur lokasi karakter RPG",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "setopen",
+    "category": "group",
+    "description": "Atur pesan saat grup dibuka",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "setopentime",
+    "category": "group",
+    "description": "Jadwalkan buka grup otomatis (admin)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "setrules",
+    "category": "group",
+    "description": "Atur rules grup (admin)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "setwelcome",
+    "category": "group",
+    "description": "Atur pesan selamat datang kustom untuk grup ini (balas foto untuk welcome bergambar)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "sewa",
+    "category": "general",
+    "description": "Daftar harga dan order otomatis sewa bot & premium",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "shoprpg",
+    "category": "rpg",
+    "description": "Lihat katalog harga item Toko Tempest RPG",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "siapakahaku",
+    "category": "game",
+    "description": "Tebak tokoh/objek dari petunjuk",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "slotrpg",
+    "category": "rpg",
+    "description": "Main mesin slot 3 gulungan RPG (EV = 0, min 100 koin)",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "smeme",
+    "category": "maker",
+    "description": "Buat stiker meme dari gambar",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "snake",
+    "category": "game",
+    "description": "Main Snake langsung di dalam chat",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "sticker",
+    "category": "maker",
+    "description": "Ubah media menjadi stiker",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "stikeraudio",
+    "category": "maker",
+    "description": "Gabung stiker + audio jadi stiker audio",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "susunkata",
+    "category": "game",
+    "description": "Susun huruf acak jadi kata benar",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "swgc",
+    "category": "group",
+    "description": "Jadikan pesan reply sebagai story grup",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "tagall",
+    "category": "group",
+    "description": "Tag semua anggota grup (tag terlihat)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "tambahtoxic",
+    "category": "group",
+    "description": "Tambah kata kasar ke blacklist (admin)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "tarik",
+    "category": "rpg",
+    "description": "Tarik Koin Tempest dari Brankas Guild (1:1 tanpa biaya)",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "taxi",
+    "category": "rpg",
+    "description": "Taxi RPG: narik penumpang, dapat uang dan exp",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "tebakbendera",
+    "category": "game",
+    "description": "Tebak negara dari bendera",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "tebakgambar",
+    "category": "game",
+    "description": "Tebak jawaban dari gambar",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "tebakkabupaten",
+    "category": "game",
+    "description": "Tebak nama kabupaten",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "tebakkalimat",
+    "category": "game",
+    "description": "Lengkapi kalimat",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "tebakkata",
+    "category": "game",
+    "description": "Tebak kata dari petunjuk",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "tebakkimia",
+    "category": "game",
+    "description": "Tebak lambang unsur",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "tebaklirik",
+    "category": "game",
+    "description": "Lengkapi lirik lagu",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "tebaktebakan",
+    "category": "game",
+    "description": "Tebak jawaban dari teka-teki",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "tekateki",
+    "category": "game",
+    "description": "Tebak jawaban dari teka-teki",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "telestiker",
+    "category": "downloader",
+    "description": "Ambil sticker pack Telegram",
+    "limit": 5,
+    "premium": false
+  },
+  {
+    "name": "tembak",
+    "category": "rpg",
+    "description": "Tembak pemain RPG untuk jadi pasangan di profilerpg",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "terima",
+    "category": "rpg",
+    "description": "Terima lamaran pasangan RPG dari pemain lain",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "terimakasih",
+    "category": "general",
+    "description": "Lihat apresiasi untuk pengembang",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "tf",
+    "category": "rpg",
+    "description": "Transfer koin, saldo bank, diamond, atau item ke pemain lain",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "tictactoe",
+    "category": "game",
+    "description": "Main Tic Tac Toe lawan AI di dalam chat",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "tiktok",
+    "category": "downloader",
+    "description": "Ambil media TikTok tanpa watermark",
+    "limit": 2,
+    "premium": false
+  },
+  {
+    "name": "toimg",
+    "category": "tools",
+    "description": "Ubah sticker menjadi gambar",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "tokoikan",
+    "category": "rpg",
+    "description": "Toko ikan RPG: beli & jual ikan",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "tokosenjata",
+    "category": "rpg",
+    "description": "Toko senjata RPG (money)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "tolak",
+    "category": "rpg",
+    "description": "Tolak lamaran pasangan RPG dari pemain lain",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "tolakprem",
+    "category": "owner",
+    "description": "Tolak order premium self-service",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "tolaksewa",
+    "category": "owner",
+    "description": "Tolak order sewa self-service",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "tomp3",
+    "category": "tools",
+    "description": "Ubah video atau voice note menjadi MP3",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "topdf",
+    "category": "convert",
+    "description": "Ubah gambar/Word jadi PDF",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "topng",
+    "category": "convert",
+    "description": "Ubah PDF menjadi gambar per halaman (maks 20 halaman)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "totag",
+    "category": "group",
+    "description": "Tag semua anggota tanpa terlihat",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "totalfitur",
+    "category": "general",
+    "description": "Lihat total fitur dan kategori bot",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "tourl",
+    "category": "tools",
+    "description": "Upload media jadi link (3 jam)",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "tovideo",
+    "category": "tools",
+    "description": "Ubah sticker animasi / GIF menjadi video MP4",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "tovn",
+    "category": "tools",
+    "description": "Ubah video atau MP3 menjadi voice note WhatsApp",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "toword",
+    "category": "convert",
+    "description": "Ubah PDF/gambar menjadi Word yang bisa diedit",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "translate",
+    "category": "tools",
+    "description": "Terjemahkan teks ke bahasa lain",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "tts",
+    "category": "tools",
+    "description": "Ubah teks menjadi suara",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "tutorial",
+    "category": "rpg",
+    "description": "Tutorial & panduan game RPG Tempest",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "tutorialrpg",
+    "category": "rpg",
+    "description": "Panduan bermain RPG Tempest per bab",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "unafk",
+    "category": "group",
+    "description": "Matikan status AFK secara manual",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "unbanchat",
+    "category": "owner",
+    "description": "Buka blokir bot di chat/grup ini (owner)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "unwarn",
+    "category": "group",
+    "description": "Batalkan peringatan terakhir anggota",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "update",
+    "category": "general",
+    "description": "Lihat changelog dan riwayat versi bot",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "upgradealat",
+    "category": "rpg",
+    "description": "Naikkan level peralatan RPG",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "use",
+    "category": "rpg",
+    "description": "Gunakan potion, makanan, atau minuman untuk memulihkan health/stamina",
+    "limit": 1,
+    "premium": false
+  },
+  {
+    "name": "warn",
+    "category": "group",
+    "description": "Beri peringatan ke anggota grup (3x = auto kick)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "warnings",
+    "category": "group",
+    "description": "Lihat daftar peringatan anggota",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "weekly",
+    "category": "rpg",
+    "description": "Klaim hadiah mingguan RPG",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "werewolfrpg",
+    "category": "rpg",
+    "description": "Main werewolf RPG di grup (join/start/tebak)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "whack",
+    "category": "game",
+    "description": "Main Whack-a-Mole langsung di dalam chat",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "wm",
+    "category": "maker",
+    "description": "Ganti nama pack & author stiker",
+    "limit": 5,
+    "premium": false
+  },
+  {
+    "name": "work",
+    "category": "rpg",
+    "description": "Kerja RPG klasik: petualangan kerja dengan hadiah crate dan material",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "workrpg",
+    "category": "rpg",
+    "description": "Bekerja sesuai profesi untuk mendapatkan koin (cooldown 5 menit)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "ww",
+    "category": "game",
+    "description": "Main werewolf bareng di grup",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "wwpc",
+    "category": "game",
+    "description": "Aksi malam werewolf (via DM)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "ytlive",
+    "category": "rpg",
+    "description": "Live streaming di akun YouTube RPG (cooldown 10 menit)",
+    "limit": 0,
+    "premium": false
+  },
+  {
+    "name": "ytmp3",
+    "category": "downloader",
+    "description": "Download audio dari link YouTube",
+    "limit": 2,
+    "premium": false
+  },
+  {
+    "name": "ytmp4",
+    "category": "downloader",
+    "description": "Download video dari link YouTube",
+    "limit": 2,
+    "premium": false
+  },
+  {
+    "name": "yts",
+    "category": "downloader",
+    "description": "Cari video YouTube",
+    "limit": 1,
+    "premium": false
+  }
+]
