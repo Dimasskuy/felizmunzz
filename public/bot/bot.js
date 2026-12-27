@@ -10,8 +10,8 @@
   });
 
   const GROUP_LINK = "https://chat.whatsapp.com/DXPU5F2cePXEaysvcImdUy";
-  const FEATURES = 287;
-  const RPG_FEATURES = 150;
+  const FEATURES = 302;
+  const RPG_FEATURES = 161;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const gsap = window.gsap || null;
   const ScrollTrigger = window.ScrollTrigger || null;
@@ -32,7 +32,7 @@
 
   function paintTheme(theme) {
     root.dataset.theme = theme;
-    if (themeMeta) themeMeta.setAttribute("content", theme === "light" ? "#F3F6F9" : "#101418");
+    if (themeMeta) themeMeta.setAttribute("content", theme === "light" ? "#F2EDE4" : "#12100D");
     if (themeBtn) {
       const next = theme === "light" ? "gelap" : "terang";
       themeBtn.setAttribute("aria-label", "Aktifkan tema " + next);
@@ -94,10 +94,11 @@
   }
 
   function defaultMenuMessage() {
+    const count = statsData && typeof statsData.features === "number" ? statsData.features : FEATURES;
     const top = statsData && Array.isArray(statsData.top_features) ? statsData.top_features.slice(0, 3) : [];
     const head =
-      "<b>Rimuru Assistant v1.2.5</b><br>" +
-      FEATURES +
+      "<b>Rimuru Assistant</b><br>" +
+      count +
       " fitur siap dipakai, " +
       RPG_FEATURES +
       " di antaranya RPG Tempest.";
@@ -257,10 +258,13 @@
      A little headroom is kept so a typing bubble never touches the header. */
   function trimChat() {
     if (!chatBox) return;
-    let list = chatBox.querySelectorAll(".msg.on:not(.typing)");
-    while (list.length > 1 && chatBox.scrollHeight > chatBox.clientHeight - 28) {
+    let list = Array.from(chatBox.querySelectorAll(".msg.on:not(.typing)"));
+    const maxHeight = chatBox.clientHeight - 28;
+    while (list.length > 1) {
+      const total = list.reduce((sum, el) => sum + el.offsetHeight + 8, 0);
+      if (total <= maxHeight) break;
       list[0].remove();
-      list = chatBox.querySelectorAll(".msg.on:not(.typing)");
+      list = list.slice(1);
     }
     scrollChat();
   }
@@ -886,39 +890,6 @@
           0.14
         );
       }
-    }
-
-    const slime = document.querySelector(".slime-hero");
-    if (slime) {
-      gsap.set(slime, { xPercent: -50, transformOrigin: "50% 92%" });
-      gsap.to(slime, {
-        y: -7,
-        duration: 2.4,
-        ease: "sine.inOut",
-        yoyo: true,
-        repeat: -1
-      });
-      gsap.to(slime, {
-        scaleX: 1.018,
-        scaleY: 0.968,
-        duration: 1.15,
-        ease: "sine.inOut",
-        yoyo: true,
-        repeat: -1
-      });
-    }
-
-    const float = document.querySelector(".cta-band .float");
-    if (float) {
-      gsap.to(float, {
-        y: -5,
-        rotate: -1.2,
-        duration: 3.4,
-        ease: "sine.inOut",
-        yoyo: true,
-        repeat: -1,
-        transformOrigin: "50% 80%"
-      });
     }
 
     document.querySelectorAll(".btn").forEach((btn) => {

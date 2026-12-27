@@ -3,19 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rimuru Assistant v1.2.5 — Bot WhatsApp 287 Fitur</title>
+<title>Rimuru Assistant — Bot WhatsApp buat grup</title>
 <link rel="icon" type="image/webp" href="mascot.webp">
-<meta name="description" content="Rimuru Assistant v1.2.5, bot WhatsApp dengan 287 fitur. Ada RPG Tempest 150 fitur (kerja, Labirin Tempest, guild, pet), downloader, stiker, game grup, admin grup, dan tools. Gratis dipakai, sewa dan premium tersedia.">
-<meta name="theme-color" content="#101418">
-<meta property="og:title" content="Rimuru Assistant v1.2.5 — Bot WhatsApp 287 Fitur">
-<meta property="og:description" content="Bot WhatsApp aktif 24 jam, sekarang v1.2.5 dengan 287 fitur: RPG Tempest 150 fitur, unduh TikTok/IG tanpa watermark, stiker 60fps, game grup, dan admin otomatis.">
+<meta name="description" content="Rimuru Assistant, bot WhatsApp buat grup: 302 fitur termasuk RPG Tempest 161 fitur, downloader TikTok/Instagram/YouTube, stiker, game grup, admin grup, dan tools. Gratis dipakai, sewa dan premium tersedia.">
+<meta name="theme-color" content="#F2EDE4">
+<meta property="og:title" content="Rimuru Assistant — Bot WhatsApp buat grup">
+<meta property="og:description" content="Bot WhatsApp aktif 24 jam dengan 302 fitur: RPG Tempest 161 fitur, unduh TikTok/IG tanpa watermark, stiker, game grup, dan admin otomatis.">
 <meta property="og:image" content="https://felizmunzz.vercel.app/bot/og.jpg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://felizmunzz.vercel.app/bot/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://felizmunzz.vercel.app/bot/og.jpg">
-<script>(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(!t){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.dataset.theme=t;if(t==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content","#F3F6F9");}}}catch(e){document.documentElement.dataset.theme="dark";}})();</script>
+<script>(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(!t){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.dataset.theme=t;if(t==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content","#F2EDE4");}}}catch(e){document.documentElement.dataset.theme="dark";}})();</script>
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="bot.css">
 </head>
 <body>
@@ -62,11 +63,11 @@
         <p class="eyebrow">
           <span class="status-dot" aria-hidden="true"></span>
           <span>Bot aktif 24 jam</span>
-          <span class="eyebrow-sep" aria-hidden="true">·</span>
-          <span class="mono">v1.2.5 · statistik langsung dari database bot</span>
+          <span class="eyebrow-sep" aria-hidden="true">/</span>
+          <span class="mono">statistik live dari database</span>
         </p>
-        <h1>Slime biru, <span id="heroFeatCount" class="num">287</span> fitur, angka yang jujur</h1>
-        <p class="lede">Rimuru Assistant buat grup WhatsApp kamu: RPG Tempest 150 fitur, downloader TikTok tanpa watermark, stiker, game grup, dan saringan spam. Gratis dipakai, jalan 24 jam. Statistik di halaman ini bukan karangan, semuanya diambil dari database bot.</p>
+        <h1>Slime biru,<br><span id="heroFeatCount" class="num">302</span> fitur, angka yang jujur.</h1>
+        <p class="lede">Rimuru Assistant buat grup WhatsApp kamu: RPG Tempest 161 fitur, downloader TikTok tanpa watermark, stiker, game grup, dan saringan spam. Gratis dipakai, jalan 24 jam. Statistik di halaman ini bukan karangan, semuanya diambil dari database bot.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://wa.me/6288212798840?text=.menu" target="_blank" rel="noopener">Chat bot sekarang</a>
           <a class="btn btn-ghost" href="#fitur">Lihat semua fitur</a>
@@ -82,12 +83,13 @@
               <div class="avatar"><img src="mascot-slime.png" alt="Maskot slime Rimuru Assistant" width="36" height="36" loading="eager" decoding="async"></div>
               <div class="phone-meta">
                 <p class="phone-name">Rimuru Assistant</p>
+                <p class="phone-sub mono">bot WhatsApp</p>
               </div>
               <p class="phone-status" id="phoneState">online</p>
             </div>
             <div class="chat" id="chatBox" role="log" aria-live="off" aria-label="Contoh percakapan"></div>
             <div class="sim-bar">
-              <p class="sim-label">Coba simulasi</p>
+              <p class="sim-label mono">/ coba simulasi</p>
               <div class="sim-track" role="group" aria-label="Pilih contoh percakapan">
                 <button type="button" class="sim-btn" data-sim="default" aria-pressed="true">Menu</button>
                 <button type="button" class="sim-btn" data-sim="rpg" aria-pressed="false">RPG</button>
@@ -95,7 +97,6 @@
                 <button type="button" class="sim-btn" data-sim="sticker" aria-pressed="false">Stiker</button>
                 <button type="button" class="sim-btn" data-sim="game" aria-pressed="false">Game</button>
                 <button type="button" class="sim-btn" data-sim="sholat" aria-pressed="false">Sholat</button>
-                <button type="button" class="sim-btn" data-sim="playcall" aria-pressed="false">Playcall</button>
               </div>
             </div>
           </div>
@@ -108,7 +109,10 @@
   <section class="stats" id="statistik" aria-labelledby="statsTitle">
     <div class="wrap stats-in" id="statsRegion" aria-busy="true">
       <div class="stats-head">
-        <h2 class="stats-title" id="statsTitle">Statistik bot</h2>
+        <div>
+          <p class="sec-index mono">01 / Statistik</p>
+          <h2 class="stats-title" id="statsTitle">Angka yang jujur</h2>
+        </div>
         <p class="stats-updated" id="updatedLabel">Memuat data…</p>
       </div>
 
@@ -158,8 +162,9 @@
   <section class="block" id="fitur">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>287 fitur, 150 di antaranya RPG</h2>
-        <p class="sec-sub">Peringkat di kiri dihitung dari pemakaian asli di database bot. Kartu di kanan jumlahnya persis isi menu v1.2.5. Cari lewat kolom di samping, atau saring per kategori.</p>
+        <p class="sec-index mono">02 / Fitur</p>
+        <h2>302 fitur, 161 di antaranya RPG Tempest</h2>
+        <p class="sec-sub">Peringkat di kiri dihitung dari pemakaian asli di database bot. Kartu di kanan jumlahnya persis isi menu terbaru. Cari lewat kolom di samping, atau saring per kategori.</p>
       </div>
 
       <div class="feat-layout">
@@ -170,7 +175,7 @@
           </div>
           <div class="rank-list" id="rankList"></div>
           <div class="cmd-strip">
-            <p class="cmd-strip-title">Klik buat menyalin:</p>
+            <p class="cmd-strip-title mono">/ klik buat menyalin</p>
             <div class="cmd-chips">
               <button type="button" class="cmd-chip mono" data-copy=".tutorial">.tutorial</button>
               <button type="button" class="cmd-chip mono" data-copy=".kerja">.kerja</button>
@@ -201,19 +206,19 @@
               <button type="button" class="filter-pill" data-filter="dokumen" aria-pressed="false">Convert</button>
               <button type="button" class="filter-pill" data-filter="islami" aria-pressed="false">Islami</button>
               <button type="button" class="filter-pill" data-filter="tools" aria-pressed="false">Tools</button>
-              <button type="button" class="filter-pill" data-filter="premium" aria-pressed="false">Premium</button>
+              <button type="button" class="filter-pill" data-filter="general" aria-pressed="false">General</button>
               <button type="button" class="filter-pill" data-filter="lainnya" aria-pressed="false">Lainnya</button>
             </div>
-            <p class="visually-hidden-count" id="catCount" aria-live="polite">12 kategori</p>
+            <p class="visually-hidden-count" id="catCount" aria-live="polite">11 kategori</p>
           </div>
 
           <div class="cat-grid reveal" id="catGrid">
             <div class="cat featured" data-cat="rpg" data-tags="rpg tempest tutorial kerja adventure labirin guild perang guild pet profil level quest">
               <div class="cat-top">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
-                <span class="cat-name">RPG Tempest</span><span class="cat-count num">150 fitur</span>
+                <span class="cat-name">RPG Tempest</span><span class="cat-count num">161 fitur</span>
               </div>
-              <p class="cat-desc">Baru di v1.2.5. Ada tutorial buat pemula, kerja dan adventure buat cari uang, Labirin Tempest, pet, sampai bikin guild dan perang antar-guild. Prosesnya tampil sebagai animasi edit pesan, jadi kelihatan lagi jalan, bukan diam menunggu.</p>
+              <p class="cat-desc">Pilih job, kerja, adventure, Labirin Tempest, piara pet, bangun guild, perang antar-guild, sampai pasar dan pajak. Prosesnya tampil sebagai animasi edit pesan, jadi kelihatan lagi jalan, bukan diam menunggu.</p>
               <div class="cat-cmds">
                 <button type="button" class="cat-cmd mono" data-copy=".tutorial">.tutorial</button>
                 <button type="button" class="cat-cmd mono" data-copy=".kerja">.kerja</button>
@@ -229,15 +234,15 @@
               <div class="cat-cmds">
                 <button type="button" class="cat-cmd mono" data-copy=".antilink">.antilink</button>
                 <button type="button" class="cat-cmd mono" data-copy=".tagall">.tagall</button>
-                <button type="button" class="cat-cmd mono" data-copy=".welcome">.welcome</button>
+                <button type="button" class="cat-cmd mono" data-copy=".setwelcome">.setwelcome</button>
               </div>
             </div>
-            <div class="cat" data-cat="game" data-tags="game turnamen tebak gambar bendera family 100 cak lontong werewolf kuis">
+            <div class="cat" data-cat="game" data-tags="game tebak gambar bendera family 100 cak lontong werewolf kuis dino tic tac toe">
               <div class="cat-top">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/><line x1="15" y1="12" x2="15.01" y2="12"/><line x1="18" y1="10" x2="18.01" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.2.003.403.026.61L4.5 19.5A2 2 0 0 0 6.483 21c.526 0 1.03-.22 1.383-.606L9.5 18h5l1.634 2.394c.353.386.857.606 1.383.606A2 2 0 0 0 19.5 19.5l1.772-10.3c.023-.207.032-.41.026-.61A4 4 0 0 0 17.32 5Z"/></svg>
-                <span class="cat-name">Game &amp; turnamen</span><span class="cat-count num">25 fitur</span>
+                <span class="cat-name">Game</span><span class="cat-count num">24 fitur</span>
               </div>
-              <p class="cat-desc">Tebak gambar, Family 100, Cak Lontong, Werewolf, dan turnamen mingguan berhadiah premium untuk juara grup.</p>
+              <p class="cat-desc">Tebak-tebakan, Family 100, Cak Lontong, Werewolf, Dino Run, Tic Tac Toe, dan game interaktif lain langsung di dalam chat.</p>
               <div class="cat-cmds">
                 <button type="button" class="cat-cmd mono" data-copy=".tebakbendera">.tebakbendera</button>
                 <button type="button" class="cat-cmd mono" data-copy=".family100">.family100</button>
@@ -275,9 +280,9 @@
               </div>
               <p class="cat-desc">PDF ke Word, Word ke PDF, gabung dan pisah PDF, kompres PDF, dan ubah dokumen ke gambar.</p>
               <div class="cat-cmds">
-                <button type="button" class="cat-cmd mono" data-copy=".pdf2word">.pdf2word</button>
-                <button type="button" class="cat-cmd mono" data-copy=".word2pdf">.word2pdf</button>
-                <button type="button" class="cat-cmd mono" data-copy=".mergepdf">.mergepdf</button>
+                <button type="button" class="cat-cmd mono" data-copy=".topdf">.topdf</button>
+                <button type="button" class="cat-cmd mono" data-copy=".toword">.toword</button>
+                <button type="button" class="cat-cmd mono" data-copy=".gabung">.gabung</button>
               </div>
             </div>
             <div class="cat" data-cat="islami" data-tags="islami jadwal sholat adzan hadis quran pengingat harian">
@@ -287,18 +292,8 @@
               </div>
               <p class="cat-desc">Jadwal sholat dan pengumuman otomatis, hadis dari 9 perawi, dan konten pengingat harian.</p>
               <div class="cat-cmds">
-                <button type="button" class="cat-cmd mono" data-copy=".sholat">.sholat</button>
-                <button type="button" class="cat-cmd mono" data-copy=".hadis">.hadis</button>
-              </div>
-            </div>
-            <div class="cat" data-cat="premium" data-tags="premium playcall panggilan telepon lagu video call youtube rpg boost">
-              <div class="cat-top">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                <span class="cat-name">Premium</span><span class="cat-count num">1 fitur</span>
-              </div>
-              <p class="cat-desc">Khusus user premium: putar lagu dan video YouTube langsung di panggilan WhatsApp pribadi lewat .playcall, plus boost RPG (EXP +50%, uang +25%, cooldown −25%).</p>
-              <div class="cat-cmds">
-                <button type="button" class="cat-cmd mono" data-copy=".playcall">.playcall</button>
+                <button type="button" class="cat-cmd mono" data-copy=".jadwalsholat">.jadwalsholat</button>
+                <button type="button" class="cat-cmd mono" data-copy=".hadist">.hadist</button>
               </div>
             </div>
             <div class="cat" data-cat="tools" data-tags="tools postermusic poster musik cuaca lirik lagu qr code kalkulator pengingat removebg">
@@ -313,27 +308,31 @@
                 <button type="button" class="cat-cmd mono" data-copy=".lirik">.lirik</button>
               </div>
             </div>
-            <div class="cat" data-cat="general lainnya" data-tags="general umum menu info bot bantuan profil dashboard">
+            <div class="cat" data-cat="general lainnya" data-tags="general umum menu info bot bantuan profil dashboard ping">
               <div class="cat-top">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-                <span class="cat-name">General</span><span class="cat-count num">10 fitur</span>
+                <span class="cat-name">General</span><span class="cat-count num">12 fitur</span>
               </div>
               <p class="cat-desc">Perintah dasar buat mulai dan cek info bot. Kalau bingung mau pakai apa, mulai dari .menu.</p>
               <div class="cat-cmds">
                 <button type="button" class="cat-cmd mono" data-copy=".menu">.menu</button>
+                <button type="button" class="cat-cmd mono" data-copy=".ping">.ping</button>
               </div>
             </div>
-            <div class="cat" data-cat="fun lainnya" data-tags="fun hiburan lucu">
+            <div class="cat" data-cat="fun lainnya" data-tags="fun hiburan lucu anonymous">
               <div class="cat-top">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
                 <span class="cat-name">Fun</span><span class="cat-count num">1 fitur</span>
               </div>
               <p class="cat-desc">Satu fitur hiburan ringan buat selingan di grup.</p>
+              <div class="cat-cmds">
+                <button type="button" class="cat-cmd mono" data-copy=".anonymous">.anonymous</button>
+              </div>
             </div>
             <div class="cat" data-cat="owner lainnya" data-tags="owner pengelola bot khusus">
               <div class="cat-top">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="8" r="5"/><path d="m11 13-8 8"/><path d="m6 18 3-3"/></svg>
-                <span class="cat-name">Owner</span><span class="cat-count num">19 fitur</span>
+                <span class="cat-name">Owner</span><span class="cat-count num">23 fitur</span>
               </div>
               <p class="cat-desc">Perintah khusus owner buat ngelola botnya. Ikut kehitung di total menu, tapi memang bukan buat dipakai umum.</p>
             </div>
@@ -348,6 +347,7 @@
   <section class="block band" aria-labelledby="stepsTitle">
     <div class="wrap">
       <div class="sec-head reveal">
+        <p class="sec-index mono">03 / Mulai</p>
         <h2 id="stepsTitle">Mulai dalam tiga langkah</h2>
       </div>
       <div class="steps">
@@ -359,7 +359,7 @@
         <div class="step reveal">
           <p class="step-n mono">02</p>
           <h3>Ketik .menu</h3>
-          <p>Semua 287 fitur tampil dalam daftar kategori. Mau main RPG, ketik <code>.tutorial</code> dulu. Mau unduh TikTok, pakai <code>.tt</code>.</p>
+          <p>Semua 302 fitur tampil dalam daftar kategori. Mau main RPG, ketik <code>.tutorial</code> dulu. Mau unduh TikTok, pakai <code>.tt</code>.</p>
         </div>
         <div class="step reveal">
           <p class="step-n mono">03</p>
@@ -374,6 +374,7 @@
   <section class="block" id="harga" aria-labelledby="hargaTitle">
     <div class="wrap">
       <div class="sec-head reveal">
+        <p class="sec-index mono">04 / Harga</p>
         <h2 id="hargaTitle">Harga sewa dan premium</h2>
         <p class="sec-sub">Bot gratis dipakai dengan batas harian. Sewa membuat bot menetap di grupmu, premium membuka batas dan fitur khusus untuk akunmu.</p>
       </div>
@@ -394,7 +395,7 @@
           <div class="price-head">
             <h3>Premium</h3>
           </div>
-          <p class="price-desc">Untuk akun pribadi: batas harian naik, .playcall terbuka, dan RPG dapat boost EXP +50%, uang +25%, cooldown −25%. Pesan <span class="inline-code mono">.sewa prem</span> di chat bot.</p>
+          <p class="price-desc">Untuk akun pribadi: batas harian naik, fitur khusus terbuka, dan RPG dapat boost EXP +50%, uang +25%, cooldown −25%. Pesan <span class="inline-code mono">.sewa prem</span> di chat bot.</p>
           <div class="tiers">
             <div class="tier"><span class="tier-days">7 hari</span><span class="tier-per">coba dulu</span><span class="tier-price num">Rp5.000</span></div>
             <div class="tier"><span class="tier-days">30 hari</span><span class="tier-per">~Rp333/hari</span><span class="tier-price num">Rp10.000</span></div>
@@ -409,6 +410,7 @@
   <section class="block" id="kontak" aria-labelledby="kontakTitle">
     <div class="wrap">
       <div class="sec-head reveal">
+        <p class="sec-index mono">05 / Kontak</p>
         <h2 id="kontakTitle">Kontak resmi</h2>
         <p class="sec-sub">Hanya empat jalur ini yang resmi. Di luar ini, bukan dari kami.</p>
       </div>
@@ -471,6 +473,7 @@
   <section class="block" aria-labelledby="faqTitle">
     <div class="wrap faq-layout">
       <div class="sec-head reveal">
+        <p class="sec-index mono">06 / FAQ</p>
         <h2 id="faqTitle">Sering ditanyakan</h2>
         <p class="sec-sub">Jawaban singkat soal gratis, RPG, sewa, data, dan kalau bot diam.</p>
       </div>
@@ -507,6 +510,7 @@
           <img class="float" src="mascot-slime.png" alt="Maskot slime Rimuru Assistant" width="760" height="689" loading="lazy" decoding="async">
         </div>
         <div>
+          <p class="sec-index mono">07 / Masuk</p>
           <h2 id="ctaTitle">Grup kamu sepi? Bawa Rimuru masuk</h2>
           <p>Ada RPG buat dimainkan bareng, game buat ramein grup, downloader buat konten, dan penjaga grup yang jalan terus. Coba gratis dulu, sewa belakangan kalau cocok.</p>
           <div class="hero-actions">
@@ -523,7 +527,7 @@
 <footer>
   <div class="wrap">
     <div class="footer-top">
-      <p class="footer-note">&copy; 2026 Rimuru Assistant v1.2.5 — Dimass Store</p>
+      <p class="footer-note">&copy; 2026 Rimuru Assistant — Dimass Store</p>
       <nav class="footer-links" aria-label="Tautan halaman">
         <a class="footer-link footer-link--home" href="/"><span aria-hidden="true">←</span> Halaman utama</a>
         <a class="footer-link" href="/chat">Chat AI</a>
