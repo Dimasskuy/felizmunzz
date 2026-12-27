@@ -4,8 +4,10 @@ const RATE_LIMIT_MAX = 10;
 const MAX_MESSAGE_LENGTH = 2000;
 const MAX_HISTORY_ITEMS = 8;
 const UPSTREAM_TIMEOUT_MS = 55000;
-// Model bisa diganti via env OPENCODE_MODEL tanpa ubah kode
-const MODEL = process.env.OPENCODE_MODEL || 'deepseek-v4.1-flash-free';
+// Model OpenCode Zen. Model gratis (mis. deepseek-v4.1-flash-free) cuma bisa
+// dipakai di dalam aplikasi OpenCode, jadi API publik pakai model berbayar/Go.
+// Bisa diganti via env OPENCODE_MODEL tanpa ubah kode.
+const MODEL = process.env.OPENCODE_MODEL || 'deepseek-v4.1-flash';
 
 function isRateLimited(senderId) {
     const now = Date.now();
@@ -72,7 +74,7 @@ INFORMASI TENTANG PEMBUAT DAN WEBSITE:
 - Nama: DimasAjaa
 - Nomor WhatsApp Owner: +6282257529886 (https://wa.me/6282257529886)
 - Nomor Bot WhatsApp Rimuru: +6288212798840 (https://wa.me/6288212798840?text=.menu)
-- Halaman Web Bot Rimuru (v1.2.5, 287 fitur termasuk RPG Tempest 150 fitur, statistik & harga sewa): https://felizmunzz.vercel.app/bot/
+- Halaman Web Bot Rimuru (302 fitur termasuk RPG Tempest 161 fitur, statistik & harga sewa): https://felizmunzz.vercel.app/bot/
 - WhatsApp Channel: https://whatsapp.com/channel/0029VaCvaNgBPzjcfrTixA1U
 - Grup Bot WhatsApp: https://chat.whatsapp.com/DXPU5F2cePXEaysvcImdUy
 - GitHub: https://github.com/dimasskuy
@@ -119,8 +121,11 @@ TUGAS KAMU:
             if (response.status === 429) {
                 return res.status(429).json({ error: 'Layanan AI sedang sibuk. Tunggu sebentar lalu coba lagi.' });
             }
+            if (response.status === 402) {
+                return res.status(500).json({ error: 'Kredit API OpenCode habis atau paket OpenCode Go belum aktif.' });
+            }
             if (response.status === 401 || response.status === 403) {
-                return res.status(500).json({ error: 'API key tidak valid atau tidak punya akses ke model ini. (upstream ' + response.status + ')' });
+                return res.status(500).json({ error: 'API key tidak valid atau model ini butuh akses OpenCode Go/berbayar. (upstream ' + response.status + ')' });
             }
             if (response.status === 404) {
                 return res.status(500).json({ error: 'Model AI tidak ditemukan. (upstream 404)' });
