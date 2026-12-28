@@ -1,71 +1,72 @@
 {
-  "daily": [
-    {
-      "hits": 596,
-      "label": "Sen"
-    },
-    {
-      "hits": 145,
-      "label": "Sel"
-    },
-    {
-      "hits": 101,
-      "label": "Rab"
-    },
-    {
-      "hits": 29,
-      "label": "Kam"
-    },
-    {
-      "hits": 0,
-      "label": "Jum"
-    },
-    {
-      "hits": 0,
-      "label": "Sab"
-    },
-    {
-      "hits": 0,
-      "label": "Min"
-    }
-  ],
-  "features": 287,
-  "groups": 17,
-  "hits_today": 0,
-  "success_pct": 97.2,
+  "updated_at": "2026-12-28T09:28:27+07:00",
+  "total_hits": 15996,
+  "users": 936,
+  "groups": 22,
+  "active_groups": 2,
+  "hits_today": 28,
+  "success_pct": 97.4,
+  "features": 303,
   "top_features": [
     {
-      "hits": 2555,
+      "name": "tiktok",
       "label": "Unduh TikTok",
-      "name": "tiktok"
+      "hits": 2481
     },
     {
-      "hits": 1812,
+      "name": "sticker",
       "label": "Pembuat Stiker",
-      "name": "sticker"
+      "hits": 1697
     },
     {
-      "hits": 1185,
+      "name": "tebakbendera",
       "label": "Tebak Bendera",
-      "name": "tebakbendera"
+      "hits": 1079
     },
     {
-      "hits": 744,
+      "name": "siapakahaku",
       "label": "Siapakahaku",
-      "name": "siapakahaku"
+      "hits": 745
     },
     {
-      "hits": 699,
+      "name": "brat",
       "label": "Stiker Brat",
-      "name": "brat"
+      "hits": 636
     },
     {
-      "hits": 610,
+      "name": "play",
       "label": "Putar Lagu",
-      "name": "play"
+      "hits": 602
     }
   ],
-  "total_hits": 16336,
-  "updated_at": "2026-12-27T07:40:52+07:00",
-  "users": 893
+  "daily": [
+    {
+      "label": "Sel",
+      "hits": 145
+    },
+    {
+      "label": "Rab",
+      "hits": 101
+    },
+    {
+      "label": "Kam",
+      "hits": 113
+    },
+    {
+      "label": "Jum",
+      "hits": 133
+    },
+    {
+      "label": "Sab",
+      "hits": 131
+    },
+    {
+      "label": "Min",
+      "hits": 173
+    },
+    {
+      "label": "Sen",
+      "hits": 28
+    }
+  ]
 }

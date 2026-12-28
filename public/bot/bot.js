@@ -10,7 +10,7 @@
   });
 
   const GROUP_LINK = "https://chat.whatsapp.com/DXPU5F2cePXEaysvcImdUy";
-  const FEATURES = 302;
+  const FEATURES = 303;
   const RPG_FEATURES = 161;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const gsap = window.gsap || null;
@@ -567,6 +567,10 @@
     if (typeof d.features === "number") {
       const feat = $("heroFeatCount");
       if (feat) feat.textContent = fmt(d.features);
+      const fitur = $("fiturCount");
+      if (fitur) fitur.textContent = fmt(d.features);
+      const fiturSub = $("fiturCountSub");
+      if (fiturSub) fiturSub.textContent = fmt(d.features);
     }
 
     if (d.updated_at) {
@@ -642,7 +646,7 @@
   const retryBtn = $("statsRetry");
   if (retryBtn) retryBtn.addEventListener("click", loadStats);
 
-  /* ---------- feature catalog (all 302 commands from bot) ---------- */
+  /* ---------- feature catalog (all 303 commands from bot) ---------- */
 
   const featSearch = $("featSearch");
   const catalog = $("featureCatalog");
@@ -736,7 +740,11 @@
         head.append(title, count);
         const list = document.createElement("div");
         list.className = "feature-list";
-        for (const f of items) list.appendChild(featureCard(f));
+        items.forEach((f, idx) => {
+          const row = featureCard(f);
+          row.style.setProperty("--i", String(Math.min(idx, 18)));
+          list.appendChild(row);
+        });
         group.append(head, list);
         catalog.appendChild(group);
       }
@@ -862,6 +870,17 @@
     });
   }
 
+  /* ---------- pointer spotlight on cards ---------- */
+
+  document.querySelectorAll(".price-card, .stats-in").forEach((el) => {
+    el.addEventListener("pointermove", (e) => {
+      if (reduceMotion.matches) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", Math.round(e.clientX - r.left) + "px");
+      el.style.setProperty("--my", Math.round(e.clientY - r.top) + "px");
+    });
+  });
+
   /* ---------- copy buttons ---------- */
 
   document.querySelectorAll("[data-copy]").forEach((btn) => {
@@ -971,6 +990,81 @@
 
   /* ---------- hero, mascot and press feedback ---------- */
 
+  /* ---------- motion extras (GSAP only, skipped on reduced motion) ---------- */
+
+  function initExtras() {
+    if (!canAnimate) return;
+
+    const slime = document.querySelector(".slime-hero");
+    if (slime) {
+      gsap.to(slime, {
+        rotate: 2.4,
+        y: 4,
+        duration: 3.4,
+        yoyo: true,
+        repeat: -1,
+        ease: "sine.inOut"
+      });
+    }
+
+    document.querySelectorAll(".status-dot").forEach((dot) => {
+      gsap.fromTo(
+        dot,
+        { scale: 0.8 },
+        { scale: 1.15, duration: 1.1, yoyo: true, repeat: -1, ease: "sine.inOut" }
+      );
+    });
+
+    const stats = $("statistik");
+    if (stats && useScroll) {
+      gsap.from(stats, {
+        rotateX: 2.2,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power2.out",
+        scrollTrigger: { trigger: stats, start: "top 82%", once: true }
+      });
+    }
+
+    const cards = document.querySelectorAll(".price-card");
+    if (cards.length && useScroll) {
+      gsap.from(cards, {
+        y: 26,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.1,
+        ease: "power2.out",
+        clearProps: "opacity,transform",
+        scrollTrigger: { trigger: ".price-split", start: "top 82%", once: true }
+      });
+    }
+
+    const steps = document.querySelectorAll(".step");
+    if (steps.length && useScroll) {
+      gsap.from(steps, {
+        y: 24,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.09,
+        ease: "power2.out",
+        clearProps: "opacity,transform",
+        scrollTrigger: { trigger: ".steps", start: "top 85%", once: true }
+      });
+    }
+
+    const band = document.querySelector(".cta-band");
+    if (band && useScroll) {
+      gsap.from(band, {
+        y: 24,
+        opacity: 0,
+        duration: 0.75,
+        ease: "power2.out",
+        clearProps: "opacity,transform",
+        scrollTrigger: { trigger: band, start: "top 85%", once: true }
+      });
+    }
+  }
+
   function initMotion() {
     if (!canAnimate) return;
 
@@ -1023,6 +1117,7 @@
   }
 
   initMotion();
+  initExtras();
   playSim("default");
   loadStats();
   loadFeatureCatalog();
