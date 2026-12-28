@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rimuru Assistant — Bot WhatsApp buat grup</title>
+<title>Rimuru Assistant: bot WhatsApp buat grup</title>
 <link rel="icon" type="image/webp" href="mascot.webp">
-<meta name="description" content="Rimuru Assistant adalah bot WhatsApp untuk grup dan chat pribadi. Ada 303 perintah: RPG Tempest, downloader TikTok/Instagram/YouTube, stiker, game grup, tools, dan fitur admin. Gratis dengan batas harian.">
-<meta name="theme-color" content="#060F1D" id="metaTheme">
-<meta property="og:title" content="Rimuru Assistant — Bot WhatsApp buat grup">
-<meta property="og:description" content="Bot WhatsApp untuk grup dengan 303 perintah: RPG Tempest, unduh TikTok/IG, stiker, game, dan fitur admin. Aktif 24 jam.">
+<meta name="description" content="Rimuru Assistant adalah bot WhatsApp untuk grup dan chat pribadi. Ada 302 perintah: RPG Tempest, downloader TikTok/Instagram/YouTube, stiker, game grup, tools, dan fitur admin. Gratis dengan batas harian.">
+<meta name="theme-color" content="#EEF5FC">
+<meta property="og:title" content="Rimuru Assistant: bot WhatsApp buat grup">
+<meta property="og:description" content="Bot WhatsApp untuk grup dengan 302 perintah: RPG Tempest, unduh TikTok/IG, stiker, game, dan fitur admin. Aktif 24 jam.">
 <meta property="og:image" content="https://felizmunzz.vercel.app/bot/og.jpg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://felizmunzz.vercel.app/bot/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://felizmunzz.vercel.app/bot/og.jpg">
-<script>(function(){var t="dark";try{t=localStorage.getItem("theme")||(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");}catch(e){}document.documentElement.dataset.theme=t;var m=document.getElementById("metaTheme");if(m)m.setAttribute("content",t==="light"?"#EEF4FB":"#060F1D");})();</script>
+<script>(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(!t){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.dataset.theme=t;if(t==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content","#EEF5FC");}}}catch(e){document.documentElement.dataset.theme="dark";}})();</script>
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="bot.css">
@@ -23,7 +23,7 @@
 
 <a class="skip-link" href="#atas">Langsung ke konten</a>
 
-<header id="siteHeader">
+<header>
   <div class="wrap header-in">
     <a class="wordmark" href="#atas"><span class="status-dot" aria-hidden="true"></span>Rimuru Assistant</a>
     <nav class="nav-links" aria-label="Navigasi utama">
@@ -34,11 +34,11 @@
     </nav>
     <div class="header-actions">
       <a class="btn btn-primary btn-small header-cta" href="https://wa.me/6288212798840?text=.menu" target="_blank" rel="noopener">Chat bot</a>
-      <button class="icon-btn theme-btn" id="themeToggle" type="button" aria-label="Aktifkan tema terang" aria-pressed="false">
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Aktifkan tema terang" aria-pressed="false">
         <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
       </button>
-      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Buka menu">
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Buka menu">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
     </div>
@@ -64,11 +64,11 @@
           <span class="status-dot" aria-hidden="true"></span>
           <span>Aktif 24 jam, data diperbarui tiap 5 menit</span>
         </p>
-        <h1>Bot WhatsApp buat grup<br><span class="num" id="heroFeatCount">303</span> fitur</h1>
+        <h1>Bot WhatsApp buat grup<br><span class="num" id="heroFeatCount">302</span> fitur</h1>
         <p class="lede">Rimuru Assistant jalan di grup WhatsApp dan chat pribadi. Ada RPG Tempest dengan 161 perintah, downloader TikTok tanpa watermark, pembuat stiker, game grup, dan saringan spam. Gratis dengan batas harian dan aktif 24 jam.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://wa.me/6288212798840?text=.menu" target="_blank" rel="noopener">Chat bot</a>
-          <a class="btn btn-ghost" href="#fitur">Lihat semua fitur</a>
+          <a class="btn btn-ghost" href="#fitur">Lihat fitur</a>
         </div>
         <p class="hero-note">Ketik <span class="inline-code mono">.menu</span> untuk daftar perintah. Untuk mulai RPG, ketik <span class="inline-code mono">.tutorial</span>. Contoh balasan bot ada di simulator chat.</p>
       </div>
@@ -109,12 +109,11 @@
       <div class="stats-head">
         <div>
           <h2 class="stats-title" id="statsTitle">Statistik pemakaian</h2>
-          <p class="stats-updated" id="updatedLabel">Memuat data</p>
         </div>
-        <p class="stats-source">Sumber: database bot, tanpa nama atau nomor pengguna.</p>
+        <p class="stats-updated" id="updatedLabel">Memuat data</p>
       </div>
 
-      <div class="stats-grid">
+      <div class="stats-grid reveal">
         <div class="stats-hero">
           <p class="stat-label">Perintah diproses</p>
           <p class="stat-hero-value"><span id="stTotal"><span class="skeleton" aria-hidden="true"></span></span></p>
@@ -149,7 +148,7 @@
         <button class="btn btn-small btn-ghost" id="statsRetry" type="button">Coba lagi</button>
       </div>
 
-      <div class="chart-block" id="chartBlock">
+      <div class="chart-block reveal" id="chartBlock">
         <div class="chart-head">
           <p class="chart-title">Aktivitas 7 hari terakhir <span id="chartHoverInfo" aria-live="polite"></span></p>
           <p class="chart-total num" id="chartTotal"></p>
@@ -161,16 +160,38 @@
   </section>
 
   <!-- FEATURES -->
-  <section class="block" id="fitur" aria-labelledby="fiturTitle">
+  <section class="block" id="fitur">
     <div class="wrap">
-      <div class="sec-head">
-        <h2 id="fiturTitle"><span id="fiturCount">303</span> fitur, 161 di antaranya RPG Tempest</h2>
-        <p class="sec-sub">Semua <span id="fiturCountSub">303</span> perintah dari menu bot, lengkap dengan deskripsi dan biaya limit. Peringkat pemakaian diambil dari statistik bot.</p>
+      <div class="sec-head reveal">
+        <h2>302 fitur, 161 di antaranya RPG Tempest</h2>
+        <p class="sec-sub">Daftar di kanan berisi semua 302 perintah dari menu bot, lengkap dengan deskripsi dan biaya limit. Peringkat di kiri urut dari jumlah pemakaian.</p>
       </div>
 
       <div class="feat-layout">
+        <div class="rank-card reveal">
+          <div class="rank-head">
+            <h3>Paling sering dipakai</h3>
+            <span>live</span>
+          </div>
+          <div class="rank-list" id="rankList"></div>
+          <div class="cmd-strip">
+            <p class="cmd-strip-title">/ klik untuk menyalin</p>
+            <div class="cmd-chips">
+              <button type="button" class="cmd-chip mono" data-copy=".tutorial">.tutorial</button>
+              <button type="button" class="cmd-chip mono" data-copy=".kerja">.kerja</button>
+              <button type="button" class="cmd-chip mono" data-copy=".tt">.tt</button>
+              <button type="button" class="cmd-chip mono" data-copy=".sticker">.sticker</button>
+              <button type="button" class="cmd-chip mono" data-copy=".tebakbendera">.tebakbendera</button>
+              <button type="button" class="cmd-chip mono" data-copy=".brat">.brat</button>
+              <button type="button" class="cmd-chip mono" data-copy=".play">.play</button>
+              <button type="button" class="cmd-chip mono" data-copy=".postermusic">.postermusic</button>
+              <button type="button" class="cmd-chip mono" data-copy=".igdl">.igdl</button>
+            </div>
+          </div>
+        </div>
+
         <div class="feat-main">
-          <div class="feat-tools">
+          <div class="feat-tools reveal">
             <div class="search-box">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
               <input type="search" id="featSearch" class="search-input" placeholder="Cari fitur atau perintah" aria-label="Cari fitur atau perintah" autocomplete="off">
@@ -189,37 +210,13 @@
               <button type="button" class="filter-pill" data-filter="fun" aria-pressed="false">Fun</button>
               <button type="button" class="filter-pill" data-filter="owner" aria-pressed="false">Owner</button>
             </div>
-            <p class="catalog-count" id="catCount" aria-live="polite">Memuat daftar fitur…</p>
+            <p class="visually-hidden-count" id="catCount" aria-live="polite">302 fitur</p>
           </div>
 
-          <div class="feature-catalog" id="featureCatalog">
-            <p class="catalog-empty">Memuat daftar fitur…</p>
-          </div>
+          <div class="feature-catalog reveal" id="featureCatalog" aria-live="polite"></div>
+
+          
         </div>
-
-        <aside class="feat-aside">
-          <div class="rank-card">
-            <div class="rank-head">
-              <h3>Paling sering dipakai</h3>
-              <span>live</span>
-            </div>
-            <div class="rank-list" id="rankList"></div>
-            <div class="cmd-strip">
-              <p class="cmd-strip-title">/ klik untuk menyalin</p>
-              <div class="cmd-chips">
-                <button type="button" class="cmd-chip mono" data-copy=".tutorial">.tutorial</button>
-                <button type="button" class="cmd-chip mono" data-copy=".kerja">.kerja</button>
-                <button type="button" class="cmd-chip mono" data-copy=".tt">.tt</button>
-                <button type="button" class="cmd-chip mono" data-copy=".sticker">.sticker</button>
-                <button type="button" class="cmd-chip mono" data-copy=".tebakbendera">.tebakbendera</button>
-                <button type="button" class="cmd-chip mono" data-copy=".brat">.brat</button>
-                <button type="button" class="cmd-chip mono" data-copy=".play">.play</button>
-                <button type="button" class="cmd-chip mono" data-copy=".postermusic">.postermusic</button>
-                <button type="button" class="cmd-chip mono" data-copy=".igdl">.igdl</button>
-              </div>
-            </div>
-          </div>
-        </aside>
       </div>
     </div>
   </section>
@@ -227,21 +224,21 @@
   <!-- STEPS -->
   <section class="block band" aria-labelledby="stepsTitle">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <h2 id="stepsTitle">Cara pakai</h2>
       </div>
       <div class="steps">
-        <div class="step">
+        <div class="step reveal">
           <p class="step-n">01</p>
           <h3>Chat nomor bot</h3>
           <p>Klik tombol chat di halaman ini, atau simpan nomor bot lalu kirim <code>.menu</code>.</p>
         </div>
-        <div class="step">
+        <div class="step reveal">
           <p class="step-n">02</p>
           <h3>Ketik .menu</h3>
           <p>Daftar semua perintah tampil per kategori. Untuk RPG mulai dari <code>.tutorial</code>; untuk unduh TikTok pakai <code>.tt</code>.</p>
         </div>
-        <div class="step">
+        <div class="step reveal">
           <p class="step-n">03</p>
           <h3>Tambahkan ke grup</h3>
           <p>Undang bot ke grup WhatsApp. Fitur grup langsung aktif, dan admin bisa menyewa bot agar menetap.</p>
@@ -253,15 +250,14 @@
   <!-- PRICING -->
   <section class="block" id="harga" aria-labelledby="hargaTitle">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <h2 id="hargaTitle">Harga sewa dan premium</h2>
         <p class="sec-sub">Bot bisa dipakai gratis dengan batas harian. Sewa membuat bot menetap di satu grup; premium menghapus limit harian untuk akun pribadi.</p>
       </div>
       <div class="price-split">
-        <div class="price-card featured">
+        <div class="price-card featured reveal">
           <div class="price-head">
             <h3>Sewa grup</h3>
-            <span class="price-tag">Mulai di sini</span>
           </div>
           <p class="price-desc">Bot menetap di satu grup selama masa sewa. Pesan <span class="inline-code mono">.sewa</span> di grup untuk mulai; pembayaran lewat QRIS.</p>
           <ul class="benefits">
@@ -275,7 +271,7 @@
           </div>
           <a class="btn btn-primary" href="https://wa.me/6288212798840?text=.sewa" target="_blank" rel="noopener">Sewa lewat bot</a>
         </div>
-        <div class="price-card">
+        <div class="price-card reveal">
           <div class="price-head">
             <h3>Premium</h3>
           </div>
@@ -299,11 +295,11 @@
   <!-- CONTACT -->
   <section class="block" id="kontak" aria-labelledby="kontakTitle">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <h2 id="kontakTitle">Kontak resmi</h2>
         <p class="sec-sub">Nomor dan kanal resmi Rimuru Assistant.</p>
       </div>
-      <div class="contact-list">
+      <div class="contact-list reveal">
         <div class="contact-row">
           <div class="contact-ico">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Z"/><path d="M8.5 7.8c.3-.7 1.3-.8 1.7-.1l.5 1c.2.4.1.9-.2 1.2l-.5.5a6.5 6.5 0 0 0 3.5 3.5l.5-.5c.3-.3.8-.4 1.2-.2l1 .5c.7.4.6 1.4-.1 1.7-2.9 1.4-8.9-4.6-7.6-7.6Z"/></svg>
@@ -361,28 +357,28 @@
   <!-- FAQ -->
   <section class="block" aria-labelledby="faqTitle">
     <div class="wrap faq-layout">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <h2 id="faqTitle">Sering ditanyakan</h2>
         <p class="sec-sub">Jawaban untuk pertanyaan yang paling sering masuk.</p>
       </div>
       <div class="faq">
-        <details class="faq-item" open>
+        <details class="faq-item reveal" open>
           <summary>Apakah bot ini gratis?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
           <p class="faq-a">Gratis dengan batas harian. Premium menghapus batas itu, membuka kirim ke Channel WhatsApp dan boost RPG. Sewa membuat bot menetap di grup. Rinciannya ada di bagian Harga.</p>
         </details>
-        <details class="faq-item">
+        <details class="faq-item reveal">
           <summary>RPG Tempest mulai dari mana?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
           <p class="faq-a">Ketik <span class="inline-code mono">.tutorial</span> di chat bot, ikuti langkah awalnya, lalu mulai dari <span class="inline-code mono">.kerja</span>. Setelah itu lanjut ke adventure, Labirin Tempest, pet, dan guild. Profil RPG dicek lewat <span class="inline-code mono">.profilerpg</span>.</p>
         </details>
-        <details class="faq-item">
+        <details class="faq-item reveal">
           <summary>Bagaimana cara sewa untuk grup?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
           <p class="faq-a">Tambahkan bot ke grup, lalu admin ketik <span class="inline-code mono">.sewa</span> dan pilih paket 7 atau 30 hari. Bot mengirim instruksi QRIS ke chat pribadi admin. Setelah owner konfirmasi pembayaran, sewa langsung aktif.</p>
         </details>
-        <details class="faq-item">
+        <details class="faq-item reveal">
           <summary>Apakah data grup saya aman?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
           <p class="faq-a">Bot cuma memproses perintah yang diketik anggota. Statistik di halaman ini total dari semua pengguna, tanpa nama, nomor, atau isi chat.</p>
         </details>
-        <details class="faq-item">
+        <details class="faq-item reveal">
           <summary>Bot tidak menjawab, harus bagaimana?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
           <p class="faq-a">Tunggu beberapa menit; biasanya antrean sedang padat. Kalau masih tidak dijawab, hubungi nomor owner di bagian kontak dan kirim screenshot perintah yang gagal.</p>
         </details>
@@ -393,9 +389,9 @@
   <!-- CTA -->
   <section class="block" aria-labelledby="ctaTitle">
     <div class="wrap">
-      <div class="cta-band" id="ctaBand">
-        <div class="cta-mark" aria-hidden="true">
-          <img src="mascot-slime.png" alt="" width="760" height="689" loading="lazy" decoding="async">
+      <div class="cta-band reveal" id="ctaBand">
+        <div class="float-tile">
+          <img class="float" src="mascot-slime.png" alt="Maskot slime Rimuru Assistant" width="760" height="689" loading="lazy" decoding="async">
         </div>
         <div>
           <h2 id="ctaTitle">Bawa Rimuru ke grup kamu</h2>
@@ -436,6 +432,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="bot.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
