@@ -10,7 +10,7 @@
   });
 
   const GROUP_LINK = "https://chat.whatsapp.com/DXPU5F2cePXEaysvcImdUy";
-  const FEATURES = 302;
+  const FEATURES = 303;
   const RPG_FEATURES = 161;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const gsap = window.gsap || null;
@@ -32,7 +32,7 @@
 
   function paintTheme(theme) {
     root.dataset.theme = theme;
-    if (themeMeta) themeMeta.setAttribute("content", theme === "light" ? "#EEF5FC" : "#0A1220");
+    if (themeMeta) themeMeta.setAttribute("content", theme === "light" ? "#EEF4FB" : "#060F1D");
     if (themeBtn) {
       const next = theme === "light" ? "gelap" : "terang";
       themeBtn.setAttribute("aria-label", "Aktifkan tema " + next);
@@ -567,6 +567,10 @@
     if (typeof d.features === "number") {
       const feat = $("heroFeatCount");
       if (feat) feat.textContent = fmt(d.features);
+      const fitur = $("fiturCount");
+      if (fitur) fitur.textContent = fmt(d.features);
+      const fiturSub = $("fiturCountSub");
+      if (fiturSub) fiturSub.textContent = fmt(d.features);
     }
 
     if (d.updated_at) {
@@ -642,7 +646,7 @@
   const retryBtn = $("statsRetry");
   if (retryBtn) retryBtn.addEventListener("click", loadStats);
 
-  /* ---------- feature catalog (all 302 commands from bot) ---------- */
+  /* ---------- feature catalog (all 303 commands from bot) ---------- */
 
   const featSearch = $("featSearch");
   const catalog = $("featureCatalog");

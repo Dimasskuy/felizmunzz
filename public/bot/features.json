@@ -910,6 +910,13 @@
     "premium": false
   },
   {
+    "name": "jadibot",
+    "category": "general",
+    "description": "Kelola jadibot (bot kedua) lewat kode pairing",
+    "limit": 0,
+    "premium": false
+  },
+  {
     "name": "jadwalsholat",
     "category": "islami",
     "description": "Lihat jadwal sholat kota di Indonesia",
