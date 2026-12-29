@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-29T09:34:19+07:00",
-  "total_hits": 16085,
+  "updated_at": "2026-12-29T09:49:55+07:00",
+  "total_hits": 16086,
   "users": 939,
   "groups": 22,
-  "active_groups": 2,
-  "hits_today": 54,
+  "active_groups": null,
+  "hits_today": 55,
   "success_pct": 97.4,
   "features": 304,
   "top_features": [
@@ -66,7 +66,7 @@
     },
     {
       "label": "Sel",
-      "hits": 54
+      "hits": 55
     }
   ]
 }
