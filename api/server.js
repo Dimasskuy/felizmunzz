@@ -39,4 +39,9 @@ app.get('/chat', (req, res) => {
     res.sendFile(path.join(__dirname, '../public/chat.html'));
 });
 
+// Serve portfolio page for the /home route
+app.get(['/home', '/home/'], (req, res) => {
+    res.sendFile(path.join(__dirname, '../public/home.html'));
+});
+
 module.exports = app;
