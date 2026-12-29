@@ -1,18 +1,20 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DimasAjaa | Portfolio</title>
 
-    <meta name="description" content="Portfolio DimasAjaa — WhatsApp Bot Developer & Content Creator. Rimuru Assistant, Chat AI, channel & grup WhatsApp, dan semua sosial media dalam satu halaman.">
-    <meta name="theme-color" content="#0b1211" id="meta-theme-color">
+    <!-- SEO & Meta Tags -->
+    <meta name="description" content="Portfolio DimasAjaa - WhatsApp Bot Developer & Content Creator. Chat dengan AI, gabung channel & grup WhatsApp, dan temukan semua sosial media dalam satu tempat.">
+    <meta name="theme-color" content="#050510" id="meta-theme-color">
     <meta property="og:title" content="DimasAjaa | Portfolio">
-    <meta property="og:description" content="WhatsApp Bot Developer & Content Creator. Bot Rimuru, Chat AI, channel & grup WhatsApp, sosial media.">
+    <meta property="og:description" content="Portfolio WhatsApp Bot Developer & Content Creator. Chat AI, channel & grup WhatsApp, dan sosial media dalam satu tempat.">
     <meta property="og:image" content="https://i.ibb.co.com/7xfZyYpS/IMG-20260310-094735-1.jpg">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary">
 
+    <!-- Theme init before paint (no FOUC), prefers-color-scheme default -->
     <script>
         (function () {
             try {
@@ -20,8 +22,7 @@
                 var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
                 document.documentElement.setAttribute('data-theme', theme);
                 var meta = document.getElementById('meta-theme-color');
-                if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1211' : '#f1ece1');
-                document.documentElement.className = 'js';
+                if (meta) meta.setAttribute('content', theme === 'dark' ? '#050510' : '#eef2fd');
             } catch (e) {
                 document.documentElement.setAttribute('data-theme', 'dark');
             }
@@ -30,283 +31,281 @@
 
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="preload" href="/fonts/instrument-serif-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/bot/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/bot/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/bot/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <!-- Inline SVG sprite (no CDN needed) -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <defs>
-            <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></symbol>
-            <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
-            <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
-            <symbol id="i-msg-circle" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
-            <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-            <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></symbol>
-            <symbol id="i-msg-square" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
-            <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
-            <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-1.92 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></symbol>
-            <symbol id="i-terminal" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></symbol>
-            <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="13" r=".5" fill="currentColor"/><circle cx="15" cy="13" r=".5" fill="currentColor"/><path d="M9 17h6"/></symbol>
-            <symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
-            <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="8 7 17 7 17 16"/></symbol>
-            <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></symbol>
-            <symbol id="i-chart" viewBox="0 0 24 24"><line x1="4" y1="20" x2="4" y2="12"/><line x1="10" y1="20" x2="10" y2="6"/><line x1="16" y1="20" x2="16" y2="10"/><line x1="22" y1="20" x2="22" y2="4"/></symbol>
-            <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
-            <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+            <symbol id="i-share" viewBox="0 0 24 24">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </symbol>
+            <symbol id="i-sun" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </symbol>
+            <symbol id="i-moon" viewBox="0 0 24 24">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </symbol>
+            <symbol id="i-msg-circle" viewBox="0 0 24 24">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </symbol>
+            <symbol id="i-users" viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </symbol>
+            <symbol id="i-cpu" viewBox="0 0 24 24">
+                <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+                <line x1="9" y1="1" x2="9" y2="4"></line>
+                <line x1="15" y1="1" x2="15" y2="4"></line>
+                <line x1="9" y1="20" x2="9" y2="23"></line>
+                <line x1="15" y1="20" x2="15" y2="23"></line>
+                <line x1="20" y1="9" x2="23" y2="9"></line>
+                <line x1="20" y1="14" x2="23" y2="14"></line>
+                <line x1="1" y1="9" x2="4" y2="9"></line>
+                <line x1="1" y1="14" x2="4" y2="14"></line>
+            </symbol>
+            <symbol id="i-msg-square" viewBox="0 0 24 24">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </symbol>
+            <symbol id="i-github" viewBox="0 0 24 24">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+            </symbol>
+            <symbol id="i-youtube" viewBox="0 0 24 24">
+                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-1.92 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path>
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+            </symbol>
+            <symbol id="i-terminal" viewBox="0 0 24 24">
+                <polyline points="4 17 10 11 4 5"></polyline>
+                <line x1="12" y1="19" x2="20" y2="19"></line>
+            </symbol>
+            <symbol id="i-bot" viewBox="0 0 24 24">
+                <rect x="4" y="8" width="16" height="12" rx="2"></rect>
+                <path d="M12 8V4"></path>
+                <circle cx="12" cy="3" r="1"></circle>
+                <circle cx="9" cy="13" r="0.5" fill="currentColor"></circle>
+                <circle cx="15" cy="13" r="0.5" fill="currentColor"></circle>
+                <path d="M9 17h6"></path>
+            </symbol>
+            <symbol id="i-arrow-right" viewBox="0 0 24 24">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+            </symbol>
         </defs>
     </svg>
 
-    <div class="grain" aria-hidden="true"></div>
-    <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+    <!-- Toast -->
     <div id="toast" role="status" aria-live="polite"></div>
 
-    <header class="topbar">
-        <a class="brand" href="#atas" aria-label="Ke atas">DA<span>.</span></a>
-        <div class="clock">
-            <span id="time" aria-hidden="true">--:--:--</span>
-            <span id="date" class="clock-date">WIB</span>
-        </div>
-        <div class="acts">
-            <button id="share-button" class="action-btn" aria-label="Bagikan halaman">
-                <svg class="icon"><use href="#i-share"/></svg>
-            </button>
-            <button id="theme-toggle" class="action-btn" aria-label="Ganti tema">
-                <svg class="icon icon-sun"><use href="#i-sun"/></svg>
-                <svg class="icon icon-moon"><use href="#i-moon"/></svg>
-            </button>
-        </div>
-    </header>
+    <button id="share-button" class="action-btn" aria-label="Bagikan halaman">
+        <svg class="icon"><use href="#i-share"></use></svg>
+    </button>
 
-    <main>
-        <section id="atas" class="hero">
-            <div class="hero-copy">
-                <p class="eyebrow reveal">
-                    <span class="dot" id="status-dot"></span>
-                    <span id="status-line">Portofolio · WhatsApp Bot Developer</span>
-                </p>
+    <button id="theme-toggle" class="action-btn" aria-label="Ganti tema">
+        <svg class="icon icon-sun"><use href="#i-sun"></use></svg>
+        <svg class="icon icon-moon"><use href="#i-moon"></use></svg>
+    </button>
 
-                <h1 class="hero-name">
-                    <span class="reveal" style="--d:.05s">Dimas</span>
-                    <em class="reveal" style="--d:.12s">Ajaa.</em>
-                </h1>
-
-                <p class="typing reveal" style="--d:.2s">
-                    <span id="typing-text">WhatsApp Bot Developer</span><span class="caret" aria-hidden="true"></span>
-                </p>
-
-                <p class="bio reveal" style="--d:.26s">
-                    Bikin bot WhatsApp <b>Rimuru Assistant</b>, situs, dan alat kecil yang dipakai
-                    orang tiap hari. Suka hal yang cepat, ringan, dan rapi.
-                </p>
-
-                <div class="cta reveal" style="--d:.32s">
-                    <a class="btn btn-solid" href="/bot/">
-                        <svg class="icon"><use href="#i-bot"/></svg>
-                        Coba Rimuru
-                    </a>
-                    <a class="btn btn-ghost" href="/chat">
-                        Chat AI
-                        <svg class="icon"><use href="#i-arrow-right"/></svg>
-                    </a>
-                </div>
-
-                <ul class="chips reveal" style="--d:.38s" aria-label="Command paling sering dipakai">
-                    <li><code>.tiktok</code><span data-hits="tiktok">2.481</span></li>
-                    <li><code>.sticker</code><span data-hits="sticker">1.697</span></li>
-                    <li><code>.tebakbendera</code><span data-hits="tebakbendera">1.079</span></li>
-                </ul>
-            </div>
-
-            <div class="scene reveal" style="--d:.24s" id="scene">
-                <div class="lanyard" aria-hidden="true"><span></span></div>
-                <div class="idcard" id="idcard">
-                    <div class="idcard-top">
-                        <span class="mono">PORTFOLIO / 2026</span>
-                        <span class="mono live" id="card-live">● online</span>
-                    </div>
-                    <div class="idcard-main">
-                        <img class="idcard-photo" src="avatar.jpg" alt="Foto Dimas Ajaa" width="88" height="88" decoding="async"
-                             data-fb="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='176'%3E%3Crect width='176' height='176' rx='24' fill='%230d7a6f'/%3E%3Ctext x='88' y='112' font-family='Georgia,serif' font-size='64' fill='%23f1ece1' text-anchor='middle'%3EDA%3C/text%3E%3C/svg%3E"
-                             onerror="this.onerror=null;this.src=this.dataset.fb">
-                        <div class="idcard-info">
-                            <strong>Dimas Ajaa</strong>
-                            <span>WhatsApp Bot Developer</span>
-                            <span class="mono dim">Rimuru Assistant · <b data-stat="features">303</b> fitur</span>
-                        </div>
-                    </div>
-                    <div class="idcard-chart" aria-hidden="true" id="card-chart">
-                        <i style="--h:.62"></i><i style="--h:.44"></i><i style="--h:.5"></i><i style="--h:.58"></i><i style="--h:.57"></i><i style="--h:.76"></i><i style="--h:.12"></i>
-                    </div>
-                    <div class="idcard-foot mono">
-                        <span>felizmunzz.vercel.app</span>
-                        <span id="card-hits">15.996 hits</span>
-                    </div>
-                    <img class="charm" id="charm" src="slime.webp" alt="" width="72" height="72" aria-hidden="true">
-                </div>
-            </div>
-        </section>
-
-        <div class="marquee" aria-hidden="true">
-            <div class="marquee-track">
-                <span>Bot WhatsApp</span><i>✳</i><span>Web</span><i>✳</i><span>Otomasi</span><i>✳</i><span>Stiker</span><i>✳</i><span>Unduhan</span><i>✳</i><span>Game Kecil</span><i>✳</i>
-                <span>Bot WhatsApp</span><i>✳</i><span>Web</span><i>✳</i><span>Otomasi</span><i>✳</i><span>Stiker</span><i>✳</i><span>Unduhan</span><i>✳</i><span>Game Kecil</span><i>✳</i>
-            </div>
+    <div id="content-wrapper">
+        <div id="clock-container" class="reveal" style="--d:0s">
+            <div id="time" aria-hidden="true"></div>
+            <div id="date"></div>
         </div>
 
-        <section id="statistik" class="block">
-            <div class="block-head">
-                <h2 class="reveal"><span class="num-mono">01</span> Angka <em>bot-nya</em></h2>
-                <p class="reveal" style="--d:.06s">Data live dari <a href="/bot/">Rimuru Assistant</a>, diperbarui tiap 5 menit. Tidak ada angka karangan.</p>
+        <main id="container" class="reveal" style="--d:.08s">
+            <div id="profile">
+                <img src="avatar.jpg" alt="Foto Profil DimasAjaa" loading="eager" width="96" height="96" decoding="async" data-fb="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Crect width='192' height='192' rx='96' fill='%231e293b'/%3E%3Ctext x='96' y='122' font-family='Inter,Arial,sans-serif' font-size='72' font-weight='600' text-anchor='middle' fill='%23f2f5ff'%3EDA%3C/text%3E%3C/svg%3E" onerror="this.onerror=null;this.src=this.dataset.fb">
             </div>
 
-            <div class="ledger">
-                <div class="ledger-item reveal"><b data-stat="features">303</b><span>command aktif</span></div>
-                <div class="ledger-item reveal" style="--d:.05s"><b data-stat="users">936</b><span>pengguna</span></div>
-                <div class="ledger-item reveal" style="--d:.1s"><b data-stat="total_hits">15.996</b><span>total perintah</span></div>
-                <div class="ledger-item reveal" style="--d:.15s"><b data-stat="success_pct">97,4%</b><span>berhasil</span></div>
-            </div>
+            <h1 id="name">DimasAjaa</h1>
+            <p id="tagline"><span id="typing-text"></span><span id="typing-cursor">|</span></p>
 
-            <div class="week reveal" style="--d:.1s">
-                <div class="week-head mono"><span>7 hari terakhir</span><span id="week-total">844 perintah</span></div>
-                <div class="week-bars" id="week-bars">
-                    <div class="bar" style="--h:.84"><span class="bar-fill"></span><em>Sel</em><b>145</b></div>
-                    <div class="bar" style="--h:.58"><span class="bar-fill"></span><em>Rab</em><b>101</b></div>
-                    <div class="bar" style="--h:.65"><span class="bar-fill"></span><em>Kam</em><b>113</b></div>
-                    <div class="bar" style="--h:.77"><span class="bar-fill"></span><em>Jum</em><b>133</b></div>
-                    <div class="bar" style="--h:.76"><span class="bar-fill"></span><em>Sab</em><b>131</b></div>
-                    <div class="bar" style="--h:1"><span class="bar-fill"></span><em>Min</em><b>173</b></div>
-                    <div class="bar" style="--h:.16"><span class="bar-fill"></span><em>Sen</em><b>28</b></div>
-                </div>
-            </div>
-        </section>
+            <a class="link-card link-card-bot reveal" style="--d:.16s" href="/bot/">
+                <span class="link-icon link-icon-wa"><svg class="icon"><use href="#i-bot"></use></svg></span>
+                <span class="link-label">Web Bot Rimuru<span class="link-sub"><span class="status-dot"></span><span id="bot-status">Lihat fitur &amp; statistik bot</span></span></span>
+                <svg class="icon link-arrow"><use href="#i-arrow-right"></use></svg>
+            </a>
 
-        <section id="karya" class="block">
-            <div class="block-head">
-                <h2 class="reveal"><span class="num-mono">02</span> Yang pernah <em>dibangun</em></h2>
-                <p class="reveal" style="--d:.06s">Sebagian besar masih hidup dan bisa dicoba sekarang.</p>
-            </div>
+            <a class="link-card reveal" style="--d:.22s" href="https://whatsapp.com/channel/0029VaCvaNgBPzjcfrTixA1U" target="_blank" rel="noopener">
+                <span class="link-icon"><svg class="icon"><use href="#i-msg-circle"></use></svg></span>
+                <span class="link-label">WhatsApp Channel<span class="link-sub">Update &amp; info terbaru</span></span>
+                <svg class="icon link-arrow"><use href="#i-arrow-right"></use></svg>
+            </a>
 
-            <div class="bento">
-                <a class="bento-card feat reveal" href="/bot/">
-                    <div class="bento-top">
-                        <span class="tag">Proyek utama</span>
-                        <svg class="icon go"><use href="#i-arrow-up-right"/></svg>
-                    </div>
-                    <h3>Rimuru Assistant</h3>
-                    <p>Bot WhatsApp dengan <b>300+ command</b>: unduhan, stiker, game RPG, alat grup, sampai AI. Satu bot buat semua chat.</p>
-                    <div class="bento-chart" aria-hidden="true">
-                        <i style="--h:.3"></i><i style="--h:.45"></i><i style="--h:.4"></i><i style="--h:.6"></i><i style="--h:.55"></i><i style="--h:.75"></i><i style="--h:.68"></i><i style="--h:.9"></i><i style="--h:.8"></i><i style="--h:1"></i>
-                    </div>
-                    <span class="bento-meta mono">Node.js · Baileys · SQLite</span>
+            <a class="link-card reveal" style="--d:.28s" href="https://chat.whatsapp.com/DXPU5F2cePXEaysvcImdUy" target="_blank" rel="noopener">
+                <span class="link-icon"><svg class="icon"><use href="#i-users"></use></svg></span>
+                <span class="link-label">Grup Bot WhatsApp<span class="link-sub">Gabung komunitas &amp; coba bot</span></span>
+                <svg class="icon link-arrow"><use href="#i-arrow-right"></use></svg>
+            </a>
+
+            <a class="link-card reveal" style="--d:.34s" href="/chat">
+                <span class="link-icon"><svg class="icon"><use href="#i-cpu"></use></svg></span>
+                <span class="link-label">Chat AI<span class="link-sub">Ngobrol langsung dengan asisten AI</span></span>
+                <svg class="icon link-arrow"><use href="#i-arrow-right"></use></svg>
+            </a>
+
+            <div id="social-grid">
+                <a class="social-item reveal" style="--d:.40s" href="https://wa.me/6282257529886" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
+                    <svg class="icon"><use href="#i-msg-square"></use></svg>
                 </a>
-
-                <a class="bento-card reveal" style="--d:.06s" href="/chat">
-                    <div class="bento-top"><span class="tag">Web</span><svg class="icon go"><use href="#i-arrow-up-right"/></svg></div>
-                    <h3>Chat AI</h3>
-                    <p>Ngobrol langsung sama asisten AI di browser, tanpa install.</p>
-                    <span class="bento-meta mono">felizmunzz.vercel.app/chat</span>
+                <a class="social-item reveal" style="--d:.44s" href="https://github.com/dimasskuy" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+                    <svg class="icon"><use href="#i-github"></use></svg>
                 </a>
-
-                <a class="bento-card reveal" style="--d:.12s" href="https://github.com/Dimasskuy/makefun-two-player-fighting-game-20261130" target="_blank" rel="noopener">
-                    <div class="bento-top"><span class="tag">Game</span><svg class="icon go"><use href="#i-arrow-up-right"/></svg></div>
-                    <h3>Duel Senja</h3>
-                    <p>Game fighting dua pemain satu keyboard, jalan offline di browser.</p>
-                    <span class="bento-meta mono">GitHub · open source</span>
+                <a class="social-item reveal" style="--d:.48s" href="https://youtube.com/@felizmunzz?si=mvpddUdPc9TudwfP" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">
+                    <svg class="icon"><use href="#i-youtube"></use></svg>
                 </a>
-
-                <a class="bento-card reveal" style="--d:.18s" href="https://github.com/Dimasskuy/Rimuru-Assistant-Changelog" target="_blank" rel="noopener">
-                    <div class="bento-top"><span class="tag">Arsip</span><svg class="icon go"><use href="#i-arrow-up-right"/></svg></div>
-                    <h3>Changelog Rimuru</h3>
-                    <p>Catatan tiap rilis bot, dari versi awal sampai sekarang.</p>
-                    <span class="bento-meta mono">GitHub Pages</span>
-                </a>
-
-                <a class="bento-card reveal" style="--d:.24s" href="https://github.com/Dimasskuy/makefun-physics-sandbox-20261129" target="_blank" rel="noopener">
-                    <div class="bento-top"><span class="tag">Eksperimen</span><svg class="icon go"><use href="#i-arrow-up-right"/></svg></div>
-                    <h3>Tumbleworks</h3>
-                    <p>Sandbox fisika: tumpuk, jatuhkan, hancurkan.</p>
-                    <span class="bento-meta mono">GitHub · open source</span>
+                <a class="social-item reveal" style="--d:.52s" href="https://replit.com/@dimaszkuy" target="_blank" rel="noopener" title="Replit" aria-label="Replit">
+                    <svg class="icon"><use href="#i-terminal"></use></svg>
                 </a>
             </div>
-        </section>
+        </main>
 
-        <section id="tumpukan" class="block">
-            <div class="block-head">
-                <h2 class="reveal"><span class="num-mono">03</span> Yang <em>dipakai</em></h2>
-                <p class="reveal" style="--d:.06s">Alat sehari-hari. Bukan daftar panjang biar kelihatan sibuk.</p>
-            </div>
-            <ul class="stack reveal">
-                <li>Node.js</li><li>Baileys</li><li>SQLite</li><li>Express</li><li>Vanilla JS</li><li>CSS</li><li>Python</li><li>Linux</li><li>Git</li>
-            </ul>
-        </section>
-
-        <section id="jejak" class="block">
-            <div class="block-head">
-                <h2 class="reveal"><span class="num-mono">04</span> Nyari <em>gue</em> di mana?</h2>
-                <p class="reveal" style="--d:.06s">Semua pintu masuk, satu tempat.</p>
-            </div>
-
-            <div class="index">
-                <a class="row reveal" href="https://whatsapp.com/channel/0029VaCvaNgBPzjcfrTixA1U" target="_blank" rel="noopener">
-                    <span class="row-num mono">01</span>
-                    <span class="row-label">WhatsApp Channel</span>
-                    <span class="row-sub">Update &amp; info terbaru</span>
-                    <span class="row-ico"><svg class="icon"><use href="#i-msg-circle"/></svg></span>
-                </a>
-                <a class="row reveal" style="--d:.04s" href="https://chat.whatsapp.com/DXPU5F2cePXEaysvcImdUy" target="_blank" rel="noopener">
-                    <span class="row-num mono">02</span>
-                    <span class="row-label">Grup Bot</span>
-                    <span class="row-sub">Komunitas &amp; coba bot</span>
-                    <span class="row-ico"><svg class="icon"><use href="#i-users"/></svg></span>
-                </a>
-                <a class="row reveal" style="--d:.08s" href="https://youtube.com/@felizmunzz?si=mvpddUdPc9TudwfP" target="_blank" rel="noopener">
-                    <span class="row-num mono">03</span>
-                    <span class="row-label">YouTube</span>
-                    <span class="row-sub">@felizmunzz</span>
-                    <span class="row-ico"><svg class="icon"><use href="#i-youtube"/></svg></span>
-                </a>
-                <a class="row reveal" style="--d:.12s" href="https://github.com/dimasskuy" target="_blank" rel="noopener">
-                    <span class="row-num mono">04</span>
-                    <span class="row-label">GitHub</span>
-                    <span class="row-sub">Kode terbuka</span>
-                    <span class="row-ico"><svg class="icon"><use href="#i-github"/></svg></span>
-                </a>
-                <a class="row reveal" style="--d:.16s" href="https://replit.com/@dimaszkuy" target="_blank" rel="noopener">
-                    <span class="row-num mono">05</span>
-                    <span class="row-label">Replit</span>
-                    <span class="row-sub">Eksperimen cepat</span>
-                    <span class="row-ico"><svg class="icon"><use href="#i-terminal"/></svg></span>
-                </a>
-                <a class="row reveal" style="--d:.2s" href="https://wa.me/6282257529886" target="_blank" rel="noopener">
-                    <span class="row-num mono">06</span>
-                    <span class="row-label">WhatsApp</span>
-                    <span class="row-sub">Ngobrol langsung</span>
-                    <span class="row-ico"><svg class="icon"><use href="#i-msg-square"/></svg></span>
-                </a>
-            </div>
-        </section>
-
-        <footer class="foot">
-            <p class="foot-name">Dimas Ajaa</p>
-            <div class="foot-meta mono">
-                <span>&copy; 2026 DimasAjaa</span>
-                <a href="/bot/">Bot</a>
-                <a href="/chat">Chat AI</a>
-                <a href="#atas">Ke atas ↑</a>
-            </div>
+        <footer id="footer" class="reveal" style="--d:.56s">
+            <p>&copy; 2026 DimasAjaa. Semua hak dilindungi</p>
         </footer>
-    </main>
+    </div>
 
-    <nav class="dock" aria-label="Navigasi halaman">
-        <span class="lens" id="lens" aria-hidden="true"></span>
-        <a href="#atas" class="dock-item is-active" data-target="atas"><svg class="icon"><use href="#i-home"/></svg><span>Beranda</span></a>
-        <a href="#statistik" class="dock-item" data-target="statistik"><svg class="icon"><use href="#i-chart"/></svg><span>Statistik</span></a>
-        <a href="#karya" class="dock-item" data-target="karya"><svg class="icon"><use href="#i-grid"/></svg><span>Karya</span></a>
-        <a href="#jejak" class="dock-item" data-target="jejak"><svg class="icon"><use href="#i-link"/></svg><span>Jejak</span></a>
-    </nav>
+    <script>
+        'use strict';
 
-    <script src="home.js" defer></script>
+        var REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* ===== Clock ===== */
+        function updateClock() {
+            var now = new Date();
+            var time = [now.getHours(), now.getMinutes(), now.getSeconds()]
+                .map(function (n) { return String(n).padStart(2, '0'); })
+                .join(':');
+            var hari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            var bulan = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            var timeEl = document.getElementById('time');
+            var dateEl = document.getElementById('date');
+            if (timeEl) timeEl.textContent = time;
+            if (dateEl) dateEl.textContent = hari[now.getDay()] + ', ' + now.getDate() + ' ' + bulan[now.getMonth()] + ' ' + now.getFullYear();
+        }
+        setInterval(function () {
+            if (!document.hidden) updateClock();
+        }, 1000);
+        updateClock();
+
+        /* ===== Typing effect ===== */
+        (function initTyping() {
+            var taglines = ['WhatsApp Bot Developer', 'Content Creator', 'Web & Automation Builder'];
+            var el = document.getElementById('typing-text');
+            if (REDUCED_MOTION) {
+                el.textContent = taglines[0];
+                return;
+            }
+            var tagIndex = 0, charIndex = 0, deleting = false;
+            function tick() {
+                var current = taglines[tagIndex];
+                if (deleting) {
+                    charIndex--;
+                    el.textContent = current.substring(0, charIndex);
+                } else {
+                    charIndex++;
+                    el.textContent = current.substring(0, charIndex);
+                }
+                var speed = deleting ? 45 : 90;
+                if (!deleting && charIndex === current.length) {
+                    speed = 2000;
+                    deleting = true;
+                } else if (deleting && charIndex === 0) {
+                    deleting = false;
+                    tagIndex = (tagIndex + 1) % taglines.length;
+                    speed = 420;
+                }
+                setTimeout(tick, speed);
+            }
+            tick();
+        })();
+
+        /* ===== Theme toggle + icon pop + theme-color sync ===== */
+        var themeBtn = document.getElementById('theme-toggle');
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            try { localStorage.setItem('theme', theme); } catch (e) {}
+            var meta = document.getElementById('meta-theme-color');
+            if (meta) meta.setAttribute('content', theme === 'dark' ? '#050510' : '#eef2fd');
+        }
+
+        themeBtn.addEventListener('click', function () {
+            var current = document.documentElement.getAttribute('data-theme');
+            setTheme(current === 'dark' ? 'light' : 'dark');
+            themeBtn.classList.remove('icon-pop');
+            void themeBtn.offsetWidth;
+            themeBtn.classList.add('icon-pop');
+        });
+
+        /* ===== Toast ===== */
+        var toastTimer = null;
+        function toast(msg) {
+            var t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2400);
+        }
+
+        /* ===== Share (toast fallback, no alert) ===== */
+        function copyLink(data) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(data.text + '\n' + data.url)
+                    .then(function () { toast('Link disalin ke clipboard'); })
+                    .catch(function () { toast('Gagal menyalin link'); });
+            } else {
+                toast('Bagikan manual: ' + data.url);
+            }
+        }
+        document.getElementById('share-button').addEventListener('click', function () {
+            var data = {
+                title: document.title,
+                text: 'Kunjungi portfolio DimasAjaa — WhatsApp Bot Developer & Content Creator',
+                url: window.location.href
+            };
+            if (navigator.share) {
+                navigator.share(data).catch(function (err) {
+                    if (err && err.name !== 'AbortError') copyLink(data);
+                });
+            } else {
+                copyLink(data);
+            }
+        });
+
+    </script>
+    <script>
+        /* Status bot dari statistik yang sama dengan halaman /bot */
+        fetch('/bot/stats.json', { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) {
+                if (!d || !d.updated_at) return;
+                var el = document.getElementById('bot-status');
+                if (!el) return;
+                var dt = new Date(d.updated_at);
+                var jam = dt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace(':', '.');
+                var parts = [];
+                if (typeof d.features === 'number') parts.push(d.features + ' fitur');
+                if (typeof d.users === 'number') parts.push(d.users.toLocaleString('id-ID') + ' user');
+                parts.push('update ' + jam + ' WIB');
+                el.textContent = parts.join(' · ');
+            })
+            .catch(function () {});
+    </script>
 </body>
 </html>
