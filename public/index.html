@@ -7,7 +7,7 @@
 
     <!-- SEO & Meta Tags -->
     <meta name="description" content="Portfolio DimasAjaa - WhatsApp Bot Developer & Content Creator. Chat dengan AI, gabung channel & grup WhatsApp, dan temukan semua sosial media dalam satu tempat.">
-    <meta name="theme-color" content="#0B1511" id="meta-theme-color">
+    <meta name="theme-color" content="#050510" id="meta-theme-color">
     <meta property="og:title" content="DimasAjaa | Portfolio">
     <meta property="og:description" content="Portfolio WhatsApp Bot Developer & Content Creator. Chat AI, channel & grup WhatsApp, dan sosial media dalam satu tempat.">
     <meta property="og:image" content="https://i.ibb.co.com/7xfZyYpS/IMG-20260310-094735-1.jpg">
@@ -22,16 +22,14 @@
                 var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
                 document.documentElement.setAttribute('data-theme', theme);
                 var meta = document.getElementById('meta-theme-color');
-                if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B1511' : '#EEF1E6');
+                if (meta) meta.setAttribute('content', theme === 'dark' ? '#050510' : '#eef2fd');
             } catch (e) {
                 document.documentElement.setAttribute('data-theme', 'dark');
             }
         })();
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+    <link rel="preload" href="/bot/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/bot/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -110,18 +108,14 @@
         </defs>
     </svg>
 
-    <!-- Custom cursor (pointer:fine only) -->
-    <div id="cursor-dot" aria-hidden="true"></div>
-    <div id="cursor-ring" aria-hidden="true"></div>
-
     <!-- Toast -->
     <div id="toast" role="status" aria-live="polite"></div>
 
-    <button id="share-button" class="action-btn magnetic" aria-label="Bagikan halaman">
+    <button id="share-button" class="action-btn" aria-label="Bagikan halaman">
         <svg class="icon"><use href="#i-share"></use></svg>
     </button>
 
-    <button id="theme-toggle" class="action-btn magnetic" aria-label="Ganti tema">
+    <button id="theme-toggle" class="action-btn" aria-label="Ganti tema">
         <svg class="icon icon-sun"><use href="#i-sun"></use></svg>
         <svg class="icon icon-moon"><use href="#i-moon"></use></svg>
     </button>
@@ -165,16 +159,16 @@
             </a>
 
             <div id="social-grid">
-                <a class="social-item magnetic reveal" style="--d:.40s" href="https://wa.me/6282257529886" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
+                <a class="social-item reveal" style="--d:.40s" href="https://wa.me/6282257529886" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
                     <svg class="icon"><use href="#i-msg-square"></use></svg>
                 </a>
-                <a class="social-item magnetic reveal" style="--d:.44s" href="https://github.com/dimasskuy" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+                <a class="social-item reveal" style="--d:.44s" href="https://github.com/dimasskuy" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
                     <svg class="icon"><use href="#i-github"></use></svg>
                 </a>
-                <a class="social-item magnetic reveal" style="--d:.48s" href="https://youtube.com/@felizmunzz?si=mvpddUdPc9TudwfP" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">
+                <a class="social-item reveal" style="--d:.48s" href="https://youtube.com/@felizmunzz?si=mvpddUdPc9TudwfP" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">
                     <svg class="icon"><use href="#i-youtube"></use></svg>
                 </a>
-                <a class="social-item magnetic reveal" style="--d:.52s" href="https://replit.com/@dimaszkuy" target="_blank" rel="noopener" title="Replit" aria-label="Replit">
+                <a class="social-item reveal" style="--d:.52s" href="https://replit.com/@dimaszkuy" target="_blank" rel="noopener" title="Replit" aria-label="Replit">
                     <svg class="icon"><use href="#i-terminal"></use></svg>
                 </a>
             </div>
@@ -188,121 +182,7 @@
     <script>
         'use strict';
 
-        var FINE_POINTER = window.matchMedia('(pointer: fine)').matches;
         var REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        /* ===== Custom cursor: dot follows instantly, ring lerps behind ===== */
-        (function initCursor() {
-            if (!FINE_POINTER || REDUCED_MOTION) return;
-            var dot = document.getElementById('cursor-dot');
-            var ring = document.getElementById('cursor-ring');
-
-            var mx = window.innerWidth / 2, my = window.innerHeight / 2;
-            var rx = mx, ry = my;
-            var scale = 1, targetScale = 1;
-            var hovering = false;
-            var running = false;
-
-            function kick() {
-                if (running) return;
-                running = true;
-                requestAnimationFrame(loop);
-            }
-
-            document.addEventListener('mousemove', function (e) {
-                mx = e.clientX;
-                my = e.clientY;
-                if (!document.body.classList.contains('cursor-live')) {
-                    document.body.classList.add('has-cursor', 'cursor-live');
-                }
-                kick();
-            }, { passive: true });
-
-            document.addEventListener('mousedown', function () { targetScale = 0.78; kick(); });
-            document.addEventListener('mouseup', function () { targetScale = hovering ? 1.45 : 1; kick(); });
-
-            document.addEventListener('mouseover', function (e) {
-                if (e.target.closest && e.target.closest('a, button, input')) {
-                    hovering = true;
-                    targetScale = 1.45;
-                    kick();
-                }
-            });
-            document.addEventListener('mouseout', function (e) {
-                var link = e.target.closest ? e.target.closest('a, button, input') : null;
-                if (link && !(e.relatedTarget && link.contains(e.relatedTarget))) {
-                    hovering = false;
-                    targetScale = 1;
-                    kick();
-                }
-            });
-
-            function loop() {
-                rx += (mx - rx) * 0.18;
-                ry += (my - ry) * 0.18;
-                scale += (targetScale - scale) * 0.25;
-                /* Settle: stop the frame loop once nothing visibly moves, restart on input */
-                if (Math.abs(mx - rx) < 0.3 && Math.abs(my - ry) < 0.3 && Math.abs(targetScale - scale) < 0.004) {
-                    rx = mx;
-                    ry = my;
-                    scale = targetScale;
-                    running = false;
-                }
-                dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0) translate(-50%,-50%)';
-                ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0) translate(-50%,-50%) scale(' + scale + ')';
-                if (running) requestAnimationFrame(loop);
-            }
-        })();
-
-        /* ===== Subtle 3D Tilt on main card (desktop only, GPU transform only) ===== */
-        (function initTilt() {
-            if (!FINE_POINTER || REDUCED_MOTION) return;
-            var card = document.getElementById('container');
-            if (!card) return;
-            var maxTilt = 3.2;
-            var frame = 0, nextX = '0', nextY = '0';
-
-            card.addEventListener('pointerenter', function () {
-                card.classList.add('is-tilting');
-            });
-
-            card.addEventListener('pointermove', function (e) {
-                var r = card.getBoundingClientRect();
-                var px = (e.clientX - r.left) / r.width - 0.5;
-                var py = (e.clientY - r.top) / r.height - 0.5;
-                nextX = (-py * maxTilt * 2).toFixed(2);
-                nextY = (px * maxTilt * 2).toFixed(2);
-                if (frame) return;
-                frame = requestAnimationFrame(function () {
-                    frame = 0;
-                    card.style.transform = 'perspective(900px) rotateX(' + nextX + 'deg) rotateY(' + nextY + 'deg)';
-                });
-            });
-
-            card.addEventListener('pointerleave', function () {
-                card.classList.remove('is-tilting');
-                card.style.transform = '';
-            });
-        })();
-
-        /* ===== Light Magnetic Pull on icon buttons (desktop only) ===== */
-        (function initMagnetic() {
-            if (!FINE_POINTER || REDUCED_MOTION) return;
-            var strength = 4;
-            document.querySelectorAll('.magnetic').forEach(function (el) {
-                el.addEventListener('pointermove', function (e) {
-                    var r = el.getBoundingClientRect();
-                    var dx = ((e.clientX - r.left) / r.width - 0.5) * strength * 2;
-                    var dy = ((e.clientY - r.top) / r.height - 0.5) * strength * 2;
-                    el.style.setProperty('--mag-x', dx.toFixed(1) + 'px');
-                    el.style.setProperty('--mag-y', dy.toFixed(1) + 'px');
-                });
-                el.addEventListener('pointerleave', function () {
-                    el.style.setProperty('--mag-x', '0px');
-                    el.style.setProperty('--mag-y', '0px');
-                });
-            });
-        })();
 
         /* ===== Clock ===== */
         function updateClock() {
@@ -360,7 +240,7 @@
             document.documentElement.setAttribute('data-theme', theme);
             try { localStorage.setItem('theme', theme); } catch (e) {}
             var meta = document.getElementById('meta-theme-color');
-            if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B1511' : '#EEF1E6');
+            if (meta) meta.setAttribute('content', theme === 'dark' ? '#050510' : '#eef2fd');
         }
 
         themeBtn.addEventListener('click', function () {
@@ -406,16 +286,6 @@
             }
         });
 
-        /* ===== Pointer spotlight on link cards ===== */
-        document.querySelectorAll('.link-card').forEach(function (card) {
-            if (FINE_POINTER && !REDUCED_MOTION) {
-                card.addEventListener('pointermove', function (e) {
-                    var r = card.getBoundingClientRect();
-                    card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
-                    card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
-                });
-            }
-        });
     </script>
     <script>
         /* Status bot dari statistik yang sama dengan halaman /bot */
@@ -431,7 +301,7 @@
                 if (typeof d.features === 'number') parts.push(d.features + ' fitur');
                 if (typeof d.users === 'number') parts.push(d.users.toLocaleString('id-ID') + ' user');
                 parts.push('update ' + jam + ' WIB');
-                el.textContent = parts.join(', ');
+                el.textContent = parts.join(' · ');
             })
             .catch(function () {});
     </script>
