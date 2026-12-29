@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-29T19:56:43+07:00",
-  "total_hits": 16041,
+  "updated_at": "2026-12-29T20:01:40+07:00",
+  "total_hits": 16040,
   "users": 940,
   "groups": 22,
-  "active_groups": null,
-  "hits_today": 145,
+  "active_groups": 2,
+  "hits_today": 147,
   "success_pct": 97.4,
   "features": 304,
   "top_features": [
@@ -31,7 +31,7 @@
     {
       "name": "brat",
       "label": "Stiker Brat",
-      "hits": 638
+      "hits": 636
     },
     {
       "name": "play",
@@ -66,7 +66,7 @@
     },
     {
       "label": "Sel",
-      "hits": 145
+      "hits": 147
     }
   ]
 }
