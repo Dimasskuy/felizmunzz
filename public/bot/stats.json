@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T00:42:54+07:00",
-  "total_hits": 15942,
+  "updated_at": "2026-12-31T01:42:54+07:00",
+  "total_hits": 15933,
   "users": 941,
   "groups": 22,
   "active_groups": 2,
@@ -11,7 +11,7 @@
     {
       "name": "tiktok",
       "label": "Unduh TikTok",
-      "hits": 2464
+      "hits": 2458
     },
     {
       "name": "sticker",
@@ -36,7 +36,7 @@
     {
       "name": "play",
       "label": "Putar Lagu",
-      "hits": 601
+      "hits": 600
     }
   ],
   "daily": [
