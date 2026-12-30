@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-30T21:27:54+07:00",
-  "total_hits": 15973,
+  "updated_at": "2026-12-30T21:32:53+07:00",
+  "total_hits": 15979,
   "users": 941,
   "groups": 22,
   "active_groups": 2,
-  "hits_today": 118,
-  "success_pct": 97.4,
+  "hits_today": 124,
+  "success_pct": 97.3,
   "features": 304,
   "top_features": [
     {
@@ -16,7 +16,7 @@
     {
       "name": "sticker",
       "label": "Pembuat Stiker",
-      "hits": 1671
+      "hits": 1673
     },
     {
       "name": "tebakbendera",
@@ -36,7 +36,7 @@
     {
       "name": "play",
       "label": "Putar Lagu",
-      "hits": 600
+      "hits": 601
     }
   ],
   "daily": [
@@ -66,7 +66,7 @@
     },
     {
       "label": "Rab",
-      "hits": 118
+      "hits": 124
     }
   ]
 }
