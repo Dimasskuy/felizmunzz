@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01T00:42:55+07:00",
-  "total_hits": 15767,
+  "updated_at": "2027-01-01T01:42:55+07:00",
+  "total_hits": 15761,
   "users": 941,
   "groups": 22,
   "active_groups": 2,
@@ -11,7 +11,7 @@
     {
       "name": "tiktok",
       "label": "Unduh TikTok",
-      "hits": 2452
+      "hits": 2448
     },
     {
       "name": "sticker",
