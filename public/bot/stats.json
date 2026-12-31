@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T06:42:54+07:00",
-  "total_hits": 15901,
+  "updated_at": "2026-12-31T07:42:54+07:00",
+  "total_hits": 15896,
   "users": 941,
   "groups": 22,
   "active_groups": 2,
@@ -36,7 +36,7 @@
     {
       "name": "play",
       "label": "Putar Lagu",
-      "hits": 594
+      "hits": 592
     }
   ],
   "daily": [
