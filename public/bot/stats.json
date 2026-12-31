@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-31T23:47:55+07:00",
+  "updated_at": "2027-01-01T00:02:55+07:00",
   "total_hits": 15759,
   "users": 941,
   "groups": 22,
   "active_groups": 2,
-  "hits_today": 85,
+  "hits_today": 0,
   "success_pct": 97.3,
   "features": 304,
   "top_features": [
@@ -41,10 +41,6 @@
   ],
   "daily": [
     {
-      "label": "Jum",
-      "hits": 133
-    },
-    {
       "label": "Sab",
       "hits": 131
     },
@@ -67,6 +63,10 @@
     {
       "label": "Kam",
       "hits": 85
+    },
+    {
+      "label": "Jum",
+      "hits": 0
     }
   ]
 }
