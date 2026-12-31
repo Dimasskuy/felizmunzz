@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T19:17:55+07:00",
-  "total_hits": 15826,
+  "updated_at": "2026-12-31T19:42:55+07:00",
+  "total_hits": 15808,
   "users": 941,
   "groups": 22,
   "active_groups": 2,
@@ -16,7 +16,7 @@
     {
       "name": "sticker",
       "label": "Pembuat Stiker",
-      "hits": 1649
+      "hits": 1645
     },
     {
       "name": "tebakbendera",
@@ -31,7 +31,7 @@
     {
       "name": "brat",
       "label": "Stiker Brat",
-      "hits": 616
+      "hits": 614
     },
     {
       "name": "play",
