@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T14:07:54+07:00",
-  "total_hits": 15839,
+  "updated_at": "2026-12-31T14:42:54+07:00",
+  "total_hits": 15822,
   "users": 941,
   "groups": 22,
   "active_groups": 2,
@@ -11,7 +11,7 @@
     {
       "name": "tiktok",
       "label": "Unduh TikTok",
-      "hits": 2448
+      "hits": 2445
     },
     {
       "name": "sticker",
@@ -26,7 +26,7 @@
     {
       "name": "siapakahaku",
       "label": "Siapakahaku",
-      "hits": 753
+      "hits": 750
     },
     {
       "name": "brat",
@@ -36,7 +36,7 @@
     {
       "name": "play",
       "label": "Putar Lagu",
-      "hits": 589
+      "hits": 583
     }
   ],
   "daily": [
