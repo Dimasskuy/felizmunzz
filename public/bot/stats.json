@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-31T09:42:54+07:00",
-  "total_hits": 15873,
+  "updated_at": "2026-12-31T10:32:54+07:00",
+  "total_hits": 15874,
   "users": 941,
   "groups": 22,
   "active_groups": 2,
-  "hits_today": 8,
-  "success_pct": 97.4,
+  "hits_today": 9,
+  "success_pct": 97.3,
   "features": 304,
   "top_features": [
     {
@@ -66,7 +66,7 @@
     },
     {
       "label": "Kam",
-      "hits": 8
+      "hits": 9
     }
   ]
 }
