@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-31T20:22:55+07:00",
-  "total_hits": 15818,
+  "updated_at": "2026-12-31T20:42:55+07:00",
+  "total_hits": 15791,
   "users": 941,
   "groups": 22,
   "active_groups": 2,
-  "hits_today": 68,
+  "hits_today": 69,
   "success_pct": 97.3,
   "features": 304,
   "top_features": [
@@ -16,7 +16,7 @@
     {
       "name": "sticker",
       "label": "Pembuat Stiker",
-      "hits": 1645
+      "hits": 1637
     },
     {
       "name": "tebakbendera",
@@ -66,7 +66,7 @@
     },
     {
       "label": "Kam",
-      "hits": 68
+      "hits": 69
     }
   ]
 }
