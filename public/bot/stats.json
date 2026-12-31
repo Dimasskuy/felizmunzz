@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01T05:42:55+07:00",
-  "total_hits": 15763,
+  "updated_at": "2027-01-01T06:42:55+07:00",
+  "total_hits": 15760,
   "users": 941,
   "groups": 22,
   "active_groups": 2,
@@ -21,7 +21,7 @@
     {
       "name": "tebakbendera",
       "label": "Tebak Bendera",
-      "hits": 1038
+      "hits": 1036
     },
     {
       "name": "siapakahaku",
