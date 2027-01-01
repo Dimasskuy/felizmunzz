@@ -1,10 +1,10 @@
 {
-  "updated_at": "2027-01-01T13:52:27+07:00",
-  "total_hits": 15765,
+  "updated_at": "2027-01-01T14:17:28+07:00",
+  "total_hits": 15756,
   "users": 942,
   "groups": 22,
   "active_groups": 2,
-  "hits_today": 44,
+  "hits_today": 45,
   "success_pct": 97.3,
   "features": 304,
   "top_features": [
@@ -26,7 +26,7 @@
     {
       "name": "siapakahaku",
       "label": "Siapakahaku",
-      "hits": 745
+      "hits": 739
     },
     {
       "name": "brat",
@@ -66,7 +66,7 @@
     },
     {
       "label": "Jum",
-      "hits": 44
+      "hits": 45
     }
   ]
 }
