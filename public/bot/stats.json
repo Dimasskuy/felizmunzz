@@ -1,10 +1,10 @@
 {
-  "updated_at": "2027-01-01T14:37:28+07:00",
-  "total_hits": 15768,
+  "updated_at": "2027-01-01T14:42:28+07:00",
+  "total_hits": 15777,
   "users": 942,
   "groups": 22,
   "active_groups": 2,
-  "hits_today": 57,
+  "hits_today": 66,
   "success_pct": 97.3,
   "features": 304,
   "top_features": [
@@ -21,7 +21,7 @@
     {
       "name": "tebakbendera",
       "label": "Tebak Bendera",
-      "hits": 1036
+      "hits": 1037
     },
     {
       "name": "siapakahaku",
@@ -66,7 +66,7 @@
     },
     {
       "label": "Jum",
-      "hits": 57
+      "hits": 66
     }
   ]
 }
