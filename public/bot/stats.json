@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01T16:02:28+07:00",
-  "total_hits": 15784,
+  "updated_at": "2027-01-01T16:17:28+07:00",
+  "total_hits": 15779,
   "users": 942,
   "groups": 22,
   "active_groups": 2,
@@ -11,7 +11,7 @@
     {
       "name": "tiktok",
       "label": "Unduh TikTok",
-      "hits": 2459
+      "hits": 2458
     },
     {
       "name": "sticker",
@@ -31,7 +31,7 @@
     {
       "name": "brat",
       "label": "Stiker Brat",
-      "hits": 608
+      "hits": 607
     },
     {
       "name": "play",
