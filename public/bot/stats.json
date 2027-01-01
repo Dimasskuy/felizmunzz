@@ -1,22 +1,22 @@
 {
-  "updated_at": "2027-01-01T15:57:28+07:00",
-  "total_hits": 15778,
+  "updated_at": "2027-01-01T16:02:28+07:00",
+  "total_hits": 15784,
   "users": 942,
   "groups": 22,
   "active_groups": 2,
-  "hits_today": 77,
+  "hits_today": 83,
   "success_pct": 97.3,
   "features": 304,
   "top_features": [
     {
       "name": "tiktok",
       "label": "Unduh TikTok",
-      "hits": 2456
+      "hits": 2459
     },
     {
       "name": "sticker",
       "label": "Pembuat Stiker",
-      "hits": 1620
+      "hits": 1623
     },
     {
       "name": "tebakbendera",
@@ -66,7 +66,7 @@
     },
     {
       "label": "Jum",
-      "hits": 77
+      "hits": 83
     }
   ]
 }
