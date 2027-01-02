@@ -1,17 +1,17 @@
 {
-  "updated_at": "2027-01-02T14:09:15+07:00",
-  "total_hits": 15829,
+  "updated_at": "2027-01-02T14:34:15+07:00",
+  "total_hits": 15819,
   "users": 943,
   "groups": 22,
   "active_groups": 2,
-  "hits_today": 79,
+  "hits_today": 80,
   "success_pct": 97.3,
   "features": 304,
   "top_features": [
     {
       "name": "tiktok",
       "label": "Unduh TikTok",
-      "hits": 2477
+      "hits": 2475
     },
     {
       "name": "sticker",
@@ -36,7 +36,7 @@
     {
       "name": "play",
       "label": "Putar Lagu",
-      "hits": 583
+      "hits": 580
     }
   ],
   "daily": [
@@ -66,7 +66,7 @@
     },
     {
       "label": "Sab",
-      "hits": 79
+      "hits": 80
     }
   ]
 }
