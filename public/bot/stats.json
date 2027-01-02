@@ -1,17 +1,17 @@
 {
-  "updated_at": "2027-01-02T09:29:17+07:00",
-  "total_hits": 15781,
+  "updated_at": "2027-01-02T09:34:14+07:00",
+  "total_hits": 15784,
   "users": 942,
   "groups": 22,
-  "active_groups": null,
-  "hits_today": 22,
+  "active_groups": 2,
+  "hits_today": 25,
   "success_pct": 97.3,
   "features": 304,
   "top_features": [
     {
       "name": "tiktok",
       "label": "Unduh TikTok",
-      "hits": 2465
+      "hits": 2467
     },
     {
       "name": "sticker",
@@ -31,7 +31,7 @@
     {
       "name": "brat",
       "label": "Stiker Brat",
-      "hits": 600
+      "hits": 601
     },
     {
       "name": "play",
@@ -66,7 +66,7 @@
     },
     {
       "label": "Sab",
-      "hits": 22
+      "hits": 25
     }
   ]
 }
