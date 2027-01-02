@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-02T23:09:15+07:00",
-  "total_hits": 15780,
+  "updated_at": "2027-01-02T23:34:15+07:00",
+  "total_hits": 15776,
   "users": 944,
   "groups": 22,
   "active_groups": 2,
@@ -31,7 +31,7 @@
     {
       "name": "brat",
       "label": "Stiker Brat",
-      "hits": 593
+      "hits": 589
     },
     {
       "name": "play",
